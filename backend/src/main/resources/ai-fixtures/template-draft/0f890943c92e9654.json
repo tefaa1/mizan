@@ -1,0 +1,270 @@
+{
+  "useCase" : "template-draft",
+  "scenarioKey" : "0f890943c92e9654",
+  "promptVersion" : "template-draft@1+sha:af74fdec",
+  "provenance" : "authored",
+  "authoredBy" : "R3 intake lane (hand-written; no model produced this)",
+  "recordedWith" : null,
+  "evalItem" : "L04",
+  "turns" : [ {
+    "turn" : 1,
+    "requestSha256" : "7ea62f9a8aba09d6e3734c6adf11361c833581e70544c6d2e2bdea85e5a6c681",
+    "stopReason" : "end_turn",
+    "final" : {
+      "sheetName" : "Settlement",
+      "headerFirstRow" : 5,
+      "headerLastRow" : 5,
+      "dataStartRow" : 6,
+      "columns" : [ {
+        "field" : "AWB",
+        "headerPath" : [ "Tracking ID" ],
+        "sampleCell" : "A6",
+        "sampleQuote" : "NE7204107826"
+      }, {
+        "field" : "ORDER_NUMBER",
+        "headerPath" : [ "Merchant Ref" ],
+        "sampleCell" : "B6",
+        "sampleQuote" : "SB7674"
+      }, {
+        "field" : "EVENT_DATE",
+        "headerPath" : [ "Closed On" ],
+        "sampleCell" : "C6",
+        "sampleQuote" : "2026-11-11"
+      }, {
+        "field" : "STATUS",
+        "headerPath" : [ "Outcome" ],
+        "sampleCell" : "D6",
+        "sampleQuote" : "Delivered"
+      }, {
+        "field" : "DELIVERY_FEE",
+        "headerPath" : [ "Shipping" ],
+        "sampleCell" : "E6",
+        "sampleQuote" : "65.0"
+      }, {
+        "field" : "COD_FEE",
+        "headerPath" : [ "Cash Handling" ],
+        "sampleCell" : "F6",
+        "sampleQuote" : "10.1"
+      }, {
+        "field" : "RETURN_FEE",
+        "headerPath" : [ "RTO" ],
+        "sampleCell" : "G6",
+        "sampleQuote" : "0.0"
+      }, {
+        "field" : "REFUSAL_FEE",
+        "headerPath" : [ "Refused" ],
+        "sampleCell" : "H6",
+        "sampleQuote" : "0.0"
+      }, {
+        "field" : "COD_AMOUNT",
+        "headerPath" : [ "Cash Collected" ],
+        "sampleCell" : "I6",
+        "sampleQuote" : "1346.0"
+      }, {
+        "field" : "VAT",
+        "headerPath" : [ "Tax" ],
+        "sampleCell" : "J6",
+        "sampleQuote" : "10.51"
+      }, {
+        "field" : "NET_AMOUNT",
+        "headerPath" : [ "Merchant Payout" ],
+        "sampleCell" : "K6",
+        "sampleQuote" : "1260.39"
+      } ],
+      "dateFormat" : "YMD",
+      "digitSet" : "AUTO",
+      "decimalSeparator" : "DOT",
+      "thousandsSeparator" : "COMMA",
+      "signConvention" : "SIGNED",
+      "skipRowsWithLabel" : [ ],
+      "totals" : {
+        "kind" : "FOOTER_ROW",
+        "sheetName" : "Settlement",
+        "cells" : [ {
+          "field" : "LINE_COUNT",
+          "cell" : "B22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "DELIVERY_FEE_TOTAL",
+          "cell" : "E22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "COD_FEE_TOTAL",
+          "cell" : "F22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "RETURN_FEE_TOTAL",
+          "cell" : "G22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "REFUSAL_FEE_TOTAL",
+          "cell" : "H22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "COD_TOTAL",
+          "cell" : "I22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "VAT_TOTAL",
+          "cell" : "J22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "NET_TOTAL",
+          "cell" : "K22",
+          "labelQuote" : "Grand Total"
+        } ]
+      },
+      "statementRef" : {
+        "kind" : "CELL",
+        "sheetName" : "Settlement",
+        "cell" : "B1",
+        "quote" : "NE-20261111"
+      },
+      "periodStart" : {
+        "kind" : "CELL",
+        "sheetName" : "Settlement",
+        "cell" : "B2",
+        "quote" : "2026-11-11"
+      },
+      "periodEnd" : {
+        "kind" : "CELL",
+        "sheetName" : "Settlement",
+        "cell" : "B3",
+        "quote" : "2026-11-12"
+      },
+      "none" : false
+    }
+  }, {
+    "turn" : 2,
+    "requestSha256" : "3741441ad261df2be4be32bb77c3ffbabcdace38365f753cd519585bfff9c039",
+    "stopReason" : "end_turn",
+    "final" : {
+      "sheetName" : "Settlement",
+      "headerFirstRow" : 5,
+      "headerLastRow" : 5,
+      "dataStartRow" : 6,
+      "columns" : [ {
+        "field" : "AWB",
+        "headerPath" : [ "Tracking ID" ],
+        "sampleCell" : "A6",
+        "sampleQuote" : "NE7204107826"
+      }, {
+        "field" : "ORDER_NUMBER",
+        "headerPath" : [ "Merchant Ref" ],
+        "sampleCell" : "B6",
+        "sampleQuote" : "SB7674"
+      }, {
+        "field" : "EVENT_DATE",
+        "headerPath" : [ "Closed On" ],
+        "sampleCell" : "C6",
+        "sampleQuote" : "2026-11-11"
+      }, {
+        "field" : "STATUS",
+        "headerPath" : [ "Outcome" ],
+        "sampleCell" : "D6",
+        "sampleQuote" : "Delivered"
+      }, {
+        "field" : "DELIVERY_FEE",
+        "headerPath" : [ "Shipping" ],
+        "sampleCell" : "E6",
+        "sampleQuote" : "65.0"
+      }, {
+        "field" : "COD_FEE",
+        "headerPath" : [ "Cash Handling" ],
+        "sampleCell" : "F6",
+        "sampleQuote" : "10.1"
+      }, {
+        "field" : "RETURN_FEE",
+        "headerPath" : [ "RTO" ],
+        "sampleCell" : "G6",
+        "sampleQuote" : "0.0"
+      }, {
+        "field" : "REFUSAL_FEE",
+        "headerPath" : [ "Refused" ],
+        "sampleCell" : "H6",
+        "sampleQuote" : "0.0"
+      }, {
+        "field" : "COD_AMOUNT",
+        "headerPath" : [ "Cash Collected" ],
+        "sampleCell" : "I6",
+        "sampleQuote" : "1346.0"
+      }, {
+        "field" : "VAT",
+        "headerPath" : [ "Tax" ],
+        "sampleCell" : "J6",
+        "sampleQuote" : "10.51"
+      }, {
+        "field" : "NET_AMOUNT",
+        "headerPath" : [ "Merchant Payout" ],
+        "sampleCell" : "K6",
+        "sampleQuote" : "1260.39"
+      } ],
+      "dateFormat" : "YMD",
+      "digitSet" : "AUTO",
+      "decimalSeparator" : "DOT",
+      "thousandsSeparator" : "COMMA",
+      "signConvention" : "SIGNED",
+      "skipRowsWithLabel" : [ ],
+      "totals" : {
+        "kind" : "FOOTER_ROW",
+        "sheetName" : "Settlement",
+        "cells" : [ {
+          "field" : "LINE_COUNT",
+          "cell" : "B22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "DELIVERY_FEE_TOTAL",
+          "cell" : "E22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "COD_FEE_TOTAL",
+          "cell" : "F22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "RETURN_FEE_TOTAL",
+          "cell" : "G22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "REFUSAL_FEE_TOTAL",
+          "cell" : "H22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "COD_TOTAL",
+          "cell" : "I22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "VAT_TOTAL",
+          "cell" : "J22",
+          "labelQuote" : "Grand Total"
+        }, {
+          "field" : "NET_TOTAL",
+          "cell" : "K22",
+          "labelQuote" : "Grand Total"
+        } ]
+      },
+      "statementRef" : {
+        "kind" : "CELL",
+        "sheetName" : "Settlement",
+        "cell" : "B1",
+        "quote" : "NE-20261111"
+      },
+      "periodStart" : {
+        "kind" : "CELL",
+        "sheetName" : "Settlement",
+        "cell" : "B2",
+        "quote" : "2026-11-11"
+      },
+      "periodEnd" : {
+        "kind" : "CELL",
+        "sheetName" : "Settlement",
+        "cell" : "B3",
+        "quote" : "2026-11-12"
+      },
+      "none" : false
+    }
+  } ],
+  "usage" : null,
+  "expected" : {
+    "turnVerdicts" : [ "REJECTED_BY_VALIDATOR", "REJECTED_BY_VALIDATOR" ]
+  }
+}

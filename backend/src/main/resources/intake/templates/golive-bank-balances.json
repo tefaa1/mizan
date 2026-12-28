@@ -1,0 +1,32 @@
+{
+  "name": "Go-live bank balances CSV",
+  "kind": "OPENING_ITEMS",
+  "counterpartyCode": null,
+  "sampleFile": "opening-items-bank-balances.csv",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "CSV",
+    "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+    "header": {"firstRow": 1, "rowCount": 1},
+    "data": {"firstRow": 2, "end": "LAST_ROW"},
+    "columns": [
+      {"field": "ACCOUNT_CODE", "header": ["account_code"]},
+      {"field": "MONEY_ACCOUNT_CODE", "header": ["money_account_code"]},
+      {"field": "BANK_NAME", "header": ["bank_name"]},
+      {"field": "ITEM_DATE", "header": ["balance_date"]},
+      {"field": "AMOUNT", "header": ["balance"]},
+      {"field": "CURRENCY", "header": ["currency"]}
+    ],
+    "defaults": {"ITEM_TYPE": "BANK_BALANCE"},
+    "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+    "dates": "YMD",
+    "rowFilters": [{"filter": "SKIP_BLANK"}],
+    "statement": {
+      "STATEMENT_REF": {"source": "FILE_NAME", "part": "STEM"},
+      "STATEMENT_DATE": {"source": "ENTITY_OPENING_DATE"},
+      "PERIOD_START": {"source": "ENTITY_OPENING_DATE"},
+      "PERIOD_END": {"source": "ENTITY_OPENING_DATE"}
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "countryPack": "EG",
+  "lastVerified": "2026-11-01",
+  "verifyNote": "Seed value; verify per client",
+  "codes": [
+    {
+      "code": "EG-VAT-14",
+      "nameEn": "VAT 14%",
+      "nameAr": "ضريبة القيمة المضافة 14%",
+      "rateBp": 1400,
+      "kind": "OUTPUT",
+      "effectiveFrom": "2017-07-01",
+      "source": "VAT Law 67/2016, art. 3"
+    },
+    {
+      "code": "EG-VAT-10-PRO",
+      "nameEn": "VAT 10% professional and consultancy services",
+      "nameAr": "ضريبة القيمة المضافة 10% - الخدمات المهنية والاستشارية",
+      "rateBp": 1000,
+      "kind": "OUTPUT",
+      "effectiveFrom": "2016-09-08",
+      "source": "VAT Law 67/2016, Table (professional services)"
+    },
+    {
+      "code": "EG-EXEMPT",
+      "nameEn": "Exempt",
+      "nameAr": "معفى من الضريبة",
+      "rateBp": 0,
+      "kind": "EXEMPT",
+      "effectiveFrom": "2016-09-08",
+      "source": "VAT Law 67/2016, exempt list"
+    },
+    {
+      "code": "EG-RC-14",
+      "nameEn": "Reverse charge 14% (imported services)",
+      "nameAr": "التكليف العكسي 14% - الخدمات المستوردة",
+      "rateBp": 1400,
+      "kind": "REVERSE_CHARGE",
+      "effectiveFrom": "2017-07-01",
+      "source": "VAT Law 67/2016, art. 6"
+    },
+    {
+      "code": "EG-VAT-14-IN",
+      "nameEn": "Input VAT 14%",
+      "nameAr": "ضريبة المدخلات 14%",
+      "rateBp": 1400,
+      "kind": "INPUT",
+      "effectiveFrom": "2017-07-01",
+      "source": "VAT Law 67/2016, art. 22"
+    },
+    {
+      "code": "EG-VAT-14-PEND",
+      "nameEn": "Input VAT 14% pending evidence",
+      "nameAr": "ضريبة مدخلات 14% بانتظار المستند",
+      "rateBp": 1400,
+      "kind": "INPUT_PENDING",
+      "effectiveFrom": "2017-07-01",
+      "source": "Mizan (courier fee VAT before the e-invoice)"
+    },
+    {
+      "code": "EG-OUT-OF-SCOPE",
+      "nameEn": "Out of scope (no tax invoice, nothing reclaimable)",
+      "nameAr": "خارج نطاق الضريبة (لا فاتورة ضريبية ولا خصم)",
+      "rateBp": 0,
+      "kind": "EXEMPT",
+      "effectiveFrom": "2016-09-08",
+      "source": "VAT Law 67/2016 (input VAT needs a tax invoice)"
+    },
+    {
+      "code": "EG-WHT-1",
+      "nameEn": "Withholding 1% (supplies and contracting)",
+      "nameAr": "خصم من المنبع 1% (توريدات ومقاولات)",
+      "rateBp": 100,
+      "kind": "WITHHOLDING",
+      "effectiveFrom": "2016-01-01",
+      "source": "Income tax law, withholding under the advance payment system [T17]"
+    },
+    {
+      "code": "EG-WHT-3",
+      "nameEn": "Withholding 3% (services)",
+      "nameAr": "خصم من المنبع 3% (خدمات)",
+      "rateBp": 300,
+      "kind": "WITHHOLDING",
+      "effectiveFrom": "2016-01-01",
+      "source": "Income tax law, withholding under the advance payment system [T17]"
+    },
+    {
+      "code": "EG-WHT-5",
+      "nameEn": "Withholding 5% (commissions and professional fees)",
+      "nameAr": "خصم من المنبع 5% (عمولات وأتعاب مهنية)",
+      "rateBp": 500,
+      "kind": "WITHHOLDING",
+      "effectiveFrom": "2016-01-01",
+      "source": "Income tax law, withholding under the advance payment system [T17]"
+    }
+  ]
+}

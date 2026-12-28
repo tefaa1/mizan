@@ -1,0 +1,34 @@
+{
+  "name": "Go-live pending COD per AWB CSV",
+  "kind": "OPENING_ITEMS",
+  "counterpartyCode": null,
+  "sampleFile": "opening-items-swift-pending-cod.csv",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "CSV",
+    "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+    "header": {"firstRow": 1, "rowCount": 1},
+    "data": {"firstRow": 2, "end": "LAST_ROW"},
+    "columns": [
+      {"field": "ACCOUNT_CODE", "header": ["account_code"]},
+      {"field": "PROVIDER_CODE", "header": ["provider_code"]},
+      {"field": "AWB", "header": ["awb"]},
+      {"field": "ORDER_NUMBER", "header": ["order_number"]},
+      {"field": "ITEM_DATE", "header": ["delivered_on"]},
+      {"field": "AMOUNT", "header": ["cod_amount"]},
+      {"field": "CURRENCY", "header": ["currency"]}
+    ],
+    "defaults": {"ITEM_TYPE": "PENDING_COD"},
+    "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+    "dates": "YMD",
+    "rowFilters": [{"filter": "SKIP_BLANK"}],
+    "statement": {
+      "STATEMENT_REF": {"source": "FILE_NAME", "part": "STEM"},
+      "STATEMENT_DATE": {"source": "ENTITY_OPENING_DATE"},
+      "PERIOD_START": {"source": "ENTITY_OPENING_DATE"},
+      "PERIOD_END": {"source": "ENTITY_OPENING_DATE"},
+      "COUNTERPARTY_CODE": {"source": "DATA_COLUMN", "field": "PROVIDER_CODE", "pick": "FIRST"}
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Playwright output (the root .gitignore lists the first three as well)
+node_modules/
+test-results/
+playwright-report/
+# JSON report read by scripts/proof-artifacts.sh
+artifacts/

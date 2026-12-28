@@ -1,0 +1,60 @@
+{
+  "useCase" : "match-suggest",
+  "scenarioKey" : "54d3fcc3512d6b53",
+  "promptVersion" : "match-suggest@1+sha:41c29b2a",
+  "provenance" : "authored",
+  "authoredBy" : "R3 banking lane (hand-written; no model produced this)",
+  "recordedWith" : null,
+  "turns" : [ {
+    "turn" : 1,
+    "requestSha256" : "f5d047f4a44b2f6daec2ed4fa3e0115f5487eefedae2c914d4ea05ac1516ef1d",
+    "stopReason" : "end_turn",
+    "final" : {
+      "lines" : [ {
+        "line" : "L1",
+        "decision" : "SUGGEST",
+        "candidates" : [ "C2" ],
+        "matchType" : "COUNTERPARTY_ALIAS",
+        "evidence" : [ {
+          "source" : "NARRATION",
+          "candidate" : "",
+          "quote" : "نايل إكسبريس"
+        } ]
+      }, {
+        "line" : "L2",
+        "decision" : "SUGGEST",
+        "candidates" : [ "C1" ],
+        "matchType" : "COUNTERPARTY_ALIAS",
+        "evidence" : [ {
+          "source" : "NARRATION",
+          "candidate" : "",
+          "quote" : "نيل اكسبرس"
+        } ]
+      }, {
+        "line" : "L3",
+        "decision" : "SUGGEST",
+        "candidates" : [ "C3", "C4" ],
+        "matchType" : "NARRATION_REFERENCES_BATCH",
+        "evidence" : [ {
+          "source" : "NARRATION",
+          "candidate" : "",
+          "quote" : "18-19 نوفمبر"
+        }, {
+          "source" : "NARRATION",
+          "candidate" : "",
+          "quote" : "26-30 نوفمبر"
+        } ]
+      }, {
+        "line" : "L4",
+        "decision" : "NO_SUGGESTION",
+        "candidates" : [ ],
+        "matchType" : "NONE",
+        "evidence" : [ ]
+      } ]
+    }
+  } ],
+  "usage" : null,
+  "expected" : {
+    "turnVerdicts" : [ "OK" ]
+  }
+}

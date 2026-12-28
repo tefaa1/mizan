@@ -1,0 +1,31 @@
+{
+  "note": "Fictional providers of the Sahra Botanicals demo world. Each <code>.json next to this file is the provider_contract.terms object (SPEC 5.5a) of contract version 1.",
+  "providers": [
+    {
+      "code": "SWIFT", "kind": "COURIER", "nameEn": "Swift Courier (fictional)", "nameAr": "سويفت كورير (شركة وهمية)",
+      "contractFile": "SWIFT.json", "contractVersion": 1, "effectiveFrom": "2024-01-01", "effectiveTo": null,
+      "statementCadence": "MONTHLY", "statementLayout": "SWIFT_CSV", "remitsTo": "PCB-EGP", "awbPrefix": "SW", "aggregator": null
+    },
+    {
+      "code": "NILE", "kind": "COURIER", "nameEn": "Nile Express (fictional)", "nameAr": "نايل إكسبريس (شركة وهمية)",
+      "contractFile": "NILE.json", "contractVersion": 1, "effectiveFrom": "2026-11-01", "effectiveTo": null,
+      "statementCadence": "TWICE_WEEKLY", "statementLayout": "NILE_XLSX_V1", "remitsTo": "PCB-EGP", "awbPrefix": "NE", "aggregator": null
+    },
+    {
+      "code": "SHIPHUB", "kind": "AGGREGATOR", "nameEn": "ShipHub (fictional)", "nameAr": "شيب هب (شركة وهمية)",
+      "contractFile": "SHIPHUB.json", "contractVersion": 1, "effectiveFrom": "2026-11-01", "effectiveTo": null,
+      "statementCadence": "WEEKLY", "statementLayout": "SHIPHUB_XLSX", "remitsTo": "DTB-EGP", "awbPrefix": null, "aggregator": null,
+      "carriers": ["LOTUS", "CANAL"]
+    },
+    {
+      "code": "LOTUS", "kind": "COURIER", "nameEn": "Lotus Riders (fictional)", "nameAr": "لوتس رايدرز (شركة وهمية)",
+      "contractFile": "LOTUS.json", "contractVersion": 1, "effectiveFrom": "2026-11-01", "effectiveTo": null,
+      "statementCadence": "VIA_AGGREGATOR", "statementLayout": null, "remitsTo": null, "awbPrefix": "LT", "aggregator": "SHIPHUB"
+    },
+    {
+      "code": "CANAL", "kind": "COURIER", "nameEn": "Canal Post (fictional)", "nameAr": "كانال بوست (شركة وهمية)",
+      "contractFile": "CANAL.json", "contractVersion": 1, "effectiveFrom": "2026-11-01", "effectiveTo": null,
+      "statementCadence": "VIA_AGGREGATOR", "statementLayout": null, "remitsTo": null, "awbPrefix": "CP", "aggregator": "SHIPHUB"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "documents": [
+    {
+      "uuid": "1acfbab6-f3eb-526a-aa45-8f30f75d06a2",
+      "submissionUUID": "81d95e74-575b-5cd3-a1f1-6fbc68e4e202",
+      "longId": "94d5229188e07347ed5fdab83c7f3eaa",
+      "internalID": "SWF-FI-2026-11",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-30T17:00:00+02:00",
+      "dateTimeReceived": "2026-12-03T09:00:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "310112201",
+        "name": "Swift Courier (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Delivery and COD fees, November 2026",
+          "itemType": "EGS",
+          "itemCode": "EG-310112201-SWFFI2",
+          "unitType": "EA",
+          "quantity": 1,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "10555.94"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "10555.94",
+          "netTotal": "10555.94",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "1477.91"
+            }
+          ],
+          "total": "12033.85"
+        }
+      ],
+      "totalSalesAmount": "10555.94",
+      "netAmount": "10555.94",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "1477.91"
+        }
+      ],
+      "totalAmount": "12033.85",
+      "references": []
+    },
+    {
+      "uuid": "d9dfbda5-a018-5ecb-aad3-0b8b950f757e",
+      "submissionUUID": "eda7e421-74ad-5086-abb4-bc238af189d2",
+      "longId": "e885b4dbee2173978831eead2474b965",
+      "internalID": "SHH-FI-2026-11",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-30T17:00:00+02:00",
+      "dateTimeReceived": "2026-12-03T09:00:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "310112203",
+        "name": "ShipHub (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Aggregator fees, November 2026",
+          "itemType": "EGS",
+          "itemCode": "EG-310112203-SHHFI2",
+          "unitType": "EA",
+          "quantity": 1,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "8878.23"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "8878.23",
+          "netTotal": "8878.23",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "1242.93"
+            }
+          ],
+          "total": "10121.16"
+        }
+      ],
+      "totalSalesAmount": "8878.23",
+      "netAmount": "8878.23",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "1242.93"
+        }
+      ],
+      "totalAmount": "10121.16",
+      "references": []
+    }
+  ]
+}

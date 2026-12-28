@@ -1,0 +1,18 @@
+{
+  "itemId" : "L02",
+  "split" : "dev",
+  "generator" : {
+    "pack" : "LayoutPack",
+    "config" : "defaults"
+  },
+  "providerCode" : "NILE",
+  "fileName" : "courier-statement-l02.csv",
+  "contentType" : "text/csv",
+  "bytes" : 1145,
+  "sha256" : "c722b9d7a0150ede18ef855cfb79da1459ba1aebfeb749f51a650570739cc639",
+  "truth" : {
+    "canonicalLinesSha256" : "3ef48c3267cda6a920618965904c848d64c9d0de86cc18abc60b675cb127b156",
+    "oracleMethod" : "SUMMARY_TOTALS",
+    "lineCount" : 11
+  }
+}

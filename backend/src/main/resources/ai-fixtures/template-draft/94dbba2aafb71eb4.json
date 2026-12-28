@@ -1,0 +1,130 @@
+{
+  "useCase" : "template-draft",
+  "scenarioKey" : "94dbba2aafb71eb4",
+  "promptVersion" : "template-draft@1+sha:af74fdec",
+  "provenance" : "authored",
+  "authoredBy" : "R3 intake lane (hand-written; no model produced this)",
+  "recordedWith" : null,
+  "evalItem" : "L03",
+  "turns" : [ {
+    "turn" : 1,
+    "requestSha256" : "6333191d64e9c404c5b586e600859a916e9fb91093cf06e356443ed92e6890e3",
+    "stopReason" : "end_turn",
+    "final" : {
+      "sheetName" : "بيان التوريد",
+      "headerFirstRow" : 10,
+      "headerLastRow" : 11,
+      "dataStartRow" : 12,
+      "columns" : [ {
+        "field" : "AWB",
+        "headerPath" : [ "الشحنة", "كود الشحنة" ],
+        "sampleCell" : "A12",
+        "sampleQuote" : "NE7204107768"
+      }, {
+        "field" : "ORDER_NUMBER",
+        "headerPath" : [ "الشحنة", "مرجع التاجر" ],
+        "sampleCell" : "B12",
+        "sampleQuote" : "SB7574"
+      }, {
+        "field" : "EVENT_DATE",
+        "headerPath" : [ "الشحنة", "تاريخ الحركة" ],
+        "sampleCell" : "E12",
+        "sampleQuote" : "۲۰۲۶-۱۱-۰۸"
+      }, {
+        "field" : "STATUS",
+        "headerPath" : [ "الشحنة", "النتيجة" ],
+        "sampleCell" : "F12",
+        "sampleQuote" : "تم التسليم"
+      }, {
+        "field" : "DELIVERY_FEE",
+        "headerPath" : [ "رسوم الخدمة", "توصيل" ],
+        "sampleCell" : "G12",
+        "sampleQuote" : "۵۵٫۰۰"
+      }, {
+        "field" : "COD_FEE",
+        "headerPath" : [ "رسوم الخدمة", "عمولة تحصيل" ],
+        "sampleCell" : "H12",
+        "sampleQuote" : "۴٫۰۰"
+      }, {
+        "field" : "RETURN_FEE",
+        "headerPath" : [ "رسوم الخدمة", "إرجاع" ],
+        "sampleCell" : "I12",
+        "sampleQuote" : "۰٫۰۰"
+      }, {
+        "field" : "REFUSAL_FEE",
+        "headerPath" : [ "رسوم الخدمة", "رفض" ],
+        "sampleCell" : "J12",
+        "sampleQuote" : "۰٫۰۰"
+      }, {
+        "field" : "COD_AMOUNT",
+        "headerPath" : [ "المستحقات", "المبلغ المحصل" ],
+        "sampleCell" : "K12",
+        "sampleQuote" : "۳۹۹٫۰۰"
+      }, {
+        "field" : "VAT",
+        "headerPath" : [ "المستحقات", "ض.ق.م" ],
+        "sampleCell" : "L12",
+        "sampleQuote" : "۸٫۲۶"
+      }, {
+        "field" : "NET_AMOUNT",
+        "headerPath" : [ "المستحقات", "صافي التاجر" ],
+        "sampleCell" : "M12",
+        "sampleQuote" : "۳۳۱٫۷۴"
+      } ],
+      "dateFormat" : "YMD",
+      "digitSet" : "ARABIC_INDIC",
+      "decimalSeparator" : "ARABIC",
+      "thousandsSeparator" : "ARABIC",
+      "signConvention" : "SIGNED",
+      "skipRowsWithLabel" : [ ],
+      "totals" : {
+        "kind" : "SUMMARY_SHEET",
+        "sheetName" : "بيان التوريد",
+        "cells" : [ {
+          "field" : "LINE_COUNT",
+          "cell" : "B4",
+          "labelQuote" : "عدد البوالص"
+        }, {
+          "field" : "COD_TOTAL",
+          "cell" : "B5",
+          "labelQuote" : "جملة المحصل"
+        }, {
+          "field" : "FEES_TOTAL",
+          "cell" : "B6",
+          "labelQuote" : "جملة الرسوم"
+        }, {
+          "field" : "VAT_TOTAL",
+          "cell" : "B7",
+          "labelQuote" : "جملة الضريبة"
+        }, {
+          "field" : "NET_TOTAL",
+          "cell" : "B8",
+          "labelQuote" : "الصافي المحول"
+        } ]
+      },
+      "statementRef" : {
+        "kind" : "CELL",
+        "sheetName" : "بيان التوريد",
+        "cell" : "B1",
+        "quote" : "NE-20261108"
+      },
+      "periodStart" : {
+        "kind" : "CELL",
+        "sheetName" : "بيان التوريد",
+        "cell" : "B2",
+        "quote" : "۲۰۲۶-۱۱-۰۸"
+      },
+      "periodEnd" : {
+        "kind" : "CELL",
+        "sheetName" : "بيان التوريد",
+        "cell" : "B3",
+        "quote" : "۲۰۲۶-۱۱-۱۰"
+      },
+      "none" : false
+    }
+  } ],
+  "usage" : null,
+  "expected" : {
+    "turnVerdicts" : [ "OK" ]
+  }
+}

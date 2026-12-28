@@ -1,0 +1,181 @@
+# Mizan CI. No secrets are referenced: every credential the gate uses is a local demo value from compose.yaml. The AI
+# modes are off and mock only; every job fails if an ANTHROPIC_* variable exists, so no job can call a model.
+#   backend  ./mvnw verify: unit tests (Surefire) and Testcontainers integration tests (Failsafe)
+#   web      build, vitest, oxlint, and the generated API types against the committed OpenAPI contract
+#   scripts  bash -n and shellcheck over scripts/ and deploy/, node --check over scripts/lib/, secret scan, eval replay,
+#            the hosted-demo guards (dry run)
+#   gate     after backend and web, the AI matrix (r3.md 10): scripts/demo-gate.sh on Chromium, one job per AI mode
+#            (off: e2e/tests and all five tours, then the restore drill; mock: the R3 tour), each with its AI-row check
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: backend (./mvnw verify)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - &no-ai-key
+        name: No model-provider variable exists
+        run: |
+          if env | grep -q '^ANTHROPIC_'; then echo "::error::an ANTHROPIC_* variable is set"; exit 1; fi
+        working-directory: /
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Unit and integration tests (Testcontainers uses the runner's Docker)
+        run: |
+          chmod +x mvnw
+          ./mvnw -B -ntp verify
+      - name: The OpenAPI contract written by the build is committed (SPEC 2.8)
+        working-directory: .
+        run: |
+          if [ -n "$(git status --porcelain -- web/src/api/openapi.json)" ]; then
+            git --no-pager diff --stat -- web/src/api/openapi.json || true
+            echo "::error::web/src/api/openapi.json changed or is untracked after the build: commit the regenerated contract"
+            exit 1
+          fi
+      - name: Upload test reports and artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-reports
+          path: |
+            backend/target/surefire-reports
+            backend/target/failsafe-reports
+            backend/target/artifacts
+          if-no-files-found: warn
+          retention-days: 14
+
+  web:
+    name: web (build, test, lint, API types)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - *no-ai-key
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npx oxlint
+      - name: Regenerated API types match the commit (npm run gen:api, then git diff --exit-code)
+        run: |
+          if [ ! -f src/api/openapi.json ]; then
+            echo "::error::web/src/api/openapi.json is missing: OpenApiContractIT writes it (SPEC 2.8); commit it with schema.d.ts"
+            exit 1
+          fi
+          npm run gen:api
+          git diff --exit-code -- src/api
+          untracked=$(git ls-files --others --exclude-standard -- src/api)
+          if [ -n "$untracked" ]; then
+            echo "::error::generated files not committed: $untracked"
+            exit 1
+          fi
+
+  scripts:
+    name: scripts (bash -n, shellcheck, secret scan, eval replay)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *no-ai-key
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: bash -n
+        run: for f in scripts/*.sh deploy/*.sh; do bash -n "$f"; done
+      - name: shellcheck (warnings and errors)
+        run: shellcheck --severity=warning scripts/*.sh deploy/*.sh
+      - name: node --check
+        run: for f in scripts/lib/*.mjs; do node --check "$f"; done
+      - run: node --test scripts/lib/proof-r3.test.mjs
+      - name: Secret scan (tracked files, fixtures, eval, proof.json)
+        run: bash scripts/secret-scan.sh
+      - name: Hosted-demo guards (dry run, nothing is deployed)
+        run: bash deploy/deploy.sh --dry-run
+      - name: Eval replay (fixtures only, no model call)
+        run: |
+          chmod +x backend/mvnw
+          bash scripts/eval-replay.sh
+
+  gate:
+    name: gate (AI ${{ matrix.ai-mode }}, compose, Playwright on Chromium)
+    needs: [backend, web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        ai-mode: ['off', mock]
+    env:
+      GATE_MODES: ${{ matrix.ai-mode }}
+      APP_AUTH_MODE: demo
+      PW_PROJECT: chromium
+    steps:
+      - *no-ai-key
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - name: Executable bits (a checkout made on Windows may lack them; the api image runs ./mvnw)
+        run: chmod +x backend/mvnw backend/docker-entrypoint.sh scripts/*.sh
+      - name: Playwright and Chromium
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Demo gate (clean compose stack, readiness, the tours of this AI mode, AI rows)
+        run: bash scripts/demo-gate.sh
+      - name: Upload the Playwright report and artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-ai-${{ matrix.ai-mode }}
+          path: |
+            e2e/playwright-report
+            e2e/artifacts
+            e2e/test-results
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Restore drill (pg_dump, restore into a scratch database, ledger invariants)
+        if: ${{ !cancelled() && matrix.ai-mode == 'off' }}
+        run: bash scripts/restore-drill.sh
+      - name: Compose logs
+        if: ${{ failure() }}
+        run: docker compose -p mizan logs --no-color --timestamps > compose-logs.txt 2>&1 || true
+      - name: Upload compose logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: compose-logs-ai-${{ matrix.ai-mode }}
+          path: compose-logs.txt
+          if-no-files-found: ignore
+          retention-days: 14

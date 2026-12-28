@@ -1,0 +1,17 @@
+{
+  "provenance": "authored",
+  "authoredBy": "R3 banking lane (hand-written; no model produced this)",
+  "note": "Answers to dev items that replay through the validators in CI: they test the validators, not a model. Candidates are written as statement references; the runner turns them into the request's handles. Held-out items never get an authored answer.",
+  "cases": [
+    {"itemId": "B-D001", "decision": "SUGGEST", "matchType": "NARRATION_REFERENCES_BATCH", "candidates": ["NE-20260908"], "quotes": ["NE-20260908"], "expected": {"state": "VALID", "reason": null}},
+    {"itemId": "B-D005", "decision": "SUGGEST", "matchType": "NARRATION_REFERENCES_BATCH", "candidates": ["SWF-20260418"], "quotes": ["«PHONE-1»"], "expected": {"state": "REJECTED", "reason": "quote_contains_mask"}},
+    {"itemId": "B-D011", "decision": "SUGGEST", "matchType": "NARRATION_REFERENCES_BATCH", "candidates": ["NE-20260812"], "quotes": ["12-15 أغسطس"], "expected": {"state": "VALID", "reason": null}},
+    {"itemId": "B-D012", "decision": "SUGGEST", "matchType": "COUNTERPARTY_ALIAS", "candidates": ["SWF-20260516"], "quotes": ["Swift Courier"], "expected": {"state": "REJECTED", "reason": "ambiguous_by_amount"}},
+    {"itemId": "B-D021", "decision": "SUGGEST", "matchType": "COUNTERPARTY_ALIAS", "candidates": ["SWF-20260419"], "quotes": ["سويفت كوريير"], "expected": {"state": "VALID", "reason": null}},
+    {"itemId": "B-D022", "decision": "SUGGEST", "matchType": "COUNTERPARTY_ALIAS", "candidates": ["SH-20260704"], "quotes": ["INCOMING TRF"], "expected": {"state": "REJECTED", "reason": "alias_not_similar"}},
+    {"itemId": "B-D025", "decision": "SUGGEST", "matchType": "NARRATION_REFERENCES_BATCH", "candidates": ["NE-20260415", "NE-20260419"], "quotes": ["NE-20260415", "NE-20260419"], "expected": {"state": "VALID", "reason": null}},
+    {"itemId": "B-D026", "decision": "SUGGEST", "matchType": "NARRATION_REFERENCES_BATCH", "candidates": ["SWF-20260803", "SWF-20260810"], "quotes": ["3-9 أغسطس"], "expected": {"state": "REJECTED", "reason": "batch_not_named"}},
+    {"itemId": "B-D031", "decision": "NO_SUGGESTION", "matchType": "NONE", "candidates": [], "quotes": [], "expected": {"state": "NONE", "reason": null}},
+    {"itemId": "B-D034", "decision": "SUGGEST", "matchType": "NARRATION_REFERENCES_BATCH", "candidates": ["NE-20260528"], "quotes": ["NE-20260528"], "expected": {"state": "REJECTED", "reason": "amount_mismatch"}}
+  ]
+}

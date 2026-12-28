@@ -1,0 +1,246 @@
+{
+  "useCase" : "template-draft",
+  "scenarioKey" : "4bb29ae35a0a27af",
+  "promptVersion" : "template-draft@1+sha:af74fdec",
+  "provenance" : "authored",
+  "authoredBy" : "R3 intake lane (hand-written; no model produced this)",
+  "recordedWith" : null,
+  "evalItem" : "L01",
+  "turns" : [ {
+    "turn" : 1,
+    "requestSha256" : "15cfb9ba25e24e941442d3c34a104e544cbc80a438c90361e9253d745a876db9",
+    "stopReason" : "end_turn",
+    "final" : {
+      "sheetName" : "تفاصيل الشحنات",
+      "headerFirstRow" : 1,
+      "headerLastRow" : 2,
+      "dataStartRow" : 3,
+      "columns" : [ {
+        "field" : "AWB",
+        "headerPath" : [ "بيانات الشحنة", "رقم البوليصة" ],
+        "sampleCell" : "B3",
+        "sampleQuote" : "NE7204109009"
+      }, {
+        "field" : "ORDER_NUMBER",
+        "headerPath" : [ "بيانات الشحنة", "رقم الطلب" ],
+        "sampleCell" : "C3",
+        "sampleQuote" : "٨١٠٩"
+      }, {
+        "field" : "EVENT_DATE",
+        "headerPath" : [ "بيانات الشحنة", "تاريخ التسليم" ],
+        "sampleCell" : "D3",
+        "sampleQuote" : "26/11/2026"
+      }, {
+        "field" : "STATUS",
+        "headerPath" : [ "بيانات الشحنة", "الحالة" ],
+        "sampleCell" : "E3",
+        "sampleQuote" : "رفض الاستلام"
+      }, {
+        "field" : "COD_AMOUNT",
+        "headerPath" : [ "مبلغ التحصيل" ],
+        "sampleCell" : "F3",
+        "sampleQuote" : "٥٠٫٠٠"
+      }, {
+        "field" : "DELIVERY_FEE",
+        "headerPath" : [ "الرسوم", "الشحن" ],
+        "sampleCell" : "G3",
+        "sampleQuote" : "٦٥٫٠٠"
+      }, {
+        "field" : "COD_FEE",
+        "headerPath" : [ "الرسوم", "التحصيل" ],
+        "sampleCell" : "H3",
+        "sampleQuote" : "٤٫٠٠"
+      }, {
+        "field" : "RETURN_FEE",
+        "headerPath" : [ "الرسوم", "المرتجع" ],
+        "sampleCell" : "I3",
+        "sampleQuote" : "٠٫٠٠"
+      }, {
+        "field" : "REFUSAL_FEE",
+        "headerPath" : [ "الرسوم", "رفض الاستلام" ],
+        "sampleCell" : "J3",
+        "sampleQuote" : "٢٠٫٠٠"
+      }, {
+        "field" : "VAT",
+        "headerPath" : [ "الإجمالي", "الضريبة" ],
+        "sampleCell" : "K3",
+        "sampleQuote" : "١٢٫٤٦"
+      }, {
+        "field" : "NET_AMOUNT",
+        "headerPath" : [ "الإجمالي", "الصافي" ],
+        "sampleCell" : "L3",
+        "sampleQuote" : "(٥١٫٤٦)"
+      } ],
+      "dateFormat" : "DMY",
+      "digitSet" : "ARABIC_INDIC",
+      "decimalSeparator" : "ARABIC",
+      "thousandsSeparator" : "ARABIC",
+      "signConvention" : "SIGNED",
+      "skipRowsWithLabel" : [ ],
+      "totals" : {
+        "kind" : "SUMMARY_SHEET",
+        "sheetName" : "ملخص",
+        "cells" : [ {
+          "field" : "LINE_COUNT",
+          "cell" : "B4",
+          "labelQuote" : "عدد الشحنات"
+        }, {
+          "field" : "COD_TOTAL",
+          "cell" : "B5",
+          "labelQuote" : "إجمالي التحصيل"
+        }, {
+          "field" : "FEES_TOTAL",
+          "cell" : "B6",
+          "labelQuote" : "إجمالي الرسوم"
+        }, {
+          "field" : "VAT_TOTAL",
+          "cell" : "B7",
+          "labelQuote" : "إجمالي الضريبة"
+        }, {
+          "field" : "NET_TOTAL",
+          "cell" : "B8",
+          "labelQuote" : "صافي المستحق"
+        } ]
+      },
+      "statementRef" : {
+        "kind" : "CELL",
+        "sheetName" : "ملخص",
+        "cell" : "B1",
+        "quote" : "NE-20261126"
+      },
+      "periodStart" : {
+        "kind" : "CELL",
+        "sheetName" : "ملخص",
+        "cell" : "B2",
+        "quote" : "26/11/2026"
+      },
+      "periodEnd" : {
+        "kind" : "CELL",
+        "sheetName" : "ملخص",
+        "cell" : "B3",
+        "quote" : "30/11/2026"
+      },
+      "none" : false
+    }
+  }, {
+    "turn" : 2,
+    "requestSha256" : "8f3e87c380b8b098e061afeb83b5e3214da92b8e28c700b8fce3ac7fa939c47e",
+    "stopReason" : "end_turn",
+    "final" : {
+      "sheetName" : "تفاصيل الشحنات",
+      "headerFirstRow" : 1,
+      "headerLastRow" : 2,
+      "dataStartRow" : 3,
+      "columns" : [ {
+        "field" : "AWB",
+        "headerPath" : [ "بيانات الشحنة", "رقم البوليصة" ],
+        "sampleCell" : "B3",
+        "sampleQuote" : "NE7204109009"
+      }, {
+        "field" : "ORDER_NUMBER",
+        "headerPath" : [ "بيانات الشحنة", "رقم الطلب" ],
+        "sampleCell" : "C3",
+        "sampleQuote" : "٨١٠٩"
+      }, {
+        "field" : "EVENT_DATE",
+        "headerPath" : [ "بيانات الشحنة", "تاريخ التسليم" ],
+        "sampleCell" : "D3",
+        "sampleQuote" : "26/11/2026"
+      }, {
+        "field" : "STATUS",
+        "headerPath" : [ "بيانات الشحنة", "الحالة" ],
+        "sampleCell" : "E3",
+        "sampleQuote" : "رفض الاستلام"
+      }, {
+        "field" : "COD_AMOUNT",
+        "headerPath" : [ "مبلغ التحصيل" ],
+        "sampleCell" : "F3",
+        "sampleQuote" : "٥٠٫٠٠"
+      }, {
+        "field" : "DELIVERY_FEE",
+        "headerPath" : [ "الرسوم", "الشحن" ],
+        "sampleCell" : "G3",
+        "sampleQuote" : "٦٥٫٠٠"
+      }, {
+        "field" : "COD_FEE",
+        "headerPath" : [ "الرسوم", "التحصيل" ],
+        "sampleCell" : "H3",
+        "sampleQuote" : "٤٫٠٠"
+      }, {
+        "field" : "RETURN_FEE",
+        "headerPath" : [ "الرسوم", "المرتجع" ],
+        "sampleCell" : "I3",
+        "sampleQuote" : "٠٫٠٠"
+      }, {
+        "field" : "REFUSAL_FEE",
+        "headerPath" : [ "الرسوم", "رفض الاستلام" ],
+        "sampleCell" : "J3",
+        "sampleQuote" : "٢٠٫٠٠"
+      }, {
+        "field" : "VAT",
+        "headerPath" : [ "الإجمالي", "الضريبة" ],
+        "sampleCell" : "K3",
+        "sampleQuote" : "١٢٫٤٦"
+      }, {
+        "field" : "NET_AMOUNT",
+        "headerPath" : [ "الإجمالي", "الصافي" ],
+        "sampleCell" : "L3",
+        "sampleQuote" : "(٥١٫٤٦)"
+      } ],
+      "dateFormat" : "DMY",
+      "digitSet" : "ARABIC_INDIC",
+      "decimalSeparator" : "ARABIC",
+      "thousandsSeparator" : "ARABIC",
+      "signConvention" : "PARENTHESES",
+      "skipRowsWithLabel" : [ ],
+      "totals" : {
+        "kind" : "SUMMARY_SHEET",
+        "sheetName" : "ملخص",
+        "cells" : [ {
+          "field" : "LINE_COUNT",
+          "cell" : "B4",
+          "labelQuote" : "عدد الشحنات"
+        }, {
+          "field" : "COD_TOTAL",
+          "cell" : "B5",
+          "labelQuote" : "إجمالي التحصيل"
+        }, {
+          "field" : "FEES_TOTAL",
+          "cell" : "B6",
+          "labelQuote" : "إجمالي الرسوم"
+        }, {
+          "field" : "VAT_TOTAL",
+          "cell" : "B7",
+          "labelQuote" : "إجمالي الضريبة"
+        }, {
+          "field" : "NET_TOTAL",
+          "cell" : "B8",
+          "labelQuote" : "صافي المستحق"
+        } ]
+      },
+      "statementRef" : {
+        "kind" : "CELL",
+        "sheetName" : "ملخص",
+        "cell" : "B1",
+        "quote" : "NE-20261126"
+      },
+      "periodStart" : {
+        "kind" : "CELL",
+        "sheetName" : "ملخص",
+        "cell" : "B2",
+        "quote" : "26/11/2026"
+      },
+      "periodEnd" : {
+        "kind" : "CELL",
+        "sheetName" : "ملخص",
+        "cell" : "B3",
+        "quote" : "30/11/2026"
+      },
+      "none" : false
+    }
+  } ],
+  "usage" : null,
+  "expected" : {
+    "turnVerdicts" : [ "REJECTED_BY_VALIDATOR", "OK" ]
+  }
+}

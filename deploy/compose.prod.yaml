@@ -1,0 +1,116 @@
+# Hosted demo (prepared, not deployed): an override on top of compose.yaml.
+#   docker compose -p mizan -f compose.yaml -f deploy/compose.prod.yaml --env-file deploy/.env up -d
+# deploy/deploy.sh wraps it; deploy/README.md explains the VPS around it. Relative paths here resolve from the
+# repository root (the folder of the first compose file). Needs Docker Compose 2.24.4 or newer (!reset, !override).
+#
+# What changes against compose.yaml:
+#   - ports: only the web service publishes one, on loopback by default (MIZAN_WEB_PUBLISH). The host's TLS reverse
+#     proxy owns 80 and 443 and forwards to it; db and api publish nothing;
+#   - credentials come from deploy/.env (placeholders in deploy/.env.example), none from this file or compose.yaml;
+#   - APP_AUTH_MODE=demo (persona logins on sandboxes cloned from the fictional seed: synthetic data only),
+#     APP_DEMO_HOSTED=true (the API refuses to start in a live AI mode and takes only the demo's own sample files) and
+#     APP_AI_MODE=mock (badged replays, no key, no model call); deploy/deploy.sh refuses any other mode but off; sandboxes idle for 24 hours are purged, at most 20 live at once;
+#   - restart policies, memory and CPU limits, no-new-privileges, rotated container logs;
+#   - db/init is baked into a small db image instead of the bind mount, so a remote Docker context works (bind-mount
+#     paths would be looked up on the remote host);
+#   - image names carry MIZAN_IMAGE_PREFIX (registry and namespace) and MIZAN_IMAGE_TAG, set by deploy/deploy.sh;
+#   - nginx trusts X-Forwarded-For from Docker's private networks (the config below), so each visitor keeps their own
+#     address behind the TLS proxy.
+
+configs:
+  # The host's TLS proxy reaches nginx through Docker's port publishing, so nginx sees the Docker network's gateway as
+  # the peer of every request, and all visitors would share one address and one sandbox rate-limit bucket (10 new
+  # sandboxes per client per hour). Trusting X-Forwarded-For from Docker's address pools restores the visitor's address,
+  # for nginx and for the API behind it. Safe while MIZAN_WEB_PUBLISH stays on loopback: only the host's proxy (through
+  # the gateway) and the stack's own containers can reach nginx. The proxy must replace a client's X-Forwarded-For, not
+  # trust it (Caddy's default; nginx: proxy_set_header X-Forwarded-For $remote_addr).
+  # Compose copies inline content into the container (no bind mount), so this works through a remote Docker context.
+  mizan-trusted-proxy:
+    content: |
+      # From deploy/compose.prod.yaml: http level, next to web/nginx.conf's real_ip_header X-Forwarded-For.
+      set_real_ip_from 172.16.0.0/12;
+      set_real_ip_from 192.168.0.0/16;
+
+services:
+  db:
+    build:
+      context: ./db
+      # Same base image as compose.yaml; the init scripts create mizan_owner on the first start of an empty volume.
+      dockerfile_inline: |
+        FROM postgres:17-alpine
+        COPY init/ /docker-entrypoint-initdb.d/
+    image: ${MIZAN_IMAGE_PREFIX:-}mizan-db:${MIZAN_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+      MIZAN_OWNER_PASSWORD: ${MIZAN_OWNER_PASSWORD:?set MIZAN_OWNER_PASSWORD in deploy/.env}
+    ports: !reset []
+    volumes: !override
+      - db-data:/var/lib/postgresql/data
+    mem_limit: 768m
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+
+  api:
+    image: ${MIZAN_IMAGE_PREFIX:-}mizan-api:${MIZAN_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      MIZAN_DB_PASSWORD: ${MIZAN_APP_DB_PASSWORD:?set MIZAN_APP_DB_PASSWORD in deploy/.env}
+      MIZAN_APP_DB_PASSWORD: ${MIZAN_APP_DB_PASSWORD:?set MIZAN_APP_DB_PASSWORD in deploy/.env}
+      MIZAN_FLYWAY_PASSWORD: ${MIZAN_OWNER_PASSWORD:?set MIZAN_OWNER_PASSWORD in deploy/.env}
+      # mizan_cloner, the sandbox pool's login role (migration V6 sets it, the pool's DataSource uses it).
+      MIZAN_CLONER_DB_PASSWORD: ${MIZAN_CLONER_DB_PASSWORD:?set MIZAN_CLONER_DB_PASSWORD in deploy/.env}
+      MIZAN_JWT_SECRET: ${MIZAN_JWT_SECRET:?set MIZAN_JWT_SECRET in deploy/.env}
+      # Key for the AES-GCM field encryption (SPEC 3.1, 5.3); a hosted demo never runs on a development default.
+      MIZAN_DATA_KEY: ${MIZAN_DATA_KEY:?set MIZAN_DATA_KEY in deploy/.env}
+      # The site is served over HTTPS by the reverse proxy.
+      MIZAN_COOKIE_SECURE: always
+      APP_AUTH_MODE: demo
+      APP_DEMO_HOSTED: ${APP_DEMO_HOSTED:-true}
+      # Replay only (r3.md 12). Recorded fixtures are preferred once the owner has recorded some; until then the
+      # hand-authored ones replay and say so on their badge. Never add an ANTHROPIC_* line here.
+      APP_AI_MODE: ${APP_AI_MODE:-mock}
+      APP_AI_FEATURES_MATCH_SUGGEST: ${APP_AI_FEATURES_MATCH_SUGGEST:-true}
+      APP_AI_MOCK_PREFER: ${APP_AI_MOCK_PREFER:-recorded}
+      # Sandbox lifecycle (app.demo.sandbox.* in DemoProperties): idle sandboxes are deleted after 24 hours and at most
+      # 20 live at once (PRODUCT 8.1: an assumption sized to the 768 MB database limit).
+      APP_DEMO_SANDBOX_IDLETTL: 24h
+      APP_DEMO_SANDBOX_MAXCOUNT: "20"
+    ports: !reset []
+    healthcheck:
+      # The first start builds the seed template and warms the sandbox pool before readiness turns UP; without a long
+      # start period compose would call the api unhealthy first and never start web.
+      start_period: 15m
+    mem_limit: 1536m
+    cpus: 2.0
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+
+  web:
+    image: ${MIZAN_IMAGE_PREFIX:-}mizan-web:${MIZAN_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports: !override
+      - "${MIZAN_WEB_PUBLISH:-127.0.0.1:8080}:80"
+    configs:
+      - source: mizan-trusted-proxy
+        target: /etc/nginx/conf.d/00-mizan-trusted-proxy.conf
+    mem_limit: 128m
+    cpus: 0.5
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"

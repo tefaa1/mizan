@@ -1,0 +1,23 @@
+{
+  "dslVersion": 1,
+  "format": "CSV",
+  "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+  "header": {"firstRow": 1, "rowCount": 1},
+  "data": {"firstRow": 2, "end": "LAST_ROW"},
+  "columns": [
+    {"field": "AWB", "header": ["awb"]},
+    {"field": "ORDER_NUMBER", "header": ["order_number"]},
+    {"field": "STATUS_TEXT", "header": ["status"]},
+    {"field": "AMOUNT", "header": ["pending_cod"]}
+  ],
+  "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+  "dates": "YMD",
+  "currency": "EGP",
+  "rowFilters": [{"filter": "SKIP_BLANK"}],
+  "statement": {
+    "STATEMENT_REF": {"source": "FILE_NAME", "part": "STEM"},
+    "STATEMENT_DATE": {"source": "FILE_NAME", "part": "DATE"},
+    "PERIOD_START": {"source": "FILE_NAME", "part": "DATE"},
+    "PERIOD_END": {"source": "FILE_NAME", "part": "DATE"}
+  }
+}

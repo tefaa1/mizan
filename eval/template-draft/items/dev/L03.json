@@ -1,0 +1,18 @@
+{
+  "itemId" : "L03",
+  "split" : "dev",
+  "generator" : {
+    "pack" : "LayoutPack",
+    "config" : "defaults"
+  },
+  "providerCode" : "NILE",
+  "fileName" : "courier-statement-l03.xlsx",
+  "contentType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "bytes" : 7657,
+  "sha256" : "94dbba2aafb71eb45c6cc97b127919a3df20b5d7658ae72befbad518ea205e9b",
+  "truth" : {
+    "canonicalLinesSha256" : "65936660b28805aaaad48bf9ae102bbff60049b462007d9c1d6c8124f0e3160f",
+    "oracleMethod" : "SUMMARY_TOTALS",
+    "lineCount" : 37
+  }
+}

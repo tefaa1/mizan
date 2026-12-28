@@ -1,0 +1,205 @@
+{
+  "stamp": {
+    "commit": "uncommitted",
+    "date": "2026-12-24T10:06:05Z",
+    "os": "Windows 11 Pro 10.0.26300",
+    "cpus": 20,
+    "memoryGb": 31.4,
+    "java": "25.0.4.1",
+    "node": "24.19.0",
+    "cpuModel": "Intel(R) Core(TM) Ultra 7 255HX",
+    "postgres": "17.12",
+    "dataset": "demo seed: 1286 orders, 6248 postings",
+    "quiet": false
+  },
+  "items": [
+    {
+      "id": "first-boot",
+      "label": "First boot to ready, with the seed template",
+      "target": "<= 180 s",
+      "targetValue": 180,
+      "unit": "s",
+      "measured": null,
+      "pass": null,
+      "missing": "the bench harness does not measure it yet"
+    },
+    {
+      "id": "open-demo",
+      "label": "Open the demo, with the sandbox claim",
+      "target": "p95 <= 2 s",
+      "targetValue": 2,
+      "unit": "s",
+      "measured": null,
+      "pass": null,
+      "missing": "the bench harness does not measure it yet"
+    },
+    {
+      "id": "clone",
+      "label": "Sandbox clone",
+      "target": "<= 10 s",
+      "targetValue": 10,
+      "unit": "s",
+      "measured": 3.478,
+      "statistic": "max of 10",
+      "samples": 10,
+      "dataset": "demo seed",
+      "atTargetScale": true,
+      "pass": null
+    },
+    {
+      "id": "list-p95",
+      "label": "List endpoints, 50 rows",
+      "target": "p95 <= 300 ms",
+      "targetValue": 300,
+      "unit": "ms",
+      "measured": 41.166,
+      "statistic": "p95 of the slowest of 6 endpoints",
+      "samples": 1200,
+      "dataset": "Egyptian entity of the demo seed",
+      "atTargetScale": false,
+      "pass": null
+    },
+    {
+      "id": "xlsx-50k",
+      "label": "Courier XLSX, 50,000 rows",
+      "target": "<= 20 s",
+      "targetValue": 20,
+      "unit": "s",
+      "measured": null,
+      "pass": null,
+      "missing": "the bench harness does not measure it yet"
+    },
+    {
+      "id": "csv-200k",
+      "label": "CSV, 200,000 rows",
+      "target": "<= 15 s",
+      "targetValue": 15,
+      "unit": "s",
+      "measured": null,
+      "pass": null,
+      "missing": "the bench harness does not measure it yet"
+    },
+    {
+      "id": "posting",
+      "label": "Set-based posting",
+      "target": ">= 5,000 postings/s",
+      "targetValue": 5000,
+      "unit": "postings/s",
+      "measured": null,
+      "pass": null,
+      "missing": "the bench harness does not measure it yet"
+    },
+    {
+      "id": "automatch-20k",
+      "label": "Auto-match 20,000 lines",
+      "target": "<= 30 s",
+      "targetValue": 30,
+      "unit": "s",
+      "measured": null,
+      "pass": null,
+      "missing": "the bench harness does not measure it yet"
+    },
+    {
+      "id": "tb-asof",
+      "label": "Trial balance as of a date",
+      "target": "p95 <= 1.5 s",
+      "targetValue": 1.5,
+      "unit": "s",
+      "measured": 0.027,
+      "statistic": "p95 over random dates",
+      "samples": 50,
+      "dataset": "Egyptian entity of the demo seed",
+      "atTargetScale": false,
+      "pass": null
+    },
+    {
+      "id": "vat-return",
+      "label": "VAT return build, one month",
+      "target": "<= 5 s",
+      "targetValue": 5,
+      "unit": "s",
+      "measured": null,
+      "pass": null,
+      "missing": "the bench harness does not measure it yet"
+    },
+    {
+      "id": "forecast-13w",
+      "label": "13-week forecast run",
+      "target": "<= 10 s",
+      "targetValue": 10,
+      "unit": "s",
+      "measured": null,
+      "pass": null,
+      "missing": "the bench harness does not measure it yet"
+    },
+    {
+      "id": "cockpit",
+      "label": "Cockpit",
+      "target": "p95 <= 1 s",
+      "targetValue": 1,
+      "unit": "s",
+      "measured": 0.618,
+      "statistic": "p95",
+      "samples": 100,
+      "dataset": "Egyptian entity of the demo seed",
+      "atTargetScale": false,
+      "pass": null
+    }
+  ],
+  "rush": {
+    "started": {
+      "runId": "bffefb8e-4f5e-42ab-9574-1dfa52262a8e",
+      "profile": "tour",
+      "orders": 600,
+      "files": 1
+    },
+    "summary": {
+      "pass": true,
+      "runId": "bffefb8e-4f5e-42ab-9574-1dfa52262a8e",
+      "events": 2736,
+      "orders": 600,
+      "samples": 112,
+      "postings": 2695,
+      "processed": 2736,
+      "failedWebhooks": 0,
+      "maxSampleGapMs": 1425,
+      "durationSeconds": 101.8,
+      "invariantChecks": 11,
+      "postingsPerSecond": 26.5,
+      "chainerLagMaxSeconds": 7,
+      "chainerLagP95Seconds": 5,
+      "invariantViolationsMax": 0,
+      "numberingLagMaxSeconds": 3,
+      "numberingLagP95Seconds": 0,
+      "chainerLagTargetSeconds": 10,
+      "slowestInvariantCheckMs": 15636,
+      "numberingLagTargetSeconds": 5
+    }
+  },
+  "forecast": {
+    "backtests": 11,
+    "horizons": [
+      {
+        "weeks": "1",
+        "wapeBp": 6821,
+        "biasBp": 6682,
+        "coverageBp": 3636,
+        "n": 11
+      },
+      {
+        "weeks": "2-4",
+        "wapeBp": 8528,
+        "biasBp": -8528,
+        "coverageBp": 0,
+        "n": 21
+      },
+      {
+        "weeks": "5-13",
+        "wapeBp": 10000,
+        "biasBp": -10000,
+        "coverageBp": 0,
+        "n": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "code": "OPENING",
+  "countryPack": "EG",
+  "purpose": "OPENING",
+  "nameEn": "Opening balances (go-live)",
+  "nameAr": "الأرصدة الافتتاحية",
+  "rules": [
+    {
+      "id": "opening",
+      "event": "GoLiveApproved",
+      "description": "Opening balances at cut-over {cutOverDate}",
+      "lines": [
+        {"forEach": "lines", "account": {"code": "{accountCode}"}, "amount": {"path": "amountMinor"}, "key": {"path": "openItemKey"}, "party": {"path": "partyId"}, "itemOpenedOn": {"path": "openedOn"}, "memo": "{reference}"},
+        {"account": {"systemKey": "OPENING_BALANCE_CLEARING"}, "amount": {"neg": {"sum": {"over": "lines", "of": {"path": "amountMinor"}}}}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "EG-WHT-v1",
+  "kind": "WHT",
+  "source": "Mizan box map over the withholding (advance payment) system, Form 41 quarters [T17]; box codes are Mizan's own. Verify per client.",
+  "lastVerified": "2026-11-01",
+  "computed": {"N1": "W1 + W2 + W3"},
+  "boxes": [
+    {"box": "W1", "labelEn": "Withheld 1% (supplies and contracting)", "labelAr": "خصم 1% (توريدات ومقاولات)", "tax": true},
+    {"box": "W2", "labelEn": "Withheld 3% (services)", "labelAr": "خصم 3% (خدمات)", "tax": true},
+    {"box": "W3", "labelEn": "Withheld 5% (commissions and professional fees)", "labelAr": "خصم 5% (عمولات وأتعاب مهنية)", "tax": true},
+    {"box": "N1", "labelEn": "Withholding payable", "labelAr": "ضريبة الخصم المستحقة السداد", "tax": false}
+  ]
+}

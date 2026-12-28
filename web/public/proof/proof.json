@@ -1,0 +1,675 @@
+{
+  "stamp": {
+    "generated": true,
+    "commit": "uncommitted",
+    "date": "2026-12-28T14:51:15Z",
+    "os": "Windows 11 Pro 10.0.26300",
+    "cpus": 20,
+    "memoryGb": 31.4,
+    "java": "25.0.4.1",
+    "node": "24.19.0"
+  },
+  "invariants": {
+    "source": "seed tenant, after the build (artifact invariants-seed.json)",
+    "checks": [
+      {
+        "id": "cash_at_courier_keys_known",
+        "label": "Every open cash-at-courier item is a shipment of the entity or an opening item",
+        "violations": 0
+      },
+      {
+        "id": "entity_seq_gapless",
+        "label": "Numbered journals carry a gapless sequence per legal entity",
+        "violations": 0
+      },
+      {
+        "id": "frozen_balances_match",
+        "label": "Frozen balances of CLOSED periods equal the sums of their postings",
+        "violations": 0
+      },
+      {
+        "id": "journals_balanced_functional",
+        "label": "Every journal has at least two postings and sums to zero in the functional currency",
+        "violations": 0
+      },
+      {
+        "id": "journals_balanced_per_currency",
+        "label": "Every journal sums to zero in each transaction currency",
+        "violations": 0
+      },
+      {
+        "id": "no_posting_after_close",
+        "label": "No posting was written into a closed period after it closed",
+        "violations": 0
+      },
+      {
+        "id": "numbering_gapless",
+        "label": "Journal numbers are gapless per entity and year",
+        "violations": 0
+      },
+      {
+        "id": "one_live_journal_per_event",
+        "label": "Every business event has at most one live journal, and each generation follows a reversed one",
+        "violations": 0
+      },
+      {
+        "id": "open_items_match_postings",
+        "label": "Every open item's balance, functional balance and posting count equal its postings",
+        "violations": 0
+      },
+      {
+        "id": "open_items_not_crossed",
+        "label": "No open item crossed zero: balance and original stay on the item's side",
+        "violations": 0
+      },
+      {
+        "id": "reversals_mirror_live_journals",
+        "label": "Every reversal negates exactly the lines of a journal that is not itself a reversal",
+        "violations": 0
+      },
+      {
+        "id": "waterfall_bands_sum",
+        "label": "The COD waterfall bands add up to the expected COD",
+        "violations": 0
+      }
+    ]
+  },
+  "rls": {
+    "source": "rls-coverage.json",
+    "readable": {
+      "table": 63,
+      "partition": 0,
+      "view": 69,
+      "matview": 0,
+      "foreign": 0
+    },
+    "covered": 130,
+    "exceptions": [
+      {
+        "relation": "public.tenant",
+        "reason": "read-only to the app role: the platform reads a tenant before one is bound (sign-in, demo sessions); its few writes go through narrow SECURITY DEFINER functions"
+      },
+      {
+        "relation": "public.work_item",
+        "reason": "the cross-tenant work queue: the claim must see every tenant's due work; each job then runs bound to its own tenant"
+      }
+    ],
+    "uncovered": []
+  },
+  "tests": {
+    "backendUnit": {
+      "passed": 686,
+      "total": 687,
+      "failed": 0,
+      "skipped": 1,
+      "source": "backend/target/surefire-reports/TEST-*.xml (116 files)"
+    },
+    "backendIntegration": {
+      "passed": 571,
+      "total": 571,
+      "failed": 0,
+      "skipped": 0,
+      "source": "backend/target/failsafe-reports/TEST-*.xml (84 files)"
+    },
+    "webUnit": {
+      "passed": 342,
+      "total": 342,
+      "failed": 0,
+      "skipped": 0,
+      "source": "web/target/vitest-report.json"
+    },
+    "tours": {
+      "passed": 20,
+      "total": 20,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "source": "e2e/artifacts/playwright-report.json (Playwright project edge; e2e/tests and e2e/tours)"
+    }
+  },
+  "spikes": [
+    {
+      "id": "a",
+      "name": "Set-based posting",
+      "target": ">= 5,000 postings/s",
+      "measured": 1360,
+      "unit": "postings/s",
+      "pass": false,
+      "artifact": "spike-a-posting.json"
+    },
+    {
+      "id": "b",
+      "name": "Seed build and clone",
+      "target": "clone <= 10 s",
+      "measured": 2.29,
+      "unit": "s",
+      "pass": true,
+      "artifact": "spike-b-seed-clone.json"
+    },
+    {
+      "id": "c",
+      "name": "Hard layout through its mapped template",
+      "target": "parses and passes the oracle",
+      "measured": "VERIFIED",
+      "unit": null,
+      "pass": true,
+      "artifact": "spike-c-hard-layout.json"
+    },
+    {
+      "id": "d",
+      "name": "Subset-sum at the candidate cap",
+      "target": "<= 200 ms and agrees with brute force",
+      "measured": 5,
+      "unit": "ms",
+      "pass": true,
+      "artifact": "spike-d-subset-sum.json"
+    }
+  ],
+  "tourMatrix": {
+    "source": "e2e/artifacts/tour-matrix.json",
+    "stamp": {
+      "commit": "uncommitted",
+      "date": "2026-12-28T14:50:59.235Z",
+      "os": "Windows 11 Pro 10.0.26300",
+      "cpuModel": "Intel(R) Core(TM) Ultra 7 255HX",
+      "cpus": 20,
+      "memoryGb": 31.4
+    },
+    "runs": [
+      {
+        "tour": "r1",
+        "aiMode": "off",
+        "passed": 1,
+        "total": 1,
+        "aiCallRows": 0,
+        "aiControls": 0
+      },
+      {
+        "tour": "r2a",
+        "aiMode": "off",
+        "passed": 1,
+        "total": 1,
+        "aiCallRows": 0,
+        "aiControls": 0
+      },
+      {
+        "tour": "r2b",
+        "aiMode": "off",
+        "passed": 1,
+        "total": 1,
+        "aiCallRows": 0,
+        "aiControls": 0
+      },
+      {
+        "tour": "r2c",
+        "aiMode": "off",
+        "passed": 1,
+        "total": 1,
+        "aiCallRows": 0,
+        "aiControls": 0
+      },
+      {
+        "tour": "r3",
+        "aiMode": "off",
+        "passed": 1,
+        "total": 1,
+        "aiCallRows": 0,
+        "aiControls": 0
+      },
+      {
+        "tour": "r3",
+        "aiMode": "mock",
+        "passed": 1,
+        "total": 1,
+        "aiCallRows": 3,
+        "aiControls": null
+      }
+    ]
+  },
+  "benchmarks": {
+    "source": "proof/bench/2026-12-24-dev.json",
+    "stamp": {
+      "commit": "uncommitted",
+      "date": "2026-12-24T10:06:05Z",
+      "os": "Windows 11 Pro 10.0.26300",
+      "cpus": 20,
+      "memoryGb": 31.4,
+      "java": "25.0.4.1",
+      "node": "24.19.0",
+      "cpuModel": "Intel(R) Core(TM) Ultra 7 255HX",
+      "postgres": "17.12",
+      "dataset": "demo seed: 1286 orders, 6248 postings",
+      "quiet": false
+    },
+    "items": [
+      {
+        "id": "first-boot",
+        "label": "First boot to ready, with the seed template",
+        "target": "<= 180 s",
+        "targetValue": 180,
+        "unit": "s",
+        "measured": null,
+        "pass": null,
+        "missing": "the bench harness does not measure it yet"
+      },
+      {
+        "id": "open-demo",
+        "label": "Open the demo, with the sandbox claim",
+        "target": "p95 <= 2 s",
+        "targetValue": 2,
+        "unit": "s",
+        "measured": null,
+        "pass": null,
+        "missing": "the bench harness does not measure it yet"
+      },
+      {
+        "id": "clone",
+        "label": "Sandbox clone",
+        "target": "<= 10 s",
+        "targetValue": 10,
+        "unit": "s",
+        "measured": 3.478,
+        "statistic": "max of 10",
+        "samples": 10,
+        "dataset": "demo seed",
+        "atTargetScale": true,
+        "pass": null
+      },
+      {
+        "id": "list-p95",
+        "label": "List endpoints, 50 rows",
+        "target": "p95 <= 300 ms",
+        "targetValue": 300,
+        "unit": "ms",
+        "measured": 41.166,
+        "statistic": "p95 of the slowest of 6 endpoints",
+        "samples": 1200,
+        "dataset": "Egyptian entity of the demo seed",
+        "atTargetScale": false,
+        "pass": null
+      },
+      {
+        "id": "xlsx-50k",
+        "label": "Courier XLSX, 50,000 rows",
+        "target": "<= 20 s",
+        "targetValue": 20,
+        "unit": "s",
+        "measured": null,
+        "pass": null,
+        "missing": "the bench harness does not measure it yet"
+      },
+      {
+        "id": "csv-200k",
+        "label": "CSV, 200,000 rows",
+        "target": "<= 15 s",
+        "targetValue": 15,
+        "unit": "s",
+        "measured": null,
+        "pass": null,
+        "missing": "the bench harness does not measure it yet"
+      },
+      {
+        "id": "posting",
+        "label": "Set-based posting",
+        "target": ">= 5,000 postings/s",
+        "targetValue": 5000,
+        "unit": "postings/s",
+        "measured": null,
+        "pass": null,
+        "missing": "the bench harness does not measure it yet"
+      },
+      {
+        "id": "automatch-20k",
+        "label": "Auto-match 20,000 lines",
+        "target": "<= 30 s",
+        "targetValue": 30,
+        "unit": "s",
+        "measured": null,
+        "pass": null,
+        "missing": "the bench harness does not measure it yet"
+      },
+      {
+        "id": "tb-asof",
+        "label": "Trial balance as of a date",
+        "target": "p95 <= 1.5 s",
+        "targetValue": 1.5,
+        "unit": "s",
+        "measured": 0.027,
+        "statistic": "p95 over random dates",
+        "samples": 50,
+        "dataset": "Egyptian entity of the demo seed",
+        "atTargetScale": false,
+        "pass": null
+      },
+      {
+        "id": "vat-return",
+        "label": "VAT return build, one month",
+        "target": "<= 5 s",
+        "targetValue": 5,
+        "unit": "s",
+        "measured": null,
+        "pass": null,
+        "missing": "the bench harness does not measure it yet"
+      },
+      {
+        "id": "forecast-13w",
+        "label": "13-week forecast run",
+        "target": "<= 10 s",
+        "targetValue": 10,
+        "unit": "s",
+        "measured": null,
+        "pass": null,
+        "missing": "the bench harness does not measure it yet"
+      },
+      {
+        "id": "cockpit",
+        "label": "Cockpit",
+        "target": "p95 <= 1 s",
+        "targetValue": 1,
+        "unit": "s",
+        "measured": 0.618,
+        "statistic": "p95",
+        "samples": 100,
+        "dataset": "Egyptian entity of the demo seed",
+        "atTargetScale": false,
+        "pass": null
+      }
+    ]
+  },
+  "rush": {
+    "source": "proof/bench/2026-12-24-dev.json#rush",
+    "stamp": {
+      "commit": "uncommitted",
+      "date": "2026-12-24T10:06:05Z",
+      "os": "Windows 11 Pro 10.0.26300",
+      "cpus": 20,
+      "memoryGb": 31.4,
+      "java": "25.0.4.1",
+      "node": "24.19.0",
+      "cpuModel": "Intel(R) Core(TM) Ultra 7 255HX",
+      "postgres": "17.12",
+      "dataset": "demo seed: 1286 orders, 6248 postings",
+      "quiet": false
+    },
+    "profile": "tour",
+    "summary": {
+      "pass": true,
+      "runId": "bffefb8e-4f5e-42ab-9574-1dfa52262a8e",
+      "events": 2736,
+      "orders": 600,
+      "samples": 112,
+      "postings": 2695,
+      "processed": 2736,
+      "failedWebhooks": 0,
+      "maxSampleGapMs": 1425,
+      "durationSeconds": 101.8,
+      "invariantChecks": 11,
+      "postingsPerSecond": 26.5,
+      "chainerLagMaxSeconds": 7,
+      "chainerLagP95Seconds": 5,
+      "invariantViolationsMax": 0,
+      "numberingLagMaxSeconds": 3,
+      "numberingLagP95Seconds": 0,
+      "chainerLagTargetSeconds": 10,
+      "slowestInvariantCheckMs": 15636,
+      "numberingLagTargetSeconds": 5
+    }
+  },
+  "detectors": {
+    "source": "backend/target/artifacts/detector-eval.json",
+    "stamp": {
+      "date": "2026-12-24T09:36:07.315195700Z",
+      "javaVersion": "25.0.4.1",
+      "osName": "Windows 11",
+      "cpus": 20,
+      "memoryGb": 31.4,
+      "os": "Windows 11"
+    },
+    "label": "synthetic, held-out",
+    "generator": {
+      "config": "GeneratorConfig.detectorHeldOut() with DetectorPack",
+      "effectiveSeed": -6615011694129091000,
+      "frozenAt": "2026-12-22T15:52:42Z",
+      "labels": 195,
+      "exceptionsFound": 216
+    },
+    "types": [
+      {
+        "type": "DELIVERED_NOT_REMITTED",
+        "recall": {
+          "k": 15,
+          "n": 15,
+          "wilson95": [
+            0.7961107336956521,
+            1
+          ]
+        },
+        "precision": {
+          "k": 15,
+          "n": 44,
+          "wilson95": [
+            0.21875632628639946,
+            0.4886113202806049
+          ]
+        }
+      },
+      {
+        "type": "DUPLICATE_CHARGE",
+        "recall": {
+          "k": 25,
+          "n": 25,
+          "wilson95": [
+            0.8668035060468213,
+            1
+          ]
+        },
+        "precision": {
+          "k": 25,
+          "n": 25,
+          "wilson95": [
+            0.8668035060468213,
+            1
+          ]
+        }
+      },
+      {
+        "type": "FEE_OVERCHARGE",
+        "recall": {
+          "k": 51,
+          "n": 51,
+          "wilson95": [
+            0.9299509861127319,
+            0.9999999999999999
+          ]
+        },
+        "precision": {
+          "k": 57,
+          "n": 57,
+          "wilson95": [
+            0.936858991216536,
+            0.9999999999999999
+          ]
+        }
+      },
+      {
+        "type": "SHORT_COLLECTION",
+        "recall": {
+          "k": 39,
+          "n": 39,
+          "wilson95": [
+            0.9103301463997611,
+            1
+          ]
+        },
+        "precision": {
+          "k": 43,
+          "n": 43,
+          "wilson95": [
+            0.9179874299767729,
+            1
+          ]
+        }
+      },
+      {
+        "type": "STATUS_CONFLICT",
+        "recall": {
+          "k": 20,
+          "n": 20,
+          "wilson95": [
+            0.8388698745050667,
+            1
+          ]
+        },
+        "precision": {
+          "k": 22,
+          "n": 22,
+          "wilson95": [
+            0.8513404742740388,
+            1
+          ]
+        }
+      },
+      {
+        "type": "UNKNOWN_SHIPMENT",
+        "recall": {
+          "k": 10,
+          "n": 10,
+          "wilson95": [
+            0.7224598312333834,
+            1
+          ]
+        },
+        "precision": {
+          "k": 10,
+          "n": 10,
+          "wilson95": [
+            0.7224598312333834,
+            1
+          ]
+        }
+      },
+      {
+        "type": "WEIGHT_BAND_DISPUTE",
+        "recall": {
+          "k": 15,
+          "n": 15,
+          "wilson95": [
+            0.7961107336956521,
+            1
+          ]
+        },
+        "precision": {
+          "k": 15,
+          "n": 15,
+          "wilson95": [
+            0.7961107336956521,
+            1
+          ]
+        }
+      }
+    ],
+    "hardClass": [
+      {
+        "id": "overcharge-just-above-tolerance",
+        "recall": {
+          "k": 6,
+          "n": 10,
+          "wilson95": [
+            0.3126695474501863,
+            0.8318224187964902
+          ]
+        }
+      },
+      {
+        "id": "status-conflict-in-partial:SHORT_COLLECTION",
+        "recall": {
+          "k": 4,
+          "n": 4,
+          "wilson95": [
+            0.5100999795960008,
+            1
+          ]
+        }
+      },
+      {
+        "id": "status-conflict-in-partial:STATUS_CONFLICT",
+        "recall": {
+          "k": 2,
+          "n": 6,
+          "wilson95": [
+            0.09676933255921683,
+            0.7000116786584712
+          ]
+        }
+      }
+    ]
+  },
+  "forecast": {
+    "source": "proof/bench/2026-12-24-dev.json#forecast",
+    "stamp": {
+      "commit": "uncommitted",
+      "date": "2026-12-24T10:06:05Z",
+      "os": "Windows 11 Pro 10.0.26300",
+      "cpus": 20,
+      "memoryGb": 31.4,
+      "java": "25.0.4.1",
+      "node": "24.19.0",
+      "cpuModel": "Intel(R) Core(TM) Ultra 7 255HX",
+      "postgres": "17.12",
+      "dataset": "demo seed: 1286 orders, 6248 postings",
+      "quiet": false
+    },
+    "label": "simulation: generated history, not client data",
+    "scope": "inflows only",
+    "backtests": 11,
+    "horizons": [
+      {
+        "weeks": "1",
+        "wapeBp": 6821,
+        "biasBp": 6682,
+        "coverageBp": 3636,
+        "n": 11
+      },
+      {
+        "weeks": "2-4",
+        "wapeBp": 8528,
+        "biasBp": -8528,
+        "coverageBp": 0,
+        "n": 21
+      },
+      {
+        "weeks": "5-13",
+        "wapeBp": 10000,
+        "biasBp": -10000,
+        "coverageBp": 0,
+        "n": 10
+      }
+    ]
+  },
+  "aiEvals": {
+    "status": "no-live-run",
+    "items": [],
+    "replay": {
+      "source": "backend/target/artifacts/eval-replay.json",
+      "stamp": {
+        "date": "2026-12-24T09:45:20.424Z",
+        "commit": null,
+        "os": "Windows_NT 10.0.26300",
+        "cpus": 20
+      },
+      "cases": 14,
+      "byProvenance": {
+        "authored": 14
+      },
+      "verdictRegressions": 0
+    }
+  },
+  "aiSpend": {
+    "source": "eval/results/*.json",
+    "liveUsd": 0,
+    "liveCalls": 0,
+    "mockExcluded": true,
+    "costPerOnboardedLayoutUsd": null,
+    "costPerCorrectSuggestionUsd": null
+  }
+}

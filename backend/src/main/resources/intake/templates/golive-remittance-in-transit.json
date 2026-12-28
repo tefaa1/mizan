@@ -1,0 +1,35 @@
+{
+  "name": "Go-live remittances in transit CSV",
+  "kind": "OPENING_ITEMS",
+  "counterpartyCode": null,
+  "sampleFile": "opening-items-swift-remittance-in-transit.csv",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "CSV",
+    "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+    "header": {"firstRow": 1, "rowCount": 1},
+    "data": {"firstRow": 2, "end": "LAST_ROW"},
+    "columns": [
+      {"field": "ACCOUNT_CODE", "header": ["account_code"]},
+      {"field": "PROVIDER_CODE", "header": ["provider_code"]},
+      {"field": "ITEM_STATEMENT_REF", "header": ["statement_ref"]},
+      {"field": "ITEM_PERIOD_START", "header": ["period_start"]},
+      {"field": "ITEM_PERIOD_END", "header": ["period_end"]},
+      {"field": "ITEM_DATE", "header": ["statement_date"]},
+      {"field": "AMOUNT", "header": ["net_amount"]},
+      {"field": "CURRENCY", "header": ["currency"]}
+    ],
+    "defaults": {"ITEM_TYPE": "REMITTANCE_IN_TRANSIT"},
+    "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+    "dates": "YMD",
+    "rowFilters": [{"filter": "SKIP_BLANK"}],
+    "statement": {
+      "STATEMENT_REF": {"source": "FILE_NAME", "part": "STEM"},
+      "STATEMENT_DATE": {"source": "ENTITY_OPENING_DATE"},
+      "PERIOD_START": {"source": "ENTITY_OPENING_DATE"},
+      "PERIOD_END": {"source": "ENTITY_OPENING_DATE"},
+      "COUNTERPARTY_CODE": {"source": "DATA_COLUMN", "field": "PROVIDER_CODE", "pick": "FIRST"}
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "PCB bank statement XLSX",
+  "kind": "BANK",
+  "counterpartyCode": "PCB",
+  "sampleFile": "pcb-statement-2026-11.xlsx",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "XLSX",
+    "sheet": {"name": "كشف الحساب"},
+    "header": {"firstRow": 7, "rowCount": 1},
+    "data": {"firstRow": 8, "end": "LAST_ROW"},
+    "columns": [
+      {"field": "BOOKING_DATE", "header": ["التاريخ"]},
+      {"field": "VALUE_DATE", "header": ["تاريخ القيمة"]},
+      {"field": "DESCRIPTION", "header": ["البيان"]},
+      {"field": "DEBIT", "header": ["مدين"]},
+      {"field": "CREDIT", "header": ["دائن"]},
+      {"field": "BALANCE_AFTER", "header": ["الرصيد"]}
+    ],
+    "numbers": {"digits": "AUTO", "decimalSeparator": "DOT", "thousandsSeparator": "COMMA", "sign": "DEBIT_CREDIT"},
+    "dates": "DMY",
+    "rowFilters": [
+      {"filter": "SKIP_BLANK"},
+      {"filter": "SKIP_LABEL", "column": "C", "labels": ["رصيد افتتاحي"]},
+      {"filter": "STOP_AT_LABEL", "column": "C", "labels": ["إجمالي الحركات", "رصيد ختامي"]}
+    ],
+    "statement": {
+      "ACCOUNT_REF": {"source": "CELL", "cell": "B4"},
+      "PERIOD_START": {"source": "DATE_RANGE_CELL", "cell": "B5", "part": "FIRST"},
+      "PERIOD_END": {"source": "DATE_RANGE_CELL", "cell": "B5", "part": "SECOND"},
+      "CURRENCY": {"source": "CELL", "cell": "D5"},
+      "OPENING_BALANCE": {"source": "LABELED_VALUE", "labelColumn": "C", "label": "رصيد افتتاحي", "valueColumn": "F"},
+      "CLOSING_BALANCE": {"source": "LABELED_VALUE", "labelColumn": "C", "label": "رصيد ختامي", "valueColumn": "F"}
+    },
+    "totals": {
+      "DEBIT_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "C", "label": "إجمالي الحركات", "valueColumn": "D"},
+      "CREDIT_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "C", "label": "إجمالي الحركات", "valueColumn": "E"}
+    }
+  }
+}

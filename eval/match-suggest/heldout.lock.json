@@ -1,0 +1,330 @@
+{
+  "set" : "match-suggest",
+  "split" : "heldout",
+  "generatorConfig" : "LeftoverPack.heldOut()",
+  "effectiveSeed" : -8460924591397573048,
+  "items" : [
+    {
+      "itemId" : "B-H001",
+      "itemSha256" : "4d31dff710222821d34a455460cc79de548d29b461b6aeba119e5ce372931c84"
+    },
+    {
+      "itemId" : "B-H002",
+      "itemSha256" : "9560301f51b4c2d46acab71a491d173d388c6dc3f6b5838a308e9c9790eba4fe"
+    },
+    {
+      "itemId" : "B-H003",
+      "itemSha256" : "8a1318aead55a95f9282182c39a2eea1f8edef5c26a70f945c73e4254010cba7"
+    },
+    {
+      "itemId" : "B-H004",
+      "itemSha256" : "5757487b90c6560f11c3e400ca8defe78e2af93ddc1a6665f3e7fca842e4919f"
+    },
+    {
+      "itemId" : "B-H005",
+      "itemSha256" : "e1fdf1e0a7d79e3d809c9784888d8c5a4d329f671309a92ef4e8e0391c149ea9"
+    },
+    {
+      "itemId" : "B-H006",
+      "itemSha256" : "98b33946747479fafc9118580f7febed5af6e35871c75d602a08e8d1922398f0"
+    },
+    {
+      "itemId" : "B-H007",
+      "itemSha256" : "350ab55f287f779524fe0b1809f97c6e1558d2639ca02cddd83e46d81fa79d97"
+    },
+    {
+      "itemId" : "B-H008",
+      "itemSha256" : "211830afcc248883a6c3abdf33f421dd8f16256d20b74f466a3342d857fdeb58"
+    },
+    {
+      "itemId" : "B-H009",
+      "itemSha256" : "c513350c40d51eab5905dd683aef14044e0338fc0b60c063d0da89854785bcab"
+    },
+    {
+      "itemId" : "B-H010",
+      "itemSha256" : "828cd72ee1b75dc3c34e6ca50bbefdd5641638542a7b1327e5ac80f29f9195a0"
+    },
+    {
+      "itemId" : "B-H011",
+      "itemSha256" : "98b477008adea13d5c64bae1a2908927b6a2601571a35b47a6c5f710469ee472"
+    },
+    {
+      "itemId" : "B-H012",
+      "itemSha256" : "1a3bf80a26e811920ba3f5d5e4858db9a89d887c9bd5b8c5a3013a0c4d521564"
+    },
+    {
+      "itemId" : "B-H013",
+      "itemSha256" : "f2b25e179d057f12a88962dcc689458729ab6f0fa28160d7e7aeb1edd3914438"
+    },
+    {
+      "itemId" : "B-H014",
+      "itemSha256" : "61948149491c42451ee3920271cacc6945a729a013e18f29d4bdba5d57808636"
+    },
+    {
+      "itemId" : "B-H015",
+      "itemSha256" : "8478e7aecd203cb35a6e2389dde4151fb181580e2d6da338153a33c602e2a074"
+    },
+    {
+      "itemId" : "B-H016",
+      "itemSha256" : "434de6189852edbf2a4b7f71ff52c26b00bbca70799df1fcf57db45f9bb03119"
+    },
+    {
+      "itemId" : "B-H017",
+      "itemSha256" : "a777f14dab943fbef9e3e503968ef2a7ee42205344ec4d6612911a6e4065c885"
+    },
+    {
+      "itemId" : "B-H018",
+      "itemSha256" : "750349ff37032d6074ec891e4ec19199db9b4985a800af9d2739313d95baca48"
+    },
+    {
+      "itemId" : "B-H019",
+      "itemSha256" : "979a417135c8991429500cba6d802ea46b177592b9590f2881a3526d9255c250"
+    },
+    {
+      "itemId" : "B-H020",
+      "itemSha256" : "4e99691bf96badcf35fba0bb743b39ae4162d1afc3daf0d304f148e170055345"
+    },
+    {
+      "itemId" : "B-H021",
+      "itemSha256" : "62082f4b40705992cda68113809dffde68c531e0b1ec95bfe94cabe6ef6fb8bd"
+    },
+    {
+      "itemId" : "B-H022",
+      "itemSha256" : "8828ed6cf04aac57ca5ebdfe8fad424c523a8dc579ddba03c2fd90d66811b178"
+    },
+    {
+      "itemId" : "B-H023",
+      "itemSha256" : "aa7a9c46abbf82af30083cd9487b1ccc128031817975903af6aecee0606d1e27"
+    },
+    {
+      "itemId" : "B-H024",
+      "itemSha256" : "91460e69e86b561347556e38c03867e8701c3d62bd3a9423949e4023094a9796"
+    },
+    {
+      "itemId" : "B-H025",
+      "itemSha256" : "70aa0368a11d08ad34c784c2bfbdb616ddfbcacb94963452a2d97fa59f136959"
+    },
+    {
+      "itemId" : "B-H026",
+      "itemSha256" : "cf9a8bf44439305d7459993814e556fb03ef619d030ceae37cd128ebd9175dc5"
+    },
+    {
+      "itemId" : "B-H027",
+      "itemSha256" : "a7e1062be685d1d127e1926343458ef1f92c5870c60c15ff87f79bda218d6185"
+    },
+    {
+      "itemId" : "B-H028",
+      "itemSha256" : "c3a1c07ceb6097ab3da3b8cc78f7eae9dea223bfa34e6ce24155c5d50bbad2f0"
+    },
+    {
+      "itemId" : "B-H029",
+      "itemSha256" : "6bea2bb428b147bfae14189b9545e0e26a532b5d5f81bd2e0a21de7450b56d53"
+    },
+    {
+      "itemId" : "B-H030",
+      "itemSha256" : "3e12895fc74b24c2316988a8f989730f934aa918b4cb372e4cf8a065183202a5"
+    },
+    {
+      "itemId" : "B-H031",
+      "itemSha256" : "36f59feec0dca2aab7bb4bbdaa581a1874a4f892bd11844ba79fe2d5a97f4d54"
+    },
+    {
+      "itemId" : "B-H032",
+      "itemSha256" : "f2b107078f90f95da15bfeb7d1cf27fef1aaa40fbf6611a0dc6daad98d76d097"
+    },
+    {
+      "itemId" : "B-H033",
+      "itemSha256" : "a2f56274d4c2d2f79915b01e3eacaea5743ee80430635585bd8cb241d370e3fa"
+    },
+    {
+      "itemId" : "B-H034",
+      "itemSha256" : "98525ff34f5adbf32d587af92d489db418d50f533fa95138841c344a97c6b9b4"
+    },
+    {
+      "itemId" : "B-H035",
+      "itemSha256" : "525cca03d9f47b3471ca5f9a674bf82619537371b8624659784fc699d498aeb0"
+    },
+    {
+      "itemId" : "B-H036",
+      "itemSha256" : "5b918321ed50d7265ad12740287865aa4403994da524015020d89301813227e6"
+    },
+    {
+      "itemId" : "B-H037",
+      "itemSha256" : "a40cad29429d67ce55466cdf799af1b3822f4118c611685b0af077505ad4bd38"
+    },
+    {
+      "itemId" : "B-H038",
+      "itemSha256" : "0dea282c5b72971a695837312bcef8d86807704ebdd73c4d590a1e2354ffd947"
+    },
+    {
+      "itemId" : "B-H039",
+      "itemSha256" : "fec3f678d28e027e880fb74e87c7b12292869c370955a4fdae851654832d430b"
+    },
+    {
+      "itemId" : "B-H040",
+      "itemSha256" : "ec5199661352acabcea01b7f14fb39aa6574a9c82515966293b4943728f0a542"
+    },
+    {
+      "itemId" : "B-H041",
+      "itemSha256" : "474aca0422dfb21e51d512d470e033c4677f35901b808f21aad8b01d3b6adf5c"
+    },
+    {
+      "itemId" : "B-H042",
+      "itemSha256" : "cc73111ccab6743699699014711f1bb218586dbb81769634058d324dc2b3b658"
+    },
+    {
+      "itemId" : "B-H043",
+      "itemSha256" : "e7ffafc86cd2d6b00c5e7ce34386d2e8c018924b59268c39769d3f4185d97337"
+    },
+    {
+      "itemId" : "B-H044",
+      "itemSha256" : "b55316c9f51de56df8cdfb997256d43e0dbf21f5837c7f15902a75b3ef1e6067"
+    },
+    {
+      "itemId" : "B-H045",
+      "itemSha256" : "c40a88c7316b47421cd71822fe42f7ab59464ec0d0a9a4df82e54df7412361d2"
+    },
+    {
+      "itemId" : "B-H046",
+      "itemSha256" : "59f05122717cc4fe20f7da64218d8dae5c57c65b2ae623c8801442ccc8f0bd59"
+    },
+    {
+      "itemId" : "B-H047",
+      "itemSha256" : "1bd7cd97276ef516b1d1a6da9fc3a0cd9b145a8a1c6e8dc9a4e28fd177db44bf"
+    },
+    {
+      "itemId" : "B-H048",
+      "itemSha256" : "b99ee624bd1e8bdbbc085bf07bf9a446aef93558dddbf27d857e76aec108d8e0"
+    },
+    {
+      "itemId" : "B-H049",
+      "itemSha256" : "9808f53706c11ec89627790b148b31c49ba1f577ee78e3b0f003e611a226d087"
+    },
+    {
+      "itemId" : "B-H050",
+      "itemSha256" : "17ef5b8dadd4227b3a5828dc9ce8d3e79a76c45168b4a583fa244266e4ae7059"
+    },
+    {
+      "itemId" : "B-H051",
+      "itemSha256" : "1437f8906ceecc3eb11ea37962737f3de5ab54d6faf90c896e8e28b26c65e38b"
+    },
+    {
+      "itemId" : "B-H052",
+      "itemSha256" : "ef08a7f97b1a628cb18d459024fdd9e53ff5f38b9a3e721847cfbf2ed55fc869"
+    },
+    {
+      "itemId" : "B-H053",
+      "itemSha256" : "97e01a3925f57795c82421b47e69f7da57d7506c95af07b5f1994a44986c92d6"
+    },
+    {
+      "itemId" : "B-H054",
+      "itemSha256" : "184e5c0c9a4ffe074aad77465a4aee20719d5a959c97a993cc6cabfcd30ef9f7"
+    },
+    {
+      "itemId" : "B-H055",
+      "itemSha256" : "1572a1713c265bdbbfaefb87b9a52012df84b17616bbac5defd3fc6522efa00b"
+    },
+    {
+      "itemId" : "B-H056",
+      "itemSha256" : "e862a476025ffca98baf4fc53a7d73bd0ca8c4a321b2b7fab292e1d477e0c74a"
+    },
+    {
+      "itemId" : "B-H057",
+      "itemSha256" : "678f5c19bcdee84b4f5ee4c6c256c1f4e43b925cbcbacff3434dd07c540c7394"
+    },
+    {
+      "itemId" : "B-H058",
+      "itemSha256" : "b6e5083c0c6ed5be29118018d6850dfc6b347bbc8ef74bbbb809151ccce782b2"
+    },
+    {
+      "itemId" : "B-H059",
+      "itemSha256" : "dd4ce7eca6ba49ad7b473d05efdd9d1fa6ebc5dec018743b904aa3e616c836a1"
+    },
+    {
+      "itemId" : "B-H060",
+      "itemSha256" : "c11eefef4a7c05c48077aca74bdc8f3d5f9487f356e6468fb0961be250f54aac"
+    },
+    {
+      "itemId" : "B-H061",
+      "itemSha256" : "adffc5e615a5e2dc98ce114af93452ad68f010bab5b04fa408ff3a1e735ee334"
+    },
+    {
+      "itemId" : "B-H062",
+      "itemSha256" : "f7c7b38ef9112651481dc9e8856484546372bfca5d7cfc0eeecb6b549b560852"
+    },
+    {
+      "itemId" : "B-H063",
+      "itemSha256" : "1f5eb389dd6b1c861d7222b6c57b00a42728aa17b766ffcb0f3c33172cea881c"
+    },
+    {
+      "itemId" : "B-H064",
+      "itemSha256" : "6c33019060e2e3da1c6c3e4d86764302964427d648b717baee2598108f3749bb"
+    },
+    {
+      "itemId" : "B-H065",
+      "itemSha256" : "54ba4a9a7bb3033e2280e38aef6c33daa32c6460e80502565cf28b902f721d32"
+    },
+    {
+      "itemId" : "B-H066",
+      "itemSha256" : "91b9bdb91dc469f4a257c706a7ad33c7abe1adbd5c8bb16ddb46993f57beb0d9"
+    },
+    {
+      "itemId" : "B-H067",
+      "itemSha256" : "7ab552c483b6007c3f23855add5f0ff9d8a8909ba53f58acab068b28feb3e970"
+    },
+    {
+      "itemId" : "B-H068",
+      "itemSha256" : "f21d0d0b7f244920866ae4b98f753ea95f0d1ff9b42674dd15fbca7932f1ddd4"
+    },
+    {
+      "itemId" : "B-H069",
+      "itemSha256" : "12b531e4f85bf2847d0273b154772077452283120e34363a5f1541d5339b624d"
+    },
+    {
+      "itemId" : "B-H070",
+      "itemSha256" : "3a82739be162856bc26afdd588a650c73ca2d0e6ec00e366aacf3ac60287f86d"
+    },
+    {
+      "itemId" : "B-H071",
+      "itemSha256" : "1eca0b56ea917fc833939ebdbe7d94c98762dfc9315eeea453019538d689d43e"
+    },
+    {
+      "itemId" : "B-H072",
+      "itemSha256" : "632b6c0f732337bb4a933d92ef82e3dbe657524fd0deb07a613adb4801f74bc2"
+    },
+    {
+      "itemId" : "B-H073",
+      "itemSha256" : "5ebd23fadf01d3de1d618710e0e1fd7629be876b86e33a2b2ff70bfc5448f6a8"
+    },
+    {
+      "itemId" : "B-H074",
+      "itemSha256" : "05fd78f5560bf42730c95f829d1d859981938a0cc78acd1dadb768156bdf558c"
+    },
+    {
+      "itemId" : "B-H075",
+      "itemSha256" : "dff3dbb617899ef17fa5a6ee1a988ee8d701ba1868f65721fd0101641b8e51a0"
+    },
+    {
+      "itemId" : "B-H076",
+      "itemSha256" : "7701a81034b8764ded23f519e7f2bea32d3139034f4a3d41543afe44d233eb38"
+    },
+    {
+      "itemId" : "B-H077",
+      "itemSha256" : "8ea5a31ea81407d82f5e98aaac328d3fc1ac988779a851546a05e0a50fb63a8e"
+    },
+    {
+      "itemId" : "B-H078",
+      "itemSha256" : "5e0084f4f58e0736634de745cd27766c8a37b888b6030fcf9e21bb8f515b4f14"
+    },
+    {
+      "itemId" : "B-H079",
+      "itemSha256" : "68304a5d2f949da6428a212522f71967aaba4fc5399253952f1affcefaa328b9"
+    },
+    {
+      "itemId" : "B-H080",
+      "itemSha256" : "b6925749f1c2ccf492f1bb7c999bd416eb3be2de33a8ca43393413938a4a6375"
+    }
+  ],
+  "frozenAt" : "2026-12-22T15:52:42Z",
+  "commit" : null
+}

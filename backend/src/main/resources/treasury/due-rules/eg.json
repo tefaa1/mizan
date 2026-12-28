@@ -1,0 +1,1 @@
+{"vat": {"period": "MONTH", "dueMonthsAfterPeriodEnd": 1, "dueDay": "LAST", "nonBusinessDay": "PREVIOUS", "verify": true}}

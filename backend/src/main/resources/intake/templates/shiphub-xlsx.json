@@ -1,0 +1,65 @@
+{
+  "name": "ShipHub XLSX",
+  "kind": "REMITTANCE",
+  "counterpartyCode": "SHIPHUB",
+  "sampleFile": "shiphub-statement-2026-11-01.xlsx",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "XLSX",
+    "sheet": {"name": "Statement"},
+    "header": {"firstRow": 8, "rowCount": 1},
+    "data": {"firstRow": 9, "end": "LAST_ROW"},
+    "columns": [
+      {"field": "AWB", "header": ["AWB"]},
+      {"field": "CARRIER_CODE", "header": ["Carrier"]},
+      {"field": "ORDER_NUMBER", "header": ["Merchant Order"]},
+      {"field": "EVENT_DATE", "header": ["Event Date"]},
+      {"field": "STATUS", "header": ["Status"]},
+      {"field": "ZONE", "header": ["Zone"]},
+      {"field": "WEIGHT", "header": ["Weight (kg)"]},
+      {"field": "COD_AMOUNT", "header": ["COD Collected"]},
+      {"field": "DELIVERY_FEE", "header": ["Delivery Fee"]},
+      {"field": "COD_FEE", "header": ["COD Fee"]},
+      {"field": "RETURN_FEE", "header": ["Return Fee"]},
+      {"field": "REFUSAL_FEE", "header": ["Refusal Fee"]},
+      {"field": "OTHER_FEE", "header": ["Aggregator Fee"]},
+      {"field": "VAT", "header": ["VAT"]},
+      {"field": "NET_AMOUNT", "header": ["Net"]}
+    ],
+    "valueMaps": {
+      "STATUS": {
+        "Delivered": "DELIVERED",
+        "Partially Delivered": "PARTIALLY_DELIVERED",
+        "Refused": "RETURNED_REFUSED",
+        "Returned - Unreachable": "RETURNED_UNREACHABLE",
+        "Exchange": "EXCHANGE",
+        "Return Pickup": "RETURN_PICKUP",
+        "Cash Collection": "CASH_COLLECTION"
+      }
+    },
+    "defaults": {"LINE_TYPE": "PARCEL"},
+    "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "COMMA", "sign": "SIGNED"},
+    "dates": "YMD",
+    "weightUnit": "KG",
+    "currency": "EGP",
+    "rowFilters": [{"filter": "SKIP_BLANK"}, {"filter": "STOP_AT_LABEL", "column": "A", "labels": ["TOTAL"]}],
+    "statement": {
+      "STATEMENT_REF": {"source": "CELL", "cell": "B2"},
+      "PERIOD_START": {"source": "CELL", "cell": "B4"},
+      "PERIOD_END": {"source": "CELL", "cell": "B5"},
+      "STATEMENT_DATE": {"source": "CELL", "cell": "B6"}
+    },
+    "totals": {
+      "LINE_COUNT": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "B"},
+      "COD_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "H"},
+      "DELIVERY_FEE_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "I"},
+      "COD_FEE_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "J"},
+      "RETURN_FEE_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "K"},
+      "REFUSAL_FEE_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "L"},
+      "OTHER_FEE_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "M"},
+      "VAT_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "N"},
+      "NET_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "O"}
+    }
+  }
+}

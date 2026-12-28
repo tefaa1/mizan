@@ -1,0 +1,55 @@
+{
+  "name": "Swift Courier CSV",
+  "kind": "REMITTANCE",
+  "counterpartyCode": "SWIFT",
+  "sampleFile": "swift-statement-2026-10.csv",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "CSV",
+    "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+    "header": {"firstRow": 1, "rowCount": 1},
+    "data": {"firstRow": 2, "end": "LAST_ROW"},
+    "columns": [
+      {"field": "AWB", "header": ["AWB"]},
+      {"field": "ORDER_NUMBER", "header": ["Order No"]},
+      {"field": "EVENT_DATE", "header": ["Event Date"]},
+      {"field": "STATUS", "header": ["Status"]},
+      {"field": "RETURN_REASON", "header": ["Return Reason"]},
+      {"field": "WEIGHT", "header": ["Weight (kg)"]},
+      {"field": "COD_AMOUNT", "header": ["COD Amount"]},
+      {"field": "DELIVERY_FEE", "header": ["Delivery Fee"]},
+      {"field": "COD_FEE", "header": ["COD Fee"]},
+      {"field": "RETURN_FEE", "header": ["Return Fee"]},
+      {"field": "REFUSAL_FEE", "header": ["Refusal Fee"]},
+      {"field": "VAT", "header": ["VAT"]},
+      {"field": "NET_AMOUNT", "header": ["Net Payable"]}
+    ],
+    "valueMaps": {
+      "STATUS": {"DELIVERED": "DELIVERED", "PARTIALLY DELIVERED": "PARTIALLY_DELIVERED", "RETURNED": "RETURNED"},
+      "RETURN_REASON": {"REFUSED": "REFUSED", "UNREACHABLE": "UNREACHABLE"}
+    },
+    "defaults": {"LINE_TYPE": "PARCEL"},
+    "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+    "dates": "YMD",
+    "weightUnit": "KG",
+    "currency": "EGP",
+    "rowFilters": [{"filter": "SKIP_BLANK"}, {"filter": "STOP_AT_LABEL", "column": "A", "labels": ["TOTAL"]}],
+    "statement": {
+      "STATEMENT_REF": {"source": "DATA_COLUMN", "header": ["Statement No"], "pick": "FIRST"},
+      "STATEMENT_DATE": {"source": "DATA_COLUMN", "header": ["Statement Date"], "pick": "FIRST"},
+      "PERIOD_START": {"source": "FILE_NAME", "part": "MONTH_START"},
+      "PERIOD_END": {"source": "FILE_NAME", "part": "MONTH_END"}
+    },
+    "totals": {
+      "LINE_COUNT": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "C"},
+      "COD_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "I"},
+      "DELIVERY_FEE_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "J"},
+      "COD_FEE_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "K"},
+      "RETURN_FEE_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "L"},
+      "REFUSAL_FEE_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "M"},
+      "VAT_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "N"},
+      "NET_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "O"}
+    }
+  }
+}

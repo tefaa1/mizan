@@ -1,0 +1,19 @@
+{
+  "id": "EG-VAT-v1",
+  "kind": "VAT",
+  "source": "Mizan box map over VAT Law 67/2016 (monthly return); box codes are Mizan's own, not the authority's form layout. Verify per client.",
+  "lastVerified": "2026-11-01",
+  "computed": {"N1": "O2 + RC2 - I2 - I3"},
+  "boxes": [
+    {"box": "O1", "labelEn": "Taxable supplies, net", "labelAr": "المبيعات الخاضعة للضريبة (الصافي)", "tax": false},
+    {"box": "O2", "labelEn": "Output VAT", "labelAr": "ضريبة المخرجات", "tax": true},
+    {"box": "O3", "labelEn": "Exempt supplies", "labelAr": "المبيعات المعفاة", "tax": false},
+    {"box": "RC1", "labelEn": "Services received from abroad (reverse charge), net", "labelAr": "خدمات مستوردة (تكليف عكسي) - الصافي", "tax": false},
+    {"box": "RC2", "labelEn": "Reverse-charge VAT, output side", "labelAr": "ضريبة التكليف العكسي - جانب المخرجات", "tax": true},
+    {"box": "I1", "labelEn": "Purchases and services with VAT, net (memo)", "labelAr": "المشتريات والخدمات الخاضعة (الصافي، للعلم)", "tax": false},
+    {"box": "I2", "labelEn": "Recoverable input VAT (evidenced)", "labelAr": "ضريبة المدخلات القابلة للخصم (بمستند)", "tax": true},
+    {"box": "I3", "labelEn": "Reverse-charge VAT, input side", "labelAr": "ضريبة التكليف العكسي - جانب المدخلات", "tax": true},
+    {"box": "N1", "labelEn": "Net VAT payable (+) or refundable (-)", "labelAr": "صافي الضريبة المستحقة (+) أو المستردة (-)", "tax": false},
+    {"box": "M1", "labelEn": "Memo: input VAT pending evidence at period end (not claimed)", "labelAr": "للعلم: ضريبة مدخلات بانتظار المستند في نهاية الفترة (غير مطالب بها)", "tax": false}
+  ]
+}

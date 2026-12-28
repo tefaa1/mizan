@@ -1,0 +1,18 @@
+{
+  "itemId" : "L06",
+  "split" : "heldout",
+  "generator" : {
+    "pack" : "LayoutPack",
+    "config" : "heldOutDefaults"
+  },
+  "providerCode" : "NILE",
+  "fileName" : "courier-statement-l06.xlsx",
+  "contentType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "bytes" : 5196,
+  "sha256" : "592e4793be571b8f437fcd4bbe112ebf0cd1374fbfa894ad50ab1d9f41a4b35b",
+  "truth" : {
+    "canonicalLinesSha256" : "6e40854b46f60b6b4d06e3211497f44be3e312f99d7b17540c50f40aac679d94",
+    "oracleMethod" : "SUMMARY_TOTALS",
+    "lineCount" : 15
+  }
+}

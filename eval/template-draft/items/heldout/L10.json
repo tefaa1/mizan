@@ -1,0 +1,16 @@
+{
+  "itemId" : "L10",
+  "split" : "heldout",
+  "generator" : {
+    "pack" : "LayoutPack",
+    "config" : "heldOutDefaults"
+  },
+  "providerCode" : "NILE",
+  "fileName" : "courier-statement-l10.xlsx",
+  "contentType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "bytes" : 4223,
+  "sha256" : "1f98a1019cfd462d2dd3e6f245a44ed438fabfac7576cacb82855d533de2efb4",
+  "truth" : {
+    "unsolvable" : "NOT_A_STATEMENT"
+  }
+}

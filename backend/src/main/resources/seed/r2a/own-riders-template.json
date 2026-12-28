@@ -1,0 +1,29 @@
+{
+  "dslVersion": 1,
+  "format": "CSV",
+  "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+  "header": {"firstRow": 1, "rowCount": 1},
+  "data": {"firstRow": 2, "end": "LAST_ROW"},
+  "columns": [
+    {"field": "AWB", "header": ["awb"]},
+    {"field": "ORDER_NUMBER", "header": ["order_number"]},
+    {"field": "COD_AMOUNT", "header": ["cod_collected"]},
+    {"field": "NET_AMOUNT", "header": ["net_handed_in"]},
+    {"field": "EVENT_DATE", "header": ["handed_in_at"]}
+  ],
+  "defaults": {"LINE_TYPE": "PARCEL", "STATUS": "DELIVERED"},
+  "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+  "dates": "YMD",
+  "currency": "EGP",
+  "rowFilters": [{"filter": "SKIP_BLANK"}, {"filter": "STOP_AT_LABEL", "column": "A", "labels": ["TOTAL"]}],
+  "totals": {
+    "COD_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "D"},
+    "NET_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "E"}
+  },
+  "statement": {
+    "STATEMENT_REF": {"source": "FILE_NAME", "part": "STEM"},
+    "STATEMENT_DATE": {"source": "FILE_NAME", "part": "DATE"},
+    "PERIOD_START": {"source": "FILE_NAME", "part": "DATE"},
+    "PERIOD_END": {"source": "FILE_NAME", "part": "DATE"}
+  }
+}

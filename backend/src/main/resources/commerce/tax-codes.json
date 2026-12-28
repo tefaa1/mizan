@@ -1,0 +1,17 @@
+{
+  "_comment": "R1 output VAT codes of order lines and shipping by country pack and rate in basis points (docs/spec/commerce.md 7.2). Used when tax.v_tax_code has no OUTPUT or EXEMPT code for the rate. standardRateBp prices refusal fees and exchange replacements that have no order line.",
+  "EG": {
+    "standardRateBp": 1400,
+    "codes": {
+      "1400": "EG-VAT-14",
+      "0": "EG-EXEMPT"
+    }
+  },
+  "KSA": {
+    "standardRateBp": 1500,
+    "codes": {
+      "1500": "KSA-VAT-15",
+      "0": "KSA-EXEMPT"
+    }
+  }
+}

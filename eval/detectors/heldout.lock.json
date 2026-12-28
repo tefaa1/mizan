@@ -1,0 +1,118 @@
+{
+  "set" : "detectors",
+  "split" : "heldout",
+  "generatorConfig" : "GeneratorConfig.detectorHeldOut() with DetectorPack",
+  "effectiveSeed" : -6615011694129091000,
+  "items" : [
+    {
+      "itemId" : "history/swift-statement-2026-08.csv",
+      "fileSha256" : "884f9718b766f9b18d90a0fad444394d59eae4d3a611b36a7814221710d641e8"
+    },
+    {
+      "itemId" : "history/swift-statement-2026-09.csv",
+      "fileSha256" : "6bf0a6025aefd19ab91754d52aae420fb734ca659c00418c484fc16651831306"
+    },
+    {
+      "itemId" : "swift-statement-2026-10.csv",
+      "fileSha256" : "3dd8a1e554521f9912a7a7b8774b89765d4b453af8e84f0fa5f887d081e4c3e1"
+    },
+    {
+      "itemId" : "swift-statement-2026-10-rev2.csv",
+      "fileSha256" : "5ff133aacbac6f6435881303ece80eecb20fbd3144d9318d158ae90557c0e400"
+    },
+    {
+      "itemId" : "nile-statement-2026-11-01.xlsx",
+      "fileSha256" : "2e07504a1078b8daa56a0d22f40e026389c0a32e047d4b9e2ea8202041272d46"
+    },
+    {
+      "itemId" : "nile-statement-2026-11-04.xlsx",
+      "fileSha256" : "236058f4df43e287de3fe5fced8dec71a8b690632fc7557172f58b2a24ed5163"
+    },
+    {
+      "itemId" : "nile-statement-2026-11-08.xlsx",
+      "fileSha256" : "f10a1648de27a6694f70f13a1319862f426ed18774146326a2f3bf0a8a64407a"
+    },
+    {
+      "itemId" : "nile-statement-2026-11-11.xlsx",
+      "fileSha256" : "9cfbccbc6579ba096b84969548f85737dec6b0ff29e84a7fc8707afd65398e2d"
+    },
+    {
+      "itemId" : "nile-statement-2026-11-15.xlsx",
+      "fileSha256" : "da52d44dda28d3f58955a6d150a5ec509563926c2e4b7641269a58cff2327a58"
+    },
+    {
+      "itemId" : "nile-statement-2026-11-18.xlsx",
+      "fileSha256" : "2b9b668a025fef7102c553d63a20e63e1896bce1f3225102beadd7f85668fef8"
+    },
+    {
+      "itemId" : "nile-statement-2026-11-22.xlsx",
+      "fileSha256" : "596e5069ad4f36f2d63ba2d55de7f6e588666e99b38eb45ae8666d3536f09d5c"
+    },
+    {
+      "itemId" : "nile-statement-2026-11-26.xlsx",
+      "fileSha256" : "ee28275000601a6a2b68d367078e8752387ffa56d7006e3b54e6a6a528446c22"
+    },
+    {
+      "itemId" : "shiphub-statement-2026-11-01.xlsx",
+      "fileSha256" : "30e6facf0d5ec0745bce7bcdaccdbc43a25e60bb1a8e254057d502169f1df3c3"
+    },
+    {
+      "itemId" : "shiphub-statement-2026-11-08.xlsx",
+      "fileSha256" : "efe4b50badfb0703b7c33cb70fd0a718a5583e7b7aa32023b4ad6786fe034e17"
+    },
+    {
+      "itemId" : "shiphub-statement-2026-11-15.xlsx",
+      "fileSha256" : "5018fcb2077da2c0c56379547d514c63bf4fceafddf5afad96dfabf0a001f3e7"
+    },
+    {
+      "itemId" : "shiphub-statement-2026-11-22.xlsx",
+      "fileSha256" : "14e5f62c98203dd131e5c6adb925b925ba115b256d2b20167b8c2229bbad28b6"
+    },
+    {
+      "itemId" : "pcb-statement-2026-11.xlsx",
+      "fileSha256" : "c4e54553ecb9be5732a028948fbb15188fdc03683152cf010ddcd83f97668ad1"
+    },
+    {
+      "itemId" : "dtb-statement-2026-11.mt940",
+      "fileSha256" : "3713d0841ea222cbe31103f46dc1eef4fe07a16d7c2d767440a14b7ad315c937"
+    },
+    {
+      "itemId" : "swift-claim-response.csv",
+      "fileSha256" : "b64f09641ec07d8a9a742dd50a5acb7bb3621277b0bf63b418022dbf9824882a"
+    },
+    {
+      "itemId" : "opening-tb.csv",
+      "fileSha256" : "4c9ba418c2b43bf4b756d82b3e9a1d04f7b66f5b3360aaac818fe1fe10a25cf4"
+    },
+    {
+      "itemId" : "opening-items-swift-pending-cod.csv",
+      "fileSha256" : "d3cf03e21f9a9347c493ef37bc3858360325fe5595f8c51cc4bb09855fd06f53"
+    },
+    {
+      "itemId" : "opening-items-swift-remittance-in-transit.csv",
+      "fileSha256" : "6910879142548b80a13967c5e644176a4d155e41d92d905dda8e2e106bee3a09"
+    },
+    {
+      "itemId" : "opening-items-bank-balances.csv",
+      "fileSha256" : "072a500f3ae857659b8dd65c4a21cd2c893f1a69b615beb30b03b627f233bd81"
+    },
+    {
+      "itemId" : "webhooks.jsonl",
+      "fileSha256" : "48ef13f631d9fd2e2f12abc26a11d67dfdc50065cb831e9b4469b30079e7674c"
+    },
+    {
+      "itemId" : "backfill-orders.jsonl",
+      "fileSha256" : "dc667c5e18077871b9afa638af87ea0e4dfba3a309cacb5befbf18454d1c1910"
+    },
+    {
+      "itemId" : "labels.json",
+      "fileSha256" : "d46395e1c8e40fe61973a2e5d4c7d645c6ad92bda405aa0988274a8978d6099c"
+    },
+    {
+      "itemId" : "manifest.json",
+      "fileSha256" : "f69cda231d8754d721757022789b1696a92c40a8407f63e1736328d939f1b043"
+    }
+  ],
+  "frozenAt" : "2026-12-22T15:52:42Z",
+  "commit" : null
+}

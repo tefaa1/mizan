@@ -1,0 +1,72 @@
+{
+  "documents": [
+    {
+      "uuid": "861870c6-e364-5e6e-a73c-8b826d3232d0",
+      "submissionUUID": "70479f3e-6c83-5246-aec2-b64e8801faa9",
+      "longId": "bc72b0703c6cdc877c6038959ce3341a",
+      "internalID": "SAH-B2B-2026-0031",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-30T17:30:00+02:00",
+      "dateTimeReceived": "2026-12-03T09:00:00+02:00",
+      "purchaseOrderReference": "SB7882",
+      "salesOrderReference": "SB7882",
+      "issuer": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "313700481",
+        "name": "Zamalek Wellness Studio (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Skin care products, order SB7882",
+          "itemType": "EGS",
+          "itemCode": "EG-200100100-SAHB2B",
+          "unitType": "EA",
+          "quantity": 1,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "1924.56"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "1924.56",
+          "netTotal": "1924.56",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "269.44"
+            }
+          ],
+          "total": "2194.00"
+        }
+      ],
+      "totalSalesAmount": "1924.56",
+      "netAmount": "1924.56",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "269.44"
+        }
+      ],
+      "totalAmount": "2194.00",
+      "references": []
+    }
+  ]
+}

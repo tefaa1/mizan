@@ -1,0 +1,762 @@
+[
+ {
+  "name": "SALLA_WALLET_CSV",
+  "kind": "WALLET",
+  "party": "SALLA",
+  "sample": "salla-wallet-",
+  "dsl": {
+   "dslVersion": 1,
+   "format": "CSV",
+   "csv": {
+    "encoding": "AUTO",
+    "delimiter": "COMMA"
+   },
+   "header": {
+    "firstRow": 7,
+    "rowCount": 1
+   },
+   "data": {
+    "firstRow": 8,
+    "end": "LAST_ROW"
+   },
+   "columns": [
+    {
+     "field": "EVENT_DATE",
+     "header": [
+      "date"
+     ]
+    },
+    {
+     "field": "LINE_TYPE",
+     "header": [
+      "type"
+     ]
+    },
+    {
+     "field": "ORDER_NUMBER",
+     "header": [
+      "order"
+     ]
+    },
+    {
+     "field": "AWB",
+     "header": [
+      "awb"
+     ]
+    },
+    {
+     "field": "CARRIER_CODE",
+     "header": [
+      "carrier"
+     ]
+    },
+    {
+     "field": "TRANSACTION_REF",
+     "header": [
+      "transaction"
+     ]
+    },
+    {
+     "field": "FEE_TYPE",
+     "header": [
+      "fee_type"
+     ]
+    },
+    {
+     "field": "NET_AMOUNT",
+     "header": [
+      "net"
+     ]
+    },
+    {
+     "field": "VAT",
+     "header": [
+      "vat"
+     ]
+    },
+    {
+     "field": "PAYOUT_REF",
+     "header": [
+      "payout_ref"
+     ]
+    },
+    {
+     "field": "BALANCE_AFTER",
+     "header": [
+      "balance"
+     ]
+    }
+   ],
+   "valueMaps": {
+    "LINE_TYPE": {
+     "COD credit": "COD_CREDIT",
+     "Payment credit": "PAYMENT_CREDIT",
+     "Fee": "FEE",
+     "Payout": "PAYOUT",
+     "Adjustment": "ADJUSTMENT"
+    },
+    "FEE_TYPE": {
+     "Shipping label": "SHIPPING_LABEL",
+     "Return label": "RETURN_LABEL",
+     "COD fee": "COD_FEE",
+     "Payment fee": "PAYMENT_FEE"
+    },
+    "CARRIER_CODE": {
+     "FALCON": "FALCON",
+     "NAJM": "NAJM"
+    }
+   },
+   "currency": "SAR",
+   "numbers": {
+    "digits": "LATIN",
+    "decimalSeparator": "DOT",
+    "thousandsSeparator": "NONE",
+    "sign": "SIGNED"
+   },
+   "dates": "YMD",
+   "rowFilters": [
+    {
+     "filter": "SKIP_BLANK"
+    }
+   ],
+   "statement": {
+    "STATEMENT_REF": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Statement",
+     "valueColumn": "B"
+    },
+    "STATEMENT_DATE": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Statement date",
+     "valueColumn": "B"
+    },
+    "PERIOD_START": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Period start",
+     "valueColumn": "B"
+    },
+    "PERIOD_END": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Period end",
+     "valueColumn": "B"
+    },
+    "OPENING_BALANCE": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Opening balance",
+     "valueColumn": "B"
+    },
+    "CLOSING_BALANCE": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Closing balance",
+     "valueColumn": "B"
+    }
+   }
+  }
+ },
+ {
+  "name": "KEMETPAY_PAYOUT_CSV",
+  "kind": "PAYOUT",
+  "party": "KEMETPAY",
+  "sample": "kemetpay-payout-",
+  "dsl": {
+   "dslVersion": 1,
+   "format": "CSV",
+   "csv": {
+    "encoding": "AUTO",
+    "delimiter": "COMMA"
+   },
+   "header": {
+    "firstRow": 6,
+    "rowCount": 1
+   },
+   "data": {
+    "firstRow": 7,
+    "end": "LAST_ROW"
+   },
+   "columns": [
+    {
+     "field": "EVENT_DATE",
+     "header": [
+      "date"
+     ]
+    },
+    {
+     "field": "LINE_TYPE",
+     "header": [
+      "type"
+     ]
+    },
+    {
+     "field": "ORDER_NUMBER",
+     "header": [
+      "order"
+     ]
+    },
+    {
+     "field": "TRANSACTION_REF",
+     "header": [
+      "transaction"
+     ]
+    },
+    {
+     "field": "PARENT_TRANSACTION_REF",
+     "header": [
+      "parent"
+     ]
+    },
+    {
+     "field": "CASE_REF",
+     "header": [
+      "case"
+     ]
+    },
+    {
+     "field": "GROSS_AMOUNT",
+     "header": [
+      "gross"
+     ]
+    },
+    {
+     "field": "FEE_AMOUNT",
+     "header": [
+      "fee"
+     ]
+    },
+    {
+     "field": "FEE_VAT",
+     "header": [
+      "fee_vat"
+     ]
+    },
+    {
+     "field": "NET_AMOUNT",
+     "header": [
+      "net"
+     ]
+    }
+   ],
+   "valueMaps": {
+    "LINE_TYPE": {
+     "Capture": "CAPTURE",
+     "Refund": "REFUND",
+     "Chargeback": "CHARGEBACK",
+     "Chargeback fee": "CHARGEBACK_FEE"
+    }
+   },
+   "currency": "EGP",
+   "numbers": {
+    "digits": "LATIN",
+    "decimalSeparator": "DOT",
+    "thousandsSeparator": "NONE",
+    "sign": "SIGNED"
+   },
+   "dates": "YMD",
+   "rowFilters": [
+    {
+     "filter": "SKIP_BLANK"
+    }
+   ],
+   "statement": {
+    "STATEMENT_REF": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Payout",
+     "valueColumn": "B"
+    },
+    "STATEMENT_DATE": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Payout date",
+     "valueColumn": "B"
+    },
+    "PERIOD_START": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Period start",
+     "valueColumn": "B"
+    },
+    "PERIOD_END": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Period end",
+     "valueColumn": "B"
+    }
+   },
+   "totals": {
+    "NET_TOTAL": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Net payout",
+     "valueColumn": "B"
+    }
+   }
+  }
+ },
+ {
+  "name": "SOUQLY_WEEKLY_XLSX",
+  "kind": "MARKETPLACE",
+  "party": "SOUQLY",
+  "sample": "souqly-statement-",
+  "dsl": {
+   "dslVersion": 1,
+   "format": "XLSX",
+   "sheet": {
+    "name": "Items"
+   },
+   "header": {
+    "firstRow": 1,
+    "rowCount": 1
+   },
+   "data": {
+    "firstRow": 2,
+    "end": "LAST_ROW"
+   },
+   "columns": [
+    {
+     "field": "EVENT_DATE",
+     "header": [
+      "date"
+     ]
+    },
+    {
+     "field": "LINE_TYPE",
+     "header": [
+      "type"
+     ]
+    },
+    {
+     "field": "ORDER_NUMBER",
+     "header": [
+      "order"
+     ]
+    },
+    {
+     "field": "ORDER_LINE_NO",
+     "header": [
+      "line"
+     ]
+    },
+    {
+     "field": "SKU",
+     "header": [
+      "sku"
+     ]
+    },
+    {
+     "field": "QUANTITY",
+     "header": [
+      "qty"
+     ]
+    },
+    {
+     "field": "GROSS_AMOUNT",
+     "header": [
+      "gross"
+     ]
+    },
+    {
+     "field": "FEE_TYPE",
+     "header": [
+      "fee_type"
+     ]
+    },
+    {
+     "field": "FEE_AMOUNT",
+     "header": [
+      "fee"
+     ]
+    },
+    {
+     "field": "FEE_VAT",
+     "header": [
+      "fee_vat"
+     ]
+    },
+    {
+     "field": "REFERENCE",
+     "header": [
+      "reference"
+     ]
+    }
+   ],
+   "valueMaps": {
+    "LINE_TYPE": {
+     "Sale": "SALE",
+     "Return": "RETURN",
+     "Fee": "FEE",
+     "Reserve held": "RESERVE_HELD",
+     "Reserve released": "RESERVE_RELEASED",
+     "Carry forward": "CARRY_FORWARD"
+    },
+    "FEE_TYPE": {
+     "Referral": "REFERRAL",
+     "Fulfilment": "FULFILMENT",
+     "Storage": "STORAGE"
+    }
+   },
+   "currency": "EGP",
+   "numbers": {
+    "digits": "LATIN",
+    "decimalSeparator": "DOT",
+    "thousandsSeparator": "NONE",
+    "sign": "SIGNED"
+   },
+   "dates": "YMD",
+   "rowFilters": [
+    {
+     "filter": "SKIP_BLANK"
+    }
+   ],
+   "statement": {
+    "STATEMENT_REF": {
+     "source": "LABELED_VALUE",
+     "sheet": "Summary",
+     "labelColumn": "A",
+     "label": "Statement",
+     "valueColumn": "B"
+    },
+    "STATEMENT_DATE": {
+     "source": "LABELED_VALUE",
+     "sheet": "Summary",
+     "labelColumn": "A",
+     "label": "Statement date",
+     "valueColumn": "B"
+    },
+    "PERIOD_START": {
+     "source": "LABELED_VALUE",
+     "sheet": "Summary",
+     "labelColumn": "A",
+     "label": "Period start",
+     "valueColumn": "B"
+    },
+    "PERIOD_END": {
+     "source": "LABELED_VALUE",
+     "sheet": "Summary",
+     "labelColumn": "A",
+     "label": "Period end",
+     "valueColumn": "B"
+    }
+   },
+   "totals": {
+    "NET_TOTAL": {
+     "source": "LABELED_VALUE",
+     "sheet": "Summary",
+     "labelColumn": "A",
+     "label": "Net payable",
+     "valueColumn": "B"
+    }
+   }
+  }
+ },
+ {
+  "name": "NNB_BANK_CSV",
+  "kind": "BANK",
+  "party": "NNB",
+  "sample": "nnb-statement-",
+  "dsl": {
+   "dslVersion": 1,
+   "format": "CSV",
+   "csv": {
+    "encoding": "AUTO",
+    "delimiter": "COMMA"
+   },
+   "header": {
+    "firstRow": 7,
+    "rowCount": 1
+   },
+   "data": {
+    "firstRow": 8,
+    "end": "LAST_ROW"
+   },
+   "columns": [
+    {
+     "field": "BOOKING_DATE",
+     "header": [
+      "booking_date"
+     ]
+    },
+    {
+     "field": "VALUE_DATE",
+     "header": [
+      "value_date"
+     ]
+    },
+    {
+     "field": "DESCRIPTION",
+     "header": [
+      "description"
+     ]
+    },
+    {
+     "field": "REFERENCE",
+     "header": [
+      "reference"
+     ]
+    },
+    {
+     "field": "AMOUNT",
+     "header": [
+      "amount"
+     ]
+    },
+    {
+     "field": "BALANCE_AFTER",
+     "header": [
+      "balance"
+     ]
+    }
+   ],
+   "currency": "SAR",
+   "numbers": {
+    "digits": "LATIN",
+    "decimalSeparator": "DOT",
+    "thousandsSeparator": "NONE",
+    "sign": "SIGNED"
+   },
+   "dates": "YMD",
+   "rowFilters": [
+    {
+     "filter": "SKIP_BLANK"
+    }
+   ],
+   "statement": {
+    "ACCOUNT_REF": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Account",
+     "valueColumn": "B"
+    },
+    "PERIOD_START": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Period start",
+     "valueColumn": "B"
+    },
+    "PERIOD_END": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Period end",
+     "valueColumn": "B"
+    },
+    "OPENING_BALANCE": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Opening balance",
+     "valueColumn": "B"
+    },
+    "CLOSING_BALANCE": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Closing balance",
+     "valueColumn": "B"
+    }
+   }
+  }
+ },
+ {
+  "name": "ALX_BANK_CSV",
+  "kind": "BANK",
+  "party": "ALX",
+  "sample": "alx-statement-",
+  "dsl": {
+   "dslVersion": 1,
+   "format": "CSV",
+   "csv": {
+    "encoding": "AUTO",
+    "delimiter": "COMMA"
+   },
+   "header": {
+    "firstRow": 7,
+    "rowCount": 1
+   },
+   "data": {
+    "firstRow": 8,
+    "end": "LAST_ROW"
+   },
+   "columns": [
+    {
+     "field": "BOOKING_DATE",
+     "header": [
+      "posting_date"
+     ]
+    },
+    {
+     "field": "VALUE_DATE",
+     "header": [
+      "value_date"
+     ]
+    },
+    {
+     "field": "DESCRIPTION",
+     "header": [
+      "description"
+     ]
+    },
+    {
+     "field": "REFERENCE",
+     "header": [
+      "reference"
+     ]
+    },
+    {
+     "field": "AMOUNT",
+     "header": [
+      "amount"
+     ]
+    },
+    {
+     "field": "BALANCE_AFTER",
+     "header": [
+      "balance"
+     ]
+    }
+   ],
+   "currency": "EGP",
+   "numbers": {
+    "digits": "LATIN",
+    "decimalSeparator": "DOT",
+    "thousandsSeparator": "NONE",
+    "sign": "SIGNED"
+   },
+   "dates": "YMD",
+   "rowFilters": [
+    {
+     "filter": "SKIP_BLANK"
+    }
+   ],
+   "statement": {
+    "ACCOUNT_REF": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Account",
+     "valueColumn": "B"
+    },
+    "PERIOD_START": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Period start",
+     "valueColumn": "B"
+    },
+    "PERIOD_END": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Period end",
+     "valueColumn": "B"
+    },
+    "OPENING_BALANCE": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Opening balance",
+     "valueColumn": "B"
+    },
+    "CLOSING_BALANCE": {
+     "source": "LABELED_VALUE",
+     "labelColumn": "A",
+     "label": "Closing balance",
+     "valueColumn": "B"
+    }
+   }
+  }
+ },
+ {
+  "name": "ADS_SPEND_CSV",
+  "kind": "AD_SPEND",
+  "party": "ORBIT-ADS",
+  "sample": "ads-meta-eg-",
+  "dsl": {
+   "dslVersion": 1,
+   "format": "CSV",
+   "csv": {
+    "encoding": "AUTO",
+    "delimiter": "COMMA"
+   },
+   "header": {
+    "firstRow": 1,
+    "rowCount": 1
+   },
+   "data": {
+    "firstRow": 2,
+    "end": "LAST_ROW"
+   },
+   "columns": [
+    {
+     "field": "EVENT_DATE",
+     "header": [
+      "date"
+     ]
+    },
+    {
+     "field": "PLATFORM",
+     "header": [
+      "platform"
+     ]
+    },
+    {
+     "field": "CAMPAIGN",
+     "header": [
+      "campaign"
+     ]
+    },
+    {
+     "field": "CHANNEL",
+     "header": [
+      "channel"
+     ]
+    },
+    {
+     "field": "AMOUNT",
+     "header": [
+      "spend"
+     ]
+    }
+   ],
+   "valueMaps": {
+    "PLATFORM": {
+     "META": "META",
+     "TIKTOK": "TIKTOK",
+     "GOOGLE": "GOOGLE"
+    },
+    "CHANNEL": {
+     "SHOPIFY": "SHOPIFY",
+     "SALLA": "SALLA"
+    }
+   },
+   "numbers": {
+    "digits": "LATIN",
+    "decimalSeparator": "DOT",
+    "thousandsSeparator": "NONE",
+    "sign": "SIGNED"
+   },
+   "dates": "YMD",
+   "rowFilters": [
+    {
+     "filter": "SKIP_BLANK"
+    }
+   ],
+   "statement": {
+    "STATEMENT_REF": {
+     "source": "FILE_NAME",
+     "part": "STEM"
+    },
+    "STATEMENT_DATE": {
+     "source": "FILE_NAME",
+     "part": "MONTH_END"
+    },
+    "PERIOD_START": {
+     "source": "FILE_NAME",
+     "part": "MONTH_START"
+    },
+    "PERIOD_END": {
+     "source": "FILE_NAME",
+     "part": "MONTH_END"
+    }
+   }
+  }
+ }
+]

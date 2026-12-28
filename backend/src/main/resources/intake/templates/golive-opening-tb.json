@@ -1,0 +1,29 @@
+{
+  "name": "Go-live opening trial balance CSV",
+  "kind": "OPENING_TB",
+  "counterpartyCode": null,
+  "sampleFile": "opening-tb.csv",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "CSV",
+    "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+    "header": {"firstRow": 1, "rowCount": 1},
+    "data": {"firstRow": 2, "end": "LAST_ROW"},
+    "columns": [
+      {"field": "ACCOUNT_CODE", "header": ["account_code"]},
+      {"field": "ACCOUNT_NAME", "header": ["account_name"]},
+      {"field": "DEBIT", "header": ["debit"]},
+      {"field": "CREDIT", "header": ["credit"]}
+    ],
+    "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+    "dates": "YMD",
+    "rowFilters": [{"filter": "SKIP_BLANK"}],
+    "statement": {
+      "STATEMENT_REF": {"source": "FILE_NAME", "part": "STEM"},
+      "STATEMENT_DATE": {"source": "ENTITY_OPENING_DATE"},
+      "PERIOD_START": {"source": "ENTITY_OPENING_DATE"},
+      "PERIOD_END": {"source": "ENTITY_OPENING_DATE"}
+    }
+  }
+}

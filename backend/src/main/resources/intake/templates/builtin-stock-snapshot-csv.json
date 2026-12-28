@@ -1,0 +1,29 @@
+{
+  "name": "STOCK_SNAPSHOT_CSV_V1",
+  "kind": "STOCK_SNAPSHOT",
+  "counterpartyCode": null,
+  "sampleFile": "stock-snapshot-2026-11-30.csv",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "CSV",
+    "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+    "header": {"firstRow": 1, "rowCount": 1},
+    "data": {"firstRow": 2, "end": "LAST_ROW"},
+    "columns": [
+      {"field": "SKU", "header": ["sku"]},
+      {"field": "LOCATION", "header": ["location"]},
+      {"field": "QTY_ON_HAND", "header": ["qty_on_hand"]}
+    ],
+    "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+    "dates": "YMD",
+    "currency": "EGP",
+    "rowFilters": [{"filter": "SKIP_BLANK"}],
+    "statement": {
+      "STATEMENT_REF": {"source": "FILE_NAME", "part": "STEM"},
+      "STATEMENT_DATE": {"source": "FILE_NAME", "part": "DATE"},
+      "PERIOD_START": {"source": "FILE_NAME", "part": "DATE"},
+      "PERIOD_END": {"source": "FILE_NAME", "part": "DATE"}
+    }
+  }
+}

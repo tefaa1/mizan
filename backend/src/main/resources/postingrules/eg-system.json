@@ -1,0 +1,198 @@
+{
+  "format": 1,
+  "code": "EG-SYSTEM",
+  "countryPack": "EG",
+  "purpose": "STANDARD",
+  "nameEn": "Egypt system posting rules",
+  "nameAr": "قواعد الترحيل الأساسية - مصر",
+  "rules": [
+    {"id":"order-delivered","event":"OrderDelivered","description":"COD delivery {awb} (order {orderNumber})",
+      "lines": [
+        {"account":{"systemKey":"CASH_AT_COURIER"},"amount":{"path":"codFinalMinor"},"key":"SHIPMENT:{awb}","party":{"path":"providerPartyId"}},
+        {"account":{"systemKey":"CUSTOMER_DEPOSITS"},"amount":{"path":"depositAppliedMinor"}},
+        {"forEach":"lines","account":{"systemKey":"SALES"},"amount":{"neg":{"path":"netMinor"}},"taxCode":{"path":"taxCode"},"aggregate":true,"tax":{"role":"BASE","key":"SHIPMENT:{$.awb}"}},
+        {"account":{"systemKey":"SHIPPING_INCOME"},"amount":{"neg":{"path":"shippingNetMinor"}},"taxCode":{"path":"shippingTaxCode"},"tax":{"role":"BASE","key":"SHIPMENT:{$.awb}"}},
+        {"forEach":"lines","account":{"systemKey":"OUTPUT_VAT"},"amount":{"neg":{"path":"vatMinor"}},"taxCode":{"path":"taxCode"},"aggregate":true,"tax":{"role":"TAX","key":"SHIPMENT:{$.awb}"}},
+        {"account":{"systemKey":"OUTPUT_VAT"},"amount":{"neg":{"path":"shippingVatMinor"}},"taxCode":{"path":"shippingTaxCode"},"aggregate":true,"tax":{"role":"TAX","key":"SHIPMENT:{$.awb}"}},
+        {"forEach":"lines","account":{"systemKey":"COGS"},"amount":{"path":"costMinor"},"aggregate":true},
+        {"forEach":"lines","account":{"systemKey":"INVENTORY"},"amount":{"neg":{"path":"costMinor"}},"aggregate":true},
+        {"when":{"and":[{"exists":"prepaidMinor"},{"gt":[{"path":"prepaidMinor"},{"const":0}]}]},"account":{"systemKey":"CUSTOMER_PREPAYMENTS"},"amount":{"path":"prepaidMinor"},"key":"DEPOSIT:{orderId}"}
+      ]
+    },
+    {"id":"partial-delivery","event":"PartialDelivery","description":"Partial COD delivery {awb} (order {orderNumber})",
+      "lines": [
+        {"account":{"systemKey":"CASH_AT_COURIER"},"amount":{"path":"codFinalMinor"},"key":"SHIPMENT:{awb}","party":{"path":"providerPartyId"}},
+        {"account":{"systemKey":"CUSTOMER_DEPOSITS"},"amount":{"path":"depositAppliedMinor"}},
+        {"forEach":"lines","account":{"systemKey":"SALES"},"amount":{"neg":{"path":"netMinor"}},"taxCode":{"path":"taxCode"},"aggregate":true,"tax":{"role":"BASE","key":"SHIPMENT:{$.awb}"}},
+        {"account":{"systemKey":"SHIPPING_INCOME"},"amount":{"neg":{"path":"shippingNetMinor"}},"taxCode":{"path":"shippingTaxCode"},"tax":{"role":"BASE","key":"SHIPMENT:{$.awb}"}},
+        {"forEach":"lines","account":{"systemKey":"OUTPUT_VAT"},"amount":{"neg":{"path":"vatMinor"}},"taxCode":{"path":"taxCode"},"aggregate":true,"tax":{"role":"TAX","key":"SHIPMENT:{$.awb}"}},
+        {"account":{"systemKey":"OUTPUT_VAT"},"amount":{"neg":{"path":"shippingVatMinor"}},"taxCode":{"path":"shippingTaxCode"},"aggregate":true,"tax":{"role":"TAX","key":"SHIPMENT:{$.awb}"}},
+        {"forEach":"lines","account":{"systemKey":"COGS"},"amount":{"path":"costMinor"},"aggregate":true},
+        {"forEach":"lines","account":{"systemKey":"INVENTORY"},"amount":{"neg":{"path":"costMinor"}},"aggregate":true},
+        {"when":{"and":[{"exists":"prepaidMinor"},{"gt":[{"path":"prepaidMinor"},{"const":0}]}]},"account":{"systemKey":"CUSTOMER_PREPAYMENTS"},"amount":{"path":"prepaidMinor"},"key":"DEPOSIT:{orderId}"}
+      ]
+    },
+    {"id":"refusal-fee","event":"RefusalFeeCollected","description":"Refusal fee collected {awb}",
+      "lines": [
+        {"account":{"systemKey":"CASH_AT_COURIER"},"amount":{"path":"feeGrossMinor"},"key":"SHIPMENT:{awb}","party":{"path":"providerPartyId"}},
+        {"account":{"systemKey":"REFUSAL_FEE_INCOME"},"amount":{"neg":{"path":"feeNetMinor"}},"taxCode":{"path":"taxCode"},"tax":{"role":"BASE","key":"REFUSALFEE:{awb}"}},
+        {"account":{"systemKey":"OUTPUT_VAT"},"amount":{"neg":{"path":"feeVatMinor"}},"taxCode":{"path":"taxCode"},"tax":{"role":"TAX","key":"REFUSALFEE:{awb}"}}
+      ]
+    },
+    {"id":"exchange-delivered","event":"ExchangeDelivered","description":"Exchange delivered {awb}",
+      "lines": [
+        {"account":{"systemKey":"CASH_AT_COURIER"},"amount":{"path":"codNetMinor"},"key":"SHIPMENT:{awb}","party":{"path":"providerPartyId"}},
+        {"forEach":"returnedLines","account":{"systemKey":"SALES_RETURNS"},"amount":{"path":"netMinor"},"taxCode":{"path":"taxCode"},"aggregate":true,"tax":{"role":"BASE","key":"SHIPMENT:{$.awb}"}},
+        {"forEach":"returnedLines","account":{"systemKey":"OUTPUT_VAT"},"amount":{"path":"vatMinor"},"taxCode":{"path":"taxCode"},"aggregate":true,"tax":{"role":"TAX","key":"SHIPMENT:{$.awb}"}},
+        {"forEach":"returnedLines","account":{"systemKey":"INVENTORY"},"amount":{"path":"costMinor"},"aggregate":true},
+        {"forEach":"returnedLines","account":{"systemKey":"COGS"},"amount":{"neg":{"path":"costMinor"}},"aggregate":true},
+        {"forEach":"newLines","account":{"systemKey":"SALES"},"amount":{"neg":{"path":"netMinor"}},"taxCode":{"path":"taxCode"},"aggregate":true,"tax":{"role":"BASE","key":"SHIPMENT:{$.awb}"}},
+        {"forEach":"newLines","account":{"systemKey":"OUTPUT_VAT"},"amount":{"neg":{"path":"vatMinor"}},"taxCode":{"path":"taxCode"},"aggregate":true,"tax":{"role":"TAX","key":"SHIPMENT:{$.awb}"}},
+        {"forEach":"newLines","account":{"systemKey":"COGS"},"amount":{"path":"costMinor"},"aggregate":true},
+        {"forEach":"newLines","account":{"systemKey":"INVENTORY"},"amount":{"neg":{"path":"costMinor"}},"aggregate":true},
+        {"when":{"and":[{"exists":"prepaidMinor"},{"gt":[{"path":"prepaidMinor"},{"const":0}]}]},"account":{"systemKey":"CUSTOMER_PREPAYMENTS"},"amount":{"path":"prepaidMinor"},"key":"DEPOSIT:{orderId}"}
+      ]
+    },
+    {"id":"return-pickup-refund","event":"ReturnPickupRefundPaidByCourier","description":"Return pickup refund paid by the courier {awb}",
+      "lines": [
+        {"forEach":"lines","account":{"systemKey":"SALES_RETURNS"},"amount":{"path":"netMinor"},"taxCode":{"path":"taxCode"},"aggregate":true,"tax":{"role":"BASE","key":"SHIPMENT:{$.awb}"}},
+        {"forEach":"lines","account":{"systemKey":"OUTPUT_VAT"},"amount":{"path":"vatMinor"},"taxCode":{"path":"taxCode"},"aggregate":true,"tax":{"role":"TAX","key":"SHIPMENT:{$.awb}"}},
+        {"forEach":"lines","account":{"systemKey":"INVENTORY"},"amount":{"path":"costMinor"},"aggregate":true},
+        {"forEach":"lines","account":{"systemKey":"COGS"},"amount":{"neg":{"path":"costMinor"}},"aggregate":true},
+        {"account":{"systemKey":"CASH_AT_COURIER"},"amount":{"neg":{"path":"refundGrossMinor"}},"key":"SHIPMENT:{awb}","party":{"path":"providerPartyId"}}
+      ]
+    },
+    {"id":"cash-collected","event":"CashCollected","description":"Cash collected {awb}",
+      "lines": [
+        {"account":{"systemKey":"CASH_AT_COURIER"},"amount":{"path":"amountMinor"},"key":"SHIPMENT:{awb}","party":{"path":"providerPartyId"}},
+        {"account":{"systemKey":"CUSTOMER_DEPOSITS"},"amount":{"neg":{"path":"amountMinor"}}}
+      ]
+    },
+    {"id":"remittance-verified","event":"RemittanceVerified","description":"Remittance verified {statementKey}",
+      "lines": [
+        {"when":{"and":[{"gt":[{"path":"netMinor"},{"const":0}]},{"not":{"exists":"settlementTarget"}}]},"account":{"systemKey":"REMITTANCE_IN_TRANSIT"},"amount":{"path":"netMinor"},"key":"REMIT:{statementKey}","party":{"path":"providerPartyId"}},
+        {"when":{"and":[{"gt":[{"path":"netMinor"},{"const":0}]},{"exists":"settlementTarget"}]},"account":{"id":"{settlementTarget.ledgerAccountId}"},"amount":{"path":"netMinor"}},
+        {"when":{"lt":[{"path":"netMinor"},{"const":0}]},"account":{"systemKey":"PROVIDER_PAYABLE"},"amount":{"path":"netMinor"},"key":"PROVIDER_AP:{statementKey}","party":{"path":"providerPartyId"}},
+        {"forEach":"lines[].fees","account":{"systemKey":"COURIER_FEES_{feeType}"},"amount":{"path":"netMinor"},"aggregate":true,"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"BASE","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"}},
+        {"account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"sum":{"over":"lines[].fees","of":{"path":"vatMinor"}}},"key":"FEEINV:{providerCode}:{statementDate|yyyy-MM}","taxCode":{"const":"EG-VAT-14-PEND"},"party":{"path":"providerPartyId"},"overflow":{"account":{"systemKey":"INPUT_VAT"}},"tax":{"role":"TAX","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"}},
+        {"forEach":"lines","account":{"systemKey":"CASH_AT_COURIER"},"amount":{"neg":{"path":"codMinor"}},"key":"SHIPMENT:{awb}","party":{"path":"$.providerPartyId"},"memo":"{awb}","overflow":{"account":{"systemKey":"PROVIDER_PAYABLE"},"key":"OVERPAY:{$.statementKey}"}},
+        {"forEach":"adjustments","when":{"exists":"openItemKey"},"account":{"keyOf":{"path":"openItemKey"}},"amount":{"neg":{"path":"amountMinor"}},"key":{"path":"openItemKey"},"party":{"path":"$.providerPartyId"},"memo":"{kind} {reference}","overflow":{"account":{"systemKey":"SUSPENSE"}}},
+        {"forEach":"adjustments","when":{"not":{"exists":"openItemKey"}},"account":{"systemKey":"SUSPENSE"},"amount":{"neg":{"path":"amountMinor"}},"memo":"{kind} {reference}"}
+      ]
+    },
+    {"id":"statement-revised","event":"StatementRevised","description":"Statement revised {statementKey}",
+      "lines": [
+        {"when":{"gt":[{"path":"netDeltaMinor"},{"const":0}]},"account":{"systemKey":"REMITTANCE_IN_TRANSIT"},"amount":{"path":"netDeltaMinor"},"key":"REMIT:{statementKey}","party":{"path":"providerPartyId"}},
+        {"when":{"and":[{"lt":[{"path":"netDeltaMinor"},{"const":0}]},{"ne":[{"path":"banked"},{"const":"true"}]}]},"account":{"systemKey":"REMITTANCE_IN_TRANSIT"},"amount":{"path":"netDeltaMinor"},"key":"REMIT:{statementKey}","party":{"path":"providerPartyId"},"overflow":{"account":{"systemKey":"PROVIDER_PAYABLE"},"key":"PROVIDER_AP:{statementKey}"}},
+        {"when":{"and":[{"lt":[{"path":"netDeltaMinor"},{"const":0}]},{"eq":[{"path":"banked"},{"const":"true"}]}]},"account":{"systemKey":"PROVIDER_PAYABLE"},"amount":{"path":"netDeltaMinor"},"key":"OVERPAY:{statementKey}","party":{"path":"providerPartyId"}},
+        {"forEach":"lines[].fees","account":{"systemKey":"COURIER_FEES_{feeType}"},"amount":{"path":"netMinor"},"aggregate":true,"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"BASE","key":"FEEINV:{$.providerCode}:{$.feeInvoiceDate|yyyy-MM}"}},
+        {"account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"sum":{"over":"lines[].fees","of":{"path":"vatMinor"}}},"key":"FEEINV:{providerCode}:{feeInvoiceDate|yyyy-MM}","taxCode":{"const":"EG-VAT-14-PEND"},"party":{"path":"providerPartyId"},"overflow":{"account":{"systemKey":"INPUT_VAT"}},"tax":{"role":"TAX","key":"FEEINV:{$.providerCode}:{$.feeInvoiceDate|yyyy-MM}"}},
+        {"forEach":"lines","account":{"systemKey":"CASH_AT_COURIER"},"amount":{"neg":{"path":"codMinor"}},"key":"SHIPMENT:{awb}","party":{"path":"$.providerPartyId"},"memo":"{awb}","overflow":{"account":{"systemKey":"PROVIDER_PAYABLE"},"key":"OVERPAY:{$.statementKey}"}},
+        {"forEach":"adjustments","when":{"exists":"openItemKey"},"account":{"keyOf":{"path":"openItemKey"}},"amount":{"neg":{"path":"amountMinor"}},"key":{"path":"openItemKey"},"party":{"path":"$.providerPartyId"},"memo":"{kind} {reference}","overflow":{"account":{"systemKey":"SUSPENSE"}}},
+        {"forEach":"adjustments","when":{"not":{"exists":"openItemKey"}},"account":{"systemKey":"SUSPENSE"},"amount":{"neg":{"path":"amountMinor"}},"memo":"{kind} {reference}"}
+      ]
+    },
+    {"id":"bank-line-matched","event":"BankLineMatched","description":"Bank match {matchGroupId}",
+      "lines": [
+        {"account":{"id":"{ledgerAccountId}"},"amount":{"path":"amountMinor"}},
+        {"forEach":"allocations","account":{"systemKeyPath":"accountKey"},"amount":{"neg":{"path":"amountMinor"}},"key":{"path":"openItemKey"},"when":{"not":{"exists":"txnAmountMinor"}}},
+        {"forEach":"allocations","when":{"exists":"txnAmountMinor"},"account":{"systemKeyPath":"accountKey"},"amount":{"neg":{"path":"txnAmountMinor"}},"currency":{"path":"currency"},"functionalAmount":"CARRYING","key":{"path":"openItemKey"}},
+        {"when":{"ne":[{"path":"differenceMinor"},{"const":"0"}]},"account":{"systemKeyPath":"differenceAccountKey"},"amount":{"neg":{"path":"differenceMinor"}}}
+      ]
+    },
+    {"id":"bank-match-reversed","event":"BankMatchReversed","reverse":{"eventKey":"BankLineMatched:{matchGroupId}","description":"bank match {matchGroupId} reversed"}},
+    {"id":"bank-line-categorized","event":"BankLineCategorized","description":"Bank line {category} {reference}",
+      "lines": [
+        {"account":{"id":"{ledgerAccountId}"},"amount":{"path":"amountMinor"}},
+        {"when":{"eq":[{"path":"category"},{"const":"BANK_CHARGES"}]},"account":{"systemKey":"BANK_CHARGES"},"amount":{"neg":{"path":"amountMinor"}}},
+        {"when":{"eq":[{"path":"category"},{"const":"OWN_TRANSFER"}]},"account":{"systemKey":"TRANSFERS_IN_TRANSIT"},"amount":{"neg":{"path":"amountMinor"}},"key":"XFER:{reference}"},
+        {"when":{"eq":[{"path":"category"},{"const":"SYSTEM_OF_RECORD"}]},"account":{"systemKey":"SOR_CLEARING"},"amount":{"neg":{"path":"amountMinor"}}},
+        {"forEach":"coding.lines","when":{"and":[{"eq":[{"path":"$.category"},{"const":"CODED"}]},{"lt":[{"path":"$.amountMinor"},{"const":0}]},{"exists":"accountId"}]},"account":{"id":"{accountId}"},"amount":{"path":"netMinor"},"taxCode":{"path":"taxCode"},"tax":{"role":"BASE","key":"BANKLINE:{$.bankLineId}"},"aggregate":true},
+        {"forEach":"coding.lines","when":{"and":[{"eq":[{"path":"$.category"},{"const":"CODED"}]},{"lt":[{"path":"$.amountMinor"},{"const":0}]},{"not":{"exists":"accountId"}},{"exists":"accountKey"}]},"account":{"systemKeyPath":"accountKey"},"amount":{"path":"netMinor"},"taxCode":{"path":"taxCode"},"tax":{"role":"BASE","key":"BANKLINE:{$.bankLineId}"},"aggregate":true},
+        {"forEach":"coding.lines","when":{"and":[{"eq":[{"path":"$.category"},{"const":"CODED"}]},{"lt":[{"path":"$.amountMinor"},{"const":0}]},{"eq":[{"path":"vatTreatment"},{"const":"NON_RECOVERABLE"}]}]},"account":{"systemKey":"NON_RECOVERABLE_VAT"},"amount":{"path":"vatMinor"},"taxCode":{"path":"taxCode"},"tax":{"role":"TAX","key":"BANKLINE:{$.bankLineId}"},"aggregate":true},
+        {"forEach":"coding.lines","when":{"and":[{"eq":[{"path":"$.category"},{"const":"CODED"}]},{"lt":[{"path":"$.amountMinor"},{"const":0}]},{"eq":[{"path":"vatTreatment"},{"const":"RECOVERABLE"}]}]},"account":{"systemKey":"INPUT_VAT"},"amount":{"path":"vatMinor"},"taxCode":{"path":"taxCode"},"tax":{"role":"TAX","key":"BANKLINE:{$.bankLineId}"},"aggregate":true},
+        {"forEach":"coding.lines","when":{"and":[{"eq":[{"path":"$.category"},{"const":"CODED"}]},{"lt":[{"path":"$.amountMinor"},{"const":0}]},{"eq":[{"path":"vatTreatment"},{"const":"PENDING_EVIDENCE"}]}]},"account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"path":"vatMinor"},"key":"EVID:{$.bankLineId}","party":{"path":"$.coding.partyId"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"TAX","key":"BANKLINE:{$.bankLineId}"},"aggregate":true},
+        {"forEach":"coding.lines","when":{"and":[{"eq":[{"path":"$.category"},{"const":"CODED"}]},{"gt":[{"path":"$.amountMinor"},{"const":0}]},{"exists":"accountId"}]},"account":{"id":"{accountId}"},"amount":{"neg":{"path":"netMinor"}},"taxCode":{"path":"taxCode"},"tax":{"role":"BASE","key":"BANKLINE:{$.bankLineId}"},"aggregate":true},
+        {"forEach":"coding.lines","when":{"and":[{"eq":[{"path":"$.category"},{"const":"CODED"}]},{"gt":[{"path":"$.amountMinor"},{"const":0}]},{"not":{"exists":"accountId"}},{"exists":"accountKey"}]},"account":{"systemKeyPath":"accountKey"},"amount":{"neg":{"path":"netMinor"}},"taxCode":{"path":"taxCode"},"tax":{"role":"BASE","key":"BANKLINE:{$.bankLineId}"},"aggregate":true},
+        {"forEach":"coding.lines","when":{"and":[{"eq":[{"path":"$.category"},{"const":"CODED"}]},{"gt":[{"path":"$.amountMinor"},{"const":0}]},{"eq":[{"path":"vatTreatment"},{"const":"NON_RECOVERABLE"}]}]},"account":{"systemKey":"NON_RECOVERABLE_VAT"},"amount":{"neg":{"path":"vatMinor"}},"taxCode":{"path":"taxCode"},"tax":{"role":"TAX","key":"BANKLINE:{$.bankLineId}"},"aggregate":true},
+        {"forEach":"coding.lines","when":{"and":[{"eq":[{"path":"$.category"},{"const":"CODED"}]},{"gt":[{"path":"$.amountMinor"},{"const":0}]},{"eq":[{"path":"vatTreatment"},{"const":"RECOVERABLE"}]}]},"account":{"systemKey":"INPUT_VAT"},"amount":{"neg":{"path":"vatMinor"}},"taxCode":{"path":"taxCode"},"tax":{"role":"TAX","key":"BANKLINE:{$.bankLineId}"},"aggregate":true},
+        {"forEach":"coding.lines","when":{"and":[{"eq":[{"path":"$.category"},{"const":"CODED"}]},{"gt":[{"path":"$.amountMinor"},{"const":0}]},{"eq":[{"path":"vatTreatment"},{"const":"PENDING_EVIDENCE"}]}]},"account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"neg":{"path":"vatMinor"}},"key":"EVID:{$.bankLineId}","party":{"path":"$.coding.partyId"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"TAX","key":"BANKLINE:{$.bankLineId}"},"aggregate":true},
+        {"when":{"eq":[{"path":"category"},{"const":"CARD_SETTLEMENT"}]},"account":{"id":"{cardLedgerAccountId}"},"amount":{"neg":{"path":"amountMinor"}}},
+        {"when":{"eq":[{"path":"category"},{"const":"CASH_WITHDRAWAL"}]},"account":{"id":"{cashLedgerAccountId}"},"amount":{"neg":{"path":"amountMinor"}}}
+      ]
+    },
+    {"id":"claim-recovered","event":"ClaimRecovered","description":"Claim recovery {kind} {receivableKey}",
+      "lines": [
+        {"account":{"keyOf":{"path":"receivableKey"}},"amount":{"sum":{"over":"allocations","of":{"path":"amountMinor"}}},"key":{"path":"receivableKey"}},
+        {"forEach":"allocations","when":{"eq":[{"path":"component"},{"const":"COD"}]},"account":{"systemKey":"CASH_AT_COURIER"},"amount":{"neg":{"path":"amountMinor"}},"key":"SHIPMENT:{awb}","memo":"{awb}","overflow":{"account":{"systemKey":"SUSPENSE"}}},
+        {"forEach":"allocations","when":{"and":[{"eq":[{"path":"component"},{"const":"FEE"}]},{"not":{"exists":"feeAccountKey"}}]},"account":{"systemKey":"COURIER_FEES_{feeType}"},"amount":{"neg":{"add":[{"path":"amountMinor"},{"neg":{"path":"vatMinor"}}]}},"aggregate":true,"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"BASE","key":"FEEINV:{$.providerCode}:{feeDate|yyyy-MM}"}},
+        {"forEach":"allocations","when":{"and":[{"eq":[{"path":"component"},{"const":"FEE"}]},{"exists":"feeAccountKey"}]},"account":{"systemKeyPath":"feeAccountKey"},"amount":{"neg":{"add":[{"path":"amountMinor"},{"neg":{"path":"vatMinor"}}]}},"aggregate":true,"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"BASE","key":"FEEINV:{$.providerCode}:{feeDate|yyyy-MM}"}},
+        {"forEach":"allocations","when":{"eq":[{"path":"component"},{"const":"FEE"}]},"account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"neg":{"path":"vatMinor"}},"key":"FEEINV:{$.providerCode}:{feeDate|yyyy-MM}","taxCode":{"const":"EG-VAT-14-PEND"},"aggregate":true,"overflow":{"account":{"systemKey":"INPUT_VAT"}},"tax":{"role":"TAX","key":"FEEINV:{$.providerCode}:{feeDate|yyyy-MM}"}},
+        {"forEach":"allocations","when":{"eq":[{"path":"component"},{"const":"GOODS"}]},"account":{"systemKey":"INVENTORY"},"amount":{"neg":{"path":"amountMinor"}},"aggregate":true}
+      ]
+    },
+    {"id":"write-off","event":"WriteOffApproved","description":"Write-off {component} {awb}",
+      "lines": [
+        {"when":{"or":[{"eq":[{"path":"component"},{"const":"COD"}]},{"eq":[{"path":"component"},{"const":"GOODS"}]},{"and":[{"eq":[{"path":"component"},{"const":"FEE"}]},{"exists":"receivableKey"}]}]},"account":{"systemKey":"COD_LOSSES"},"amount":{"path":"amountMinor"}},
+        {"when":{"eq":[{"path":"component"},{"const":"COD"}]},"account":{"systemKey":"CASH_AT_COURIER"},"amount":{"neg":{"path":"amountMinor"}},"key":"SHIPMENT:{awb}","overflow":{"account":{"systemKey":"SUSPENSE"}}},
+        {"when":{"eq":[{"path":"component"},{"const":"GOODS"}]},"account":{"systemKey":"INVENTORY"},"amount":{"neg":{"path":"amountMinor"}}},
+        {"when":{"and":[{"eq":[{"path":"component"},{"const":"FEE"}]},{"exists":"receivableKey"}]},"account":{"keyOf":{"path":"receivableKey"}},"amount":{"neg":{"path":"amountMinor"}},"key":{"path":"receivableKey"}},
+        {"when":{"eq":[{"path":"component"},{"const":"CHARGEBACK"}]},"account":{"systemKey":"CHARGEBACK_LOSSES"},"amount":{"path":"amountMinor"}},
+        {"when":{"eq":[{"path":"component"},{"const":"CHARGEBACK"}]},"account":{"keyOf":{"path":"receivableKey"}},"amount":{"neg":{"path":"amountMinor"}},"key":{"path":"receivableKey"}}
+      ]
+    },
+    {"id":"manual-journal","event":"ManualJournalApproved","journalKind":"ADJUSTMENT","description":"Manual journal: {description}",
+      "lines": [
+        {"forEach":"lines","when":{"not":{"exists":"taxRole"}},"account":{"code":"{accountCode}"},"amount":{"signed":{"amount":{"path":"amountMinor"},"side":{"path":"side"}}},"memo":"{description}"},
+        {"forEach":"lines","when":{"eq":[{"path":"taxRole"},{"const":"BASE"}]},"account":{"code":"{accountCode}"},"amount":{"signed":{"amount":{"path":"amountMinor"},"side":{"path":"side"}}},"taxCode":{"path":"taxCode"},"tax":{"role":"BASE","key":{"path":"taxKey"}},"memo":"{description}"},
+        {"forEach":"lines","when":{"eq":[{"path":"taxRole"},{"const":"TAX"}]},"account":{"code":"{accountCode}"},"amount":{"signed":{"amount":{"path":"amountMinor"},"side":{"path":"side"}}},"taxCode":{"path":"taxCode"},"tax":{"role":"TAX","key":{"path":"taxKey"}},"memo":"{description}"}
+      ]
+    },
+    {"id":"recurring-journal","event":"RecurringJournalPosted","description":"Recurring journal {code} {periodCode}",
+      "lines": [
+        {"forEach":"lines","account":{"code":"{accountCode}"},"amount":{"signed":{"amount":{"path":"amountMinor"},"side":{"path":"side"}}},"memo":"{description}"}
+      ]
+    },
+    {"id":"recurring-reversal","event":"RecurringJournalReversed","reverse":{"eventKey":"{reversesEventKey}","description":"Auto-reversal of {reversesEventKey}"}},
+    {"id":"fee-accrual","event":"ExpectedFeesAccrued","description":"Expected courier fees {providerCode} {periodCode}",
+      "lines": [
+        {"forEach":"lines","account":{"systemKey":"COURIER_FEES_{feeType}"},"amount":{"path":"amountMinor"},"aggregate":true},
+        {"account":{"systemKey":"ACCRUED_COURIER_FEES"},"amount":{"neg":{"path":"totalMinor"}},"party":{"path":"providerPartyId"}}
+      ]
+    },
+    {"id":"fee-accrual-reversal","event":"ExpectedFeesAccrualReversed","reverse":{"eventKey":"{reversesEventKey}","description":"Reversal of the fee accrual {reversesEventKey}"}},
+    {"id":"fx-revaluation","event":"FxRevalued","description":"FX revaluation {periodCode}",
+      "lines": [
+        {"forEach":"lines","account":{"code":"{accountCode}"},"kind":"REVALUATION","amount":{"const":0},"functionalAmount":{"path":"differenceMinor"},"currency":{"path":"txnCurrency"},"memo":"{txnCurrency} at {rate}"},
+        {"forEach":"lines","account":{"systemKey":"UNREALIZED_FX"},"kind":"REVALUATION","amount":{"const":0},"functionalAmount":{"neg":{"path":"differenceMinor"}},"currency":{"path":"txnCurrency"},"memo":"{accountCode} {txnCurrency}"}
+      ]
+    },
+    {"id":"fx-revaluation-reversal","event":"FxRevaluationReversed","reverse":{"eventKey":"{reversesEventKey}","description":"Reversal of {reversesEventKey}"}},
+    {"id":"inventory-true-up","event":"InventoryTrueUpApproved","description":"Inventory true-up {periodCode}",
+      "lines": [
+        {"account":{"systemKey":"INVENTORY"},"amount":{"path":"varianceMinor"}},
+        {"account":{"systemKey":"INVENTORY_SHRINKAGE"},"amount":{"neg":{"path":"varianceMinor"}}}
+      ]
+    },
+    {"id":"fee-invoice-evidenced","event":"FeeInvoiceEvidenced","description":"Fee invoice {internalId} ({feeinvKey})",
+      "lines": [
+        {"account":{"systemKey":"INPUT_VAT"},"amount":{"path":"documentVatMinor"},"taxCode":{"const":"EG-VAT-14-IN"},"tax":{"role":"TAX","key":{"path":"feeinvKey"}}},
+        {"account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"neg":{"path":"pendingVatMinor"}},"key":{"path":"feeinvKey"},"party":{"path":"providerPartyId"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"TAX","key":{"path":"feeinvKey"}}},
+        {"account":{"systemKey":"COURIER_FEES_OTHER"},"amount":{"add":[{"path":"pendingVatMinor"},{"neg":{"path":"documentVatMinor"}}]}}
+      ]
+    },
+    {"id":"vat-return-locked","event":"VatReturnLocked","description":"VAT return {periodCode} locked",
+      "lines": [
+        {"forEach":"lines","account":{"code":"{accountCode}"},"amount":{"path":"amountMinor"},"memo":"{box}","aggregate":true},
+        {"when":{"gt":[{"path":"netMinor"},{"const":0}]},"account":{"systemKey":"VAT_PAYABLE"},"amount":{"neg":{"path":"netMinor"}},"key":{"path":"openItemKey"},"party":{"path":"authorityPartyId"}},
+        {"when":{"lt":[{"path":"netMinor"},{"const":0}]},"account":{"systemKey":"VAT_REFUNDABLE"},"amount":{"neg":{"path":"netMinor"}},"key":{"path":"openItemKey"},"party":{"path":"authorityPartyId"}}
+      ]
+    },
+    {"id":"wht-return-locked","event":"WhtReturnLocked","description":"WHT return {periodCode} locked",
+      "lines": [
+        {"account":{"systemKey":"WHT_PAYABLE"},"amount":{"path":"netMinor"}},
+        {"account":{"systemKey":"WHT_DUE"},"amount":{"neg":{"path":"netMinor"}},"key":{"path":"openItemKey"},"party":{"path":"authorityPartyId"}}
+      ]
+    }
+  ]
+}

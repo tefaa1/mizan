@@ -1,0 +1,181 @@
+{
+  "lexiconVersion": 1,
+  "comment": "Deterministic baseline (docs/spec/intake.md section 7): header synonyms per statement kind, statement and total labels, footer labels and value synonyms. Texts compare after ArabicText.normalizeForMatch. A header row is recognized only when every non-blank cell is a synonym or an ignored header.",
+  "ignoredHeaders": ["#", "No", "No.", "S/N", "Serial", "Seq", "م", "مسلسل", "ت"],
+  "footerLabels": ["TOTAL", "Totals", "Grand Total", "الإجمالي", "المجموع", "إجمالي الحركات"],
+  "kinds": {
+    "REMITTANCE": {
+      "fields": {
+        "AWB": ["AWB", "AWB No", "Airway Bill", "Waybill", "Tracking No", "Tracking Number", "Shipment No", "رقم البوليصة", "رقم الشحنة"],
+        "ORDER_NUMBER": ["Order No", "Order Number", "Order Ref", "Order ID", "Merchant Order", "Merchant Reference", "رقم الطلب", "رقم الأوردر"],
+        "CARRIER_CODE": ["Carrier", "Courier", "شركة الشحن"],
+        "EVENT_DATE": ["Event Date", "Delivery Date", "Delivered On", "Date", "تاريخ التسليم", "تاريخ الحركة", "التاريخ"],
+        "STATUS": ["Status", "Delivery Status", "Shipment Status", "الحالة", "حالة الشحنة"],
+        "RETURN_REASON": ["Return Reason", "Reason", "سبب الإرجاع", "سبب المرتجع"],
+        "LINE_TYPE": ["Line Type", "Type", "Transaction Type", "نوع الحركة", "النوع"],
+        "ADJUSTMENT_KIND": ["Adjustment Type", "Adjustment Kind", "نوع التسوية"],
+        "REFERENCE": ["Adjustment Reference", "Adjustment Ref", "مرجع التسوية"],
+        "WEIGHT": ["Weight", "Weight (kg)", "Weight kg", "الوزن", "الوزن (كجم)"],
+        "ZONE": ["Zone", "Area", "المنطقة"],
+        "COD_AMOUNT": ["COD", "COD Amount", "COD Collected", "Collected Amount", "مبلغ التحصيل", "المبلغ المحصل"],
+        "DELIVERY_FEE": ["Delivery Fee", "Shipping Fee", "Delivery Charge", "رسوم الشحن", "رسوم التوصيل"],
+        "COD_FEE": ["COD Fee", "Collection Fee", "رسوم التحصيل"],
+        "RETURN_FEE": ["Return Fee", "RTO Fee", "رسوم المرتجع", "رسوم الإرجاع"],
+        "REFUSAL_FEE": ["Refusal Fee", "رسوم رفض الاستلام"],
+        "WEIGHT_SURCHARGE": ["Weight Surcharge", "Extra Weight Fee", "رسوم الوزن الزائد"],
+        "OTHER_FEE": ["Other Fee", "Other Fees", "Aggregator Fee", "Platform Fee", "رسوم أخرى"],
+        "VAT": ["VAT", "Tax", "VAT Amount", "ضريبة القيمة المضافة", "الضريبة"],
+        "NET_AMOUNT": ["Net", "Net Amount", "Net Payable", "Payable", "الصافي", "صافي المستحق", "المستحق"],
+        "DESCRIPTION": ["Description", "Notes", "Remarks", "ملاحظات", "الوصف"],
+        "CURRENCY": ["Currency", "العملة"]
+      },
+      "statementColumns": {
+        "STATEMENT_REF": ["Statement No", "Statement Number", "Statement Ref", "رقم الكشف"],
+        "STATEMENT_DATE": ["Statement Date", "تاريخ الكشف"]
+      },
+      "statementLabels": {
+        "STATEMENT_REF": ["Statement No", "Statement Number", "Statement Ref", "رقم الكشف"],
+        "STATEMENT_DATE": ["Statement Date", "تاريخ الكشف"],
+        "PERIOD_START": ["Period From", "From", "From Date", "من تاريخ", "الفترة من"],
+        "PERIOD_END": ["Period To", "To", "To Date", "إلى تاريخ", "الفترة إلى"]
+      },
+      "totalLabels": {
+        "LINE_COUNT": ["Shipments", "Shipment Count", "Count", "عدد الشحنات"],
+        "COD_TOTAL": ["Total COD", "COD Total", "إجمالي التحصيل"],
+        "FEES_TOTAL": ["Total Fees", "Fees Total", "إجمالي الرسوم"],
+        "VAT_TOTAL": ["Total VAT", "VAT Total", "إجمالي الضريبة"],
+        "NET_TOTAL": ["Net Payable", "Total Net", "Net Total", "صافي المستحق"]
+      }
+    },
+    "BANK": {
+      "fields": {
+        "BOOKING_DATE": ["Date", "Booking Date", "Posting Date", "Transaction Date", "التاريخ", "تاريخ العملية"],
+        "VALUE_DATE": ["Value Date", "تاريخ القيمة"],
+        "DESCRIPTION": ["Description", "Narration", "Details", "Particulars", "البيان", "التفاصيل"],
+        "DEBIT": ["Debit", "Withdrawal", "Dr", "مدين", "سحب"],
+        "CREDIT": ["Credit", "Deposit", "Cr", "دائن", "إيداع"],
+        "AMOUNT": ["Amount", "المبلغ"],
+        "BALANCE_AFTER": ["Balance", "Running Balance", "الرصيد"],
+        "BANK_REFERENCE": ["Bank Reference", "Bank Ref", "مرجع البنك"],
+        "REFERENCE": ["Reference", "Customer Reference", "Ref", "المرجع"],
+        "TRANSACTION_CODE": ["Transaction Code", "Type", "نوع العملية"],
+        "CURRENCY": ["Currency", "العملة"]
+      },
+      "statementColumns": {},
+      "statementLabels": {
+        "ACCOUNT_REF": ["Account No", "Account Number", "Account", "IBAN", "رقم الحساب"],
+        "OPENING_BALANCE": ["Opening Balance", "Balance Brought Forward", "رصيد افتتاحي", "الرصيد الافتتاحي"],
+        "CLOSING_BALANCE": ["Closing Balance", "رصيد ختامي", "الرصيد الختامي"],
+        "CURRENCY": ["Currency", "العملة"],
+        "PERIOD_START": ["From", "Period From", "من تاريخ"],
+        "PERIOD_END": ["To", "Period To", "إلى تاريخ"]
+      },
+      "totalLabels": {
+        "LINE_COUNT": ["Transactions", "Transaction Count", "عدد الحركات"]
+      }
+    },
+    "COURIER_RESPONSE": {
+      "fields": {
+        "TICKET": ["Ticket", "Ticket No", "Swift Ticket", "Case No", "رقم التذكرة"],
+        "CLAIM_NUMBER": ["Claim No", "Claim Number", "Merchant Claim", "رقم المطالبة"],
+        "AWB": ["AWB", "AWB No", "Airway Bill", "Tracking No", "رقم البوليصة"],
+        "DECISION": ["Decision", "Result", "القرار"],
+        "REASON_CODE": ["Reason Code", "Reason", "سبب القرار"],
+        "CLAIMED_AMOUNT": ["Claimed Amount", "Claim Amount", "المبلغ المطالب به"],
+        "ACCEPTED_AMOUNT": ["Accepted Amount", "Approved Amount", "المبلغ المقبول"],
+        "RESPONSE_DATE": ["Response Date", "Date", "تاريخ الرد"],
+        "DESCRIPTION": ["Note", "Notes", "Remarks", "ملاحظات"],
+        "CURRENCY": ["Currency", "العملة"]
+      },
+      "statementColumns": {},
+      "statementLabels": {},
+      "totalLabels": {}
+    },
+    "OPENING_TB": {
+      "fields": {
+        "ACCOUNT_CODE": ["account_code", "Account Code", "Account", "رقم الحساب", "كود الحساب"],
+        "ACCOUNT_NAME": ["account_name", "Account Name", "اسم الحساب"],
+        "DEBIT": ["debit", "Debit", "مدين"],
+        "CREDIT": ["credit", "Credit", "دائن"],
+        "CURRENCY": ["currency", "Currency", "العملة"]
+      },
+      "statementColumns": {},
+      "statementLabels": {},
+      "totalLabels": {}
+    },
+    "OPENING_ITEMS": {
+      "fields": {
+        "ACCOUNT_CODE": ["account_code", "Account Code", "Account"],
+        "PROVIDER_CODE": ["provider_code", "Provider", "Provider Code", "Courier"],
+        "AWB": ["awb", "AWB"],
+        "ORDER_NUMBER": ["order_number", "Order No", "Order Number"],
+        "ITEM_STATEMENT_REF": ["statement_ref", "Statement Ref", "Statement No"],
+        "ITEM_PERIOD_START": ["period_start", "Period Start"],
+        "ITEM_PERIOD_END": ["period_end", "Period End"],
+        "ITEM_DATE": ["delivered_on", "statement_date", "balance_date", "Date"],
+        "AMOUNT": ["cod_amount", "net_amount", "balance", "Amount"],
+        "MONEY_ACCOUNT_CODE": ["money_account_code", "Money Account"],
+        "BANK_NAME": ["bank_name", "Bank"],
+        "ITEM_TYPE": ["item_type", "Item Type"],
+        "CURRENCY": ["currency", "Currency"]
+      },
+      "statementColumns": {},
+      "statementLabels": {},
+      "totalLabels": {}
+    }
+  },
+  "valueMaps": {
+    "STATUS": {
+      "Delivered": "DELIVERED",
+      "Partially Delivered": "PARTIALLY_DELIVERED",
+      "Returned": "RETURNED",
+      "Refused": "RETURNED_REFUSED",
+      "Returned - Refused": "RETURNED_REFUSED",
+      "Returned - Unreachable": "RETURNED_UNREACHABLE",
+      "Exchange": "EXCHANGE",
+      "Return Pickup": "RETURN_PICKUP",
+      "Cash Collection": "CASH_COLLECTION",
+      "Lost": "LOST",
+      "تم التسليم": "DELIVERED",
+      "تسليم جزئي": "PARTIALLY_DELIVERED",
+      "مرتجع": "RETURNED",
+      "رفض الاستلام": "RETURNED_REFUSED",
+      "مرتجع - تعذر التسليم": "RETURNED_UNREACHABLE",
+      "استبدال": "EXCHANGE",
+      "استرجاع": "RETURN_PICKUP",
+      "تحصيل نقدي": "CASH_COLLECTION",
+      "مفقود": "LOST"
+    },
+    "LINE_TYPE": {
+      "Shipment": "PARCEL",
+      "Parcel": "PARCEL",
+      "Adjustment": "ADJUSTMENT",
+      "شحنة": "PARCEL",
+      "تسوية": "ADJUSTMENT"
+    },
+    "ADJUSTMENT_KIND": {
+      "Claim Recovery": "CLAIM_RECOVERY",
+      "Claim Compensation": "CLAIM_RECOVERY",
+      "Offset": "PROVIDER_AP_OFFSET",
+      "Invoice Offset": "PROVIDER_AP_OFFSET",
+      "Other": "OTHER",
+      "تعويض مطالبة": "CLAIM_RECOVERY",
+      "مقاصة": "PROVIDER_AP_OFFSET",
+      "أخرى": "OTHER"
+    },
+    "RETURN_REASON": {
+      "Refused": "REFUSED",
+      "Unreachable": "UNREACHABLE",
+      "رفض الاستلام": "REFUSED",
+      "تعذر التسليم": "UNREACHABLE"
+    },
+    "DECISION": {
+      "Accepted": "ACCEPTED",
+      "Rejected": "REJECTED",
+      "Partial": "PARTIAL",
+      "مقبول": "ACCEPTED",
+      "مرفوض": "REJECTED",
+      "جزئي": "PARTIAL"
+    }
+  }
+}

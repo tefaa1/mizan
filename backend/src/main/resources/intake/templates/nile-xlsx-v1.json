@@ -1,0 +1,54 @@
+{
+  "name": "Nile Express XLSX (2026 layout)",
+  "kind": "REMITTANCE",
+  "counterpartyCode": "NILE",
+  "sampleFile": "nile-statement-2026-11-01.xlsx",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "XLSX",
+    "sheet": {"name": "كشف حساب"},
+    "header": {"firstRow": 1, "rowCount": 1},
+    "data": {"firstRow": 2, "end": "FIRST_BLANK_ROW"},
+    "columns": [
+      {"field": "AWB", "header": ["رقم البوليصة"]},
+      {"field": "ORDER_NUMBER", "header": ["رقم الطلب"]},
+      {"field": "EVENT_DATE", "header": ["تاريخ التسليم"]},
+      {"field": "STATUS", "header": ["الحالة"]},
+      {"field": "COD_AMOUNT", "header": ["مبلغ التحصيل"]},
+      {"field": "DELIVERY_FEE", "header": ["رسوم الشحن"]},
+      {"field": "COD_FEE", "header": ["رسوم التحصيل"]},
+      {"field": "RETURN_FEE", "header": ["رسوم المرتجع"]},
+      {"field": "REFUSAL_FEE", "header": ["رسوم رفض الاستلام"]},
+      {"field": "VAT", "header": ["ضريبة القيمة المضافة"]},
+      {"field": "NET_AMOUNT", "header": ["الصافي"]}
+    ],
+    "valueMaps": {
+      "STATUS": {
+        "تم التسليم": "DELIVERED",
+        "تسليم جزئي": "PARTIALLY_DELIVERED",
+        "رفض الاستلام": "RETURNED_REFUSED",
+        "مرتجع - تعذر التسليم": "RETURNED_UNREACHABLE",
+        "استبدال": "EXCHANGE",
+        "استرجاع": "RETURN_PICKUP",
+        "تحصيل نقدي": "CASH_COLLECTION"
+      }
+    },
+    "defaults": {"LINE_TYPE": "PARCEL"},
+    "numbers": {"digits": "AUTO", "decimalSeparator": "DOT", "thousandsSeparator": "COMMA", "sign": "SIGNED"},
+    "dates": "DMY",
+    "currency": "EGP",
+    "statement": {
+      "STATEMENT_REF": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "رقم الكشف", "valueColumn": "B"},
+      "PERIOD_START": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "من تاريخ", "valueColumn": "B"},
+      "PERIOD_END": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "إلى تاريخ", "valueColumn": "B"}
+    },
+    "totals": {
+      "LINE_COUNT": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "عدد الشحنات", "valueColumn": "B"},
+      "COD_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "إجمالي التحصيل", "valueColumn": "B"},
+      "FEES_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "إجمالي الرسوم", "valueColumn": "B"},
+      "VAT_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "إجمالي الضريبة", "valueColumn": "B"},
+      "NET_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "صافي المستحق", "valueColumn": "B"}
+    }
+  }
+}

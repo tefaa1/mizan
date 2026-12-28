@@ -1,0 +1,26 @@
+{
+  "dslVersion": 1,
+  "format": "CSV",
+  "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+  "header": {"firstRow": 1, "rowCount": 1},
+  "data": {"firstRow": 2, "end": "LAST_ROW"},
+  "columns": [
+    {"field": "COST_CENTER", "header": ["cost_center"]},
+    {"field": "HEADCOUNT", "header": ["headcount"]},
+    {"field": "GROSS_AMOUNT", "header": ["gross"]},
+    {"field": "EMPLOYEE_SI", "header": ["employee_si"]},
+    {"field": "EMPLOYER_SI", "header": ["employer_si"]},
+    {"field": "SALARY_TAX", "header": ["salary_tax"]},
+    {"field": "NET_AMOUNT", "header": ["net"]}
+  ],
+  "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+  "dates": "YMD",
+  "currency": "EGP",
+  "rowFilters": [{"filter": "SKIP_BLANK"}],
+  "statement": {
+    "STATEMENT_REF": {"source": "FILE_NAME", "part": "STEM"},
+    "STATEMENT_DATE": {"source": "FILE_NAME", "part": "MONTH_END"},
+    "PERIOD_START": {"source": "FILE_NAME", "part": "MONTH_START"},
+    "PERIOD_END": {"source": "FILE_NAME", "part": "MONTH_END"}
+  }
+}

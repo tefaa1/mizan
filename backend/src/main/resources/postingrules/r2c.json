@@ -1,0 +1,69 @@
+[
+    {"id":"payment-captured","event":"PaymentCaptured","description":"Payment captured {transactionRef} (order {orderNumber})",
+      "lines": [
+        {"account":{"systemKey":"GATEWAY_CLEARING"},"amount":{"path":"amountMinor"},"key":"PSPTX:{providerCode}:{transactionRef}","party":{"path":"providerPartyId"}},
+        {"account":{"systemKey":"CUSTOMER_PREPAYMENTS"},"amount":{"neg":{"path":"amountMinor"}},"key":"DEPOSIT:{orderId}"}
+      ]
+    },
+    {"id":"gateway-refund-issued","event":"GatewayRefundIssued","description":"Gateway refund {transactionRef} (order {orderNumber})",
+      "lines": [
+        {"account":{"systemKey":"CUSTOMER_PREPAYMENTS"},"amount":{"path":"amountMinor"},"key":"DEPOSIT:{orderId}"},
+        {"account":{"systemKey":"GATEWAY_CLEARING"},"amount":{"neg":{"path":"amountMinor"}},"key":"PSPTX:{providerCode}:{transactionRef}","party":{"path":"providerPartyId"}}
+      ]
+    },
+    {"id":"wallet-statement-verified","event":"WalletStatementVerified","description":"Wallet statement {statementKey}",
+      "lines": [
+        {"forEach":"credits","account":{"systemKey":"PLATFORM_WALLET"},"amount":{"path":"amountMinor"},"key":"WALLET:{$.providerCode}","party":{"path":"$.providerPartyId"},"aggregate":true},
+        {"forEach":"credits","when":{"eq":[{"path":"kind"},{"const":"COD_CREDIT"}]},"account":{"systemKey":"CASH_AT_COURIER"},"amount":{"neg":{"path":"amountMinor"}},"key":"SHIPMENT:{awb}","party":{"path":"$.providerPartyId"},"memo":"{awb}","overflow":{"account":{"systemKey":"PROVIDER_PAYABLE"},"key":"OVERPAY:{$.statementKey}"}},
+        {"forEach":"credits","when":{"eq":[{"path":"kind"},{"const":"PAYMENT_CREDIT"}]},"account":{"systemKey":"GATEWAY_CLEARING"},"amount":{"neg":{"path":"amountMinor"}},"key":"PSPTX:{$.providerCode}:{transactionRef}","party":{"path":"$.providerPartyId"},"overflow":{"account":{"systemKey":"PROVIDER_PAYABLE"},"key":"OVERPAY:{$.statementKey}"}},
+        {"forEach":"fees","account":{"systemKeyPath":"feeAccountKey"},"amount":{"path":"netMinor"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"BASE","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true},
+        {"forEach":"fees","account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"path":"vatMinor"},"key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}","party":{"path":"$.providerPartyId"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"TAX","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true},
+        {"forEach":"fees","account":{"systemKey":"PLATFORM_WALLET"},"amount":{"neg":{"add":[{"path":"netMinor"},{"path":"vatMinor"}]}},"key":"WALLET:{$.providerCode}","party":{"path":"$.providerPartyId"},"aggregate":true},
+        {"forEach":"payouts","account":{"systemKey":"PAYOUT_IN_TRANSIT"},"amount":{"path":"amountMinor"},"key":"PAYOUT:{$.providerCode}:{payoutRef}","party":{"path":"$.providerPartyId"}},
+        {"forEach":"payouts","account":{"systemKey":"PLATFORM_WALLET"},"amount":{"neg":{"path":"amountMinor"}},"key":"WALLET:{$.providerCode}","party":{"path":"$.providerPartyId"},"aggregate":true},
+        {"forEach":"carryForward","account":{"systemKey":"PROVIDER_PAYABLE"},"amount":{"path":"amountMinor"},"key":"PROVIDER_AP:{fromStatementKey}","party":{"path":"$.providerPartyId"}},
+        {"forEach":"carryForward","account":{"systemKey":"PLATFORM_WALLET"},"amount":{"neg":{"path":"amountMinor"}},"key":"WALLET:{$.providerCode}","party":{"path":"$.providerPartyId"},"aggregate":true},
+        {"when":{"gt":[{"path":"deficitMinor"},{"const":0}]},"account":{"systemKey":"PLATFORM_WALLET"},"amount":{"path":"deficitMinor"},"key":"WALLET:{providerCode}","party":{"path":"providerPartyId"},"aggregate":true},
+        {"when":{"gt":[{"path":"deficitMinor"},{"const":0}]},"account":{"systemKey":"PROVIDER_PAYABLE"},"amount":{"neg":{"path":"deficitMinor"}},"key":"PROVIDER_AP:{statementKey}","party":{"path":"providerPartyId"}}
+      ]
+    },
+    {"id":"payout-verified","event":"PayoutVerified","description":"Payout {payoutRef} ({statementKey})",
+      "lines": [
+        {"when":{"gt":[{"path":"netMinor"},{"const":0}]},"account":{"systemKey":"PAYOUT_IN_TRANSIT"},"amount":{"path":"netMinor"},"key":"PAYOUT:{providerCode}:{payoutRef}","party":{"path":"providerPartyId"}},
+        {"when":{"lt":[{"path":"netMinor"},{"const":0}]},"account":{"systemKey":"PROVIDER_PAYABLE"},"amount":{"path":"netMinor"},"key":"PROVIDER_AP:{statementKey}","party":{"path":"providerPartyId"}},
+        {"forEach":"captures","account":{"systemKey":"GATEWAY_FEES"},"amount":{"path":"feeMinor"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"BASE","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true},
+        {"forEach":"captures","account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"path":"feeVatMinor"},"key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}","party":{"path":"$.providerPartyId"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"TAX","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true},
+        {"forEach":"refunds","account":{"systemKey":"GATEWAY_FEES"},"amount":{"path":"feeMinor"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"BASE","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true},
+        {"forEach":"refunds","account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"path":"feeVatMinor"},"key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}","party":{"path":"$.providerPartyId"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"TAX","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true},
+        {"forEach":"captures","account":{"systemKey":"GATEWAY_CLEARING"},"amount":{"neg":{"path":"grossMinor"}},"key":"PSPTX:{$.providerCode}:{transactionRef}","party":{"path":"$.providerPartyId"},"overflow":{"account":{"systemKey":"PROVIDER_PAYABLE"},"key":"OVERPAY:{$.statementKey}"}},
+        {"forEach":"refunds","account":{"systemKey":"GATEWAY_CLEARING"},"amount":{"path":"grossMinor"},"key":"PSPTX:{$.providerCode}:{transactionRef}","party":{"path":"$.providerPartyId"}},
+        {"forEach":"chargebacks","account":{"systemKey":"CHARGEBACKS_IN_DISPUTE"},"amount":{"path":"amountMinor"},"key":"CHARGEBACK:{$.providerCode}:{caseRef}","party":{"path":"$.providerPartyId"}},
+        {"forEach":"chargebackReversals","account":{"systemKey":"CHARGEBACKS_IN_DISPUTE"},"amount":{"neg":{"path":"amountMinor"}},"key":"CHARGEBACK:{$.providerCode}:{caseRef}","party":{"path":"$.providerPartyId"}},
+        {"forEach":"chargebackFees","account":{"systemKey":"CHARGEBACK_FEES"},"amount":{"path":"feeMinor"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"BASE","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true},
+        {"forEach":"chargebackFees","account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"path":"feeVatMinor"},"key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}","party":{"path":"$.providerPartyId"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"TAX","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true},
+        {"forEach":"feeRefunds","account":{"systemKey":"GATEWAY_FEES"},"amount":{"neg":{"path":"feeMinor"}},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"BASE","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true},
+        {"forEach":"feeRefunds","account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"neg":{"path":"feeVatMinor"}},"key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}","party":{"path":"$.providerPartyId"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"TAX","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true,"overflow":{"account":{"systemKey":"INPUT_VAT"}}},
+        {"forEach":"carryForward","account":{"systemKey":"PROVIDER_PAYABLE"},"amount":{"path":"amountMinor"},"key":"PROVIDER_AP:{fromStatementKey}","party":{"path":"$.providerPartyId"}}
+      ]
+    },
+    {"id":"marketplace-statement-verified","event":"MarketplaceStatementVerified","description":"Marketplace statement {statementKey}",
+      "lines": [
+        {"when":{"gt":[{"path":"netMinor"},{"const":0}]},"account":{"systemKey":"PAYOUT_IN_TRANSIT"},"amount":{"path":"netMinor"},"key":"PAYOUT:{providerCode}:{payoutRef}","party":{"path":"providerPartyId"}},
+        {"when":{"lt":[{"path":"netMinor"},{"const":0}]},"account":{"systemKey":"PROVIDER_PAYABLE"},"amount":{"path":"netMinor"},"key":"PROVIDER_AP:{statementKey}","party":{"path":"providerPartyId"}},
+        {"forEach":"sales","account":{"systemKey":"SALES"},"amount":{"neg":{"path":"netMinor"}},"taxCode":{"path":"taxCode"},"tax":{"role":"BASE","key":"MARKETPLACE:{$.statementKey}"},"aggregate":true},
+        {"forEach":"sales","account":{"systemKey":"OUTPUT_VAT"},"amount":{"neg":{"path":"vatMinor"}},"taxCode":{"path":"taxCode"},"tax":{"role":"TAX","key":"MARKETPLACE:{$.statementKey}"},"aggregate":true},
+        {"forEach":"sales","account":{"systemKey":"COGS"},"amount":{"path":"costMinor"},"aggregate":true},
+        {"forEach":"sales","account":{"systemKey":"INVENTORY"},"amount":{"neg":{"path":"costMinor"}},"aggregate":true},
+        {"forEach":"returns","account":{"systemKey":"SALES_RETURNS"},"amount":{"path":"netMinor"},"taxCode":{"path":"taxCode"},"tax":{"role":"BASE","key":"MARKETPLACE:{$.statementKey}"},"aggregate":true},
+        {"forEach":"returns","account":{"systemKey":"OUTPUT_VAT"},"amount":{"path":"vatMinor"},"taxCode":{"path":"taxCode"},"tax":{"role":"TAX","key":"MARKETPLACE:{$.statementKey}"},"aggregate":true},
+        {"forEach":"returns","account":{"systemKey":"INVENTORY"},"amount":{"path":"costMinor"},"aggregate":true},
+        {"forEach":"returns","account":{"systemKey":"COGS"},"amount":{"neg":{"path":"costMinor"}},"aggregate":true},
+        {"forEach":"reimbursements","account":{"systemKey":"MARKETPLACE_REIMBURSEMENTS"},"amount":{"neg":{"path":"amountMinor"}},"aggregate":true},
+        {"forEach":"fees","account":{"systemKey":"MARKETPLACE_FEES"},"amount":{"path":"netMinor"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"BASE","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true},
+        {"forEach":"fees","account":{"systemKey":"INPUT_VAT_PENDING"},"amount":{"path":"vatMinor"},"key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}","party":{"path":"$.providerPartyId"},"taxCode":{"const":"EG-VAT-14-PEND"},"tax":{"role":"TAX","key":"FEEINV:{$.providerCode}:{$.statementDate|yyyy-MM}"},"aggregate":true},
+        {"forEach":"reserveHeld","account":{"systemKey":"MARKETPLACE_RESERVE"},"amount":{"path":"amountMinor"},"key":"RESERVE:{$.statementKey}","party":{"path":"$.providerPartyId"},"aggregate":true},
+        {"forEach":"reserveReleased","account":{"systemKey":"MARKETPLACE_RESERVE"},"amount":{"neg":{"path":"amountMinor"}},"key":"RESERVE:{fromStatementKey}","party":{"path":"$.providerPartyId"}},
+        {"forEach":"carryForward","account":{"systemKey":"PROVIDER_PAYABLE"},"amount":{"path":"amountMinor"},"key":"PROVIDER_AP:{fromStatementKey}","party":{"path":"$.providerPartyId"}}
+      ]
+    }
+]

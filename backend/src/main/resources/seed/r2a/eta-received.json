@@ -1,0 +1,923 @@
+{
+  "documents": [
+    {
+      "uuid": "62e68ced-d65f-581d-ac7b-ec0c71d6dbeb",
+      "submissionUUID": "6649ecd0-5a24-51cd-ad6b-87578d7df483",
+      "longId": "4045a79d3b7e5875aeaac7677af0662e",
+      "internalID": "DP-INV-2026-1069",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-04T10:15:00+02:00",
+      "dateTimeReceived": "2026-11-04T10:16:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311200451",
+        "name": "Delta Packaging Co. (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Kraft mailer boxes",
+          "itemType": "EGS",
+          "itemCode": "EG-311200451-KMB",
+          "unitType": "EA",
+          "quantity": 3000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "9.50"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "28500.00",
+          "netTotal": "28500.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "3990.00"
+            }
+          ],
+          "total": "32490.00"
+        }
+      ],
+      "totalSalesAmount": "28500.00",
+      "netAmount": "28500.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "3990.00"
+        }
+      ],
+      "totalAmount": "32490.00",
+      "references": []
+    },
+    {
+      "uuid": "9d6ddaf9-3c9e-576a-a0dd-47e113554070",
+      "submissionUUID": "e804ea86-07d6-53dc-aecc-c3e91c4e3eeb",
+      "longId": "44ddba385928578fa71f6bcb2044b467",
+      "internalID": "DP-INV-2026-1102",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-11T11:05:00+02:00",
+      "dateTimeReceived": "2026-11-11T11:06:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311200451",
+        "name": "Delta Packaging Co. (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Kraft mailer boxes",
+          "itemType": "EGS",
+          "itemCode": "EG-311200451-KMB",
+          "unitType": "EA",
+          "quantity": 2000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "9.50"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "19000.00",
+          "netTotal": "19000.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "2660.00"
+            }
+          ],
+          "total": "21660.00"
+        },
+        {
+          "description": "Printed tissue paper",
+          "itemType": "EGS",
+          "itemCode": "EG-311200451-PTP",
+          "unitType": "EA",
+          "quantity": 3000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "1.20"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "3600.00",
+          "netTotal": "3600.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "504.00"
+            }
+          ],
+          "total": "4104.00"
+        }
+      ],
+      "totalSalesAmount": "22600.00",
+      "netAmount": "22600.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "3164.00"
+        }
+      ],
+      "totalAmount": "25764.00",
+      "references": []
+    },
+    {
+      "uuid": "1db3ef41-d1e1-556e-ac78-c3478dcdf00d",
+      "submissionUUID": "59c74401-54ae-58f1-a704-1c7486ff6894",
+      "longId": "32339dcb06b75e2da4bcdd42ac53a37e",
+      "internalID": "DP-INV-2026-1140",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-22T09:40:00+02:00",
+      "dateTimeReceived": "2026-11-22T09:41:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311200451",
+        "name": "Delta Packaging Co. (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Shrink sleeves",
+          "itemType": "EGS",
+          "itemCode": "EG-311200451-SHS",
+          "unitType": "EA",
+          "quantity": 6000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "0.85"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "5100.00",
+          "netTotal": "5100.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "714.00"
+            }
+          ],
+          "total": "5814.00"
+        }
+      ],
+      "totalSalesAmount": "5100.00",
+      "netAmount": "5100.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "714.00"
+        }
+      ],
+      "totalAmount": "5814.00",
+      "references": []
+    },
+    {
+      "uuid": "6364d428-c363-56b7-a001-b7607d8b748a",
+      "submissionUUID": "bb4ad9c3-f826-595a-ad84-3205b00297af",
+      "longId": "4297ff173f5352f3a9232334825d35b0",
+      "internalID": "CPH-2026-0902",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-06T12:00:00+02:00",
+      "dateTimeReceived": "2026-11-06T12:01:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311300562",
+        "name": "Cairo Print House (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Product labels",
+          "itemType": "EGS",
+          "itemCode": "EG-311300562-LBL",
+          "unitType": "EA",
+          "quantity": 7000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "0.90"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "6300.00",
+          "netTotal": "6300.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "882.00"
+            }
+          ],
+          "total": "7182.00"
+        }
+      ],
+      "totalSalesAmount": "6300.00",
+      "netAmount": "6300.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "882.00"
+        }
+      ],
+      "totalAmount": "7182.00",
+      "references": []
+    },
+    {
+      "uuid": "c5a9e863-2561-58be-a855-f15f2e5754a3",
+      "submissionUUID": "e9ca6024-8435-5735-a42d-ec358c45b522",
+      "longId": "2d9866af0446542ca1b2584396bcb917",
+      "internalID": "CPH-2026-0950",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-20T12:30:00+02:00",
+      "dateTimeReceived": "2026-11-20T12:31:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311300562",
+        "name": "Cairo Print House (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Insert cards",
+          "itemType": "EGS",
+          "itemCode": "EG-311300562-INS",
+          "unitType": "EA",
+          "quantity": 2000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "1.40"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "2800.00",
+          "netTotal": "2800.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "392.00"
+            }
+          ],
+          "total": "3192.00"
+        }
+      ],
+      "totalSalesAmount": "2800.00",
+      "netAmount": "2800.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "392.00"
+        }
+      ],
+      "totalAmount": "3192.00",
+      "references": []
+    },
+    {
+      "uuid": "8b26b922-c4d2-5b84-a18c-81f36fa04caa",
+      "submissionUUID": "cac35017-5ae2-5d77-ae32-a10923855d36",
+      "longId": "ad31c434c947517aae599443190b04e4",
+      "internalID": "GTL-2026-311",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-18T14:00:00+02:00",
+      "dateTimeReceived": "2026-11-18T14:01:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311500784",
+        "name": "Giza Testing Lab (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Stability testing",
+          "itemType": "EGS",
+          "itemCode": "EG-311500784-STB",
+          "unitType": "EA",
+          "quantity": 1,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "7500.00"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "7500.00",
+          "netTotal": "7500.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 10,
+              "amount": "750.00"
+            }
+          ],
+          "total": "8250.00"
+        }
+      ],
+      "totalSalesAmount": "7500.00",
+      "netAmount": "7500.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "750.00"
+        }
+      ],
+      "totalAmount": "8250.00",
+      "references": []
+    },
+    {
+      "uuid": "688c38a9-bf5a-5b37-a191-aecea171eedc",
+      "submissionUUID": "3ced7442-462f-5cd2-aa1d-693788dd190f",
+      "longId": "cdacdd86dbf85762a4db813b79506568",
+      "internalID": "CPH-2026-0981",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-24T10:00:00+02:00",
+      "dateTimeReceived": "2026-11-24T10:01:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311300562",
+        "name": "Cairo Print House (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Gift boxes printing",
+          "itemType": "EGS",
+          "itemCode": "EG-311300562-GBX",
+          "unitType": "EA",
+          "quantity": 6000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "1.40"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "8400.00",
+          "netTotal": "8400.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "1176.00"
+            }
+          ],
+          "total": "9576.00"
+        },
+        {
+          "description": "Posters",
+          "itemType": "EGS",
+          "itemCode": "EG-311300562-PST",
+          "unitType": "EA",
+          "quantity": 500,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "7.00"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "3500.00",
+          "netTotal": "3500.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "490.00"
+            }
+          ],
+          "total": "3990.00"
+        }
+      ],
+      "totalSalesAmount": "11900.00",
+      "netAmount": "11900.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "1666.00"
+        }
+      ],
+      "totalAmount": "13566.00",
+      "references": []
+    },
+    {
+      "uuid": "1546e62d-24d4-54e7-a94b-7f90c29b97c7",
+      "submissionUUID": "9f184a86-ee7f-5e4e-a0f9-b4fcbbff986e",
+      "longId": "b640623d939a5a6da29bf54616d16b16",
+      "internalID": "MOS-77812",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-15T15:00:00+02:00",
+      "dateTimeReceived": "2026-11-15T15:01:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311600895",
+        "name": "Maadi Office Supplies (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Office supplies",
+          "itemType": "EGS",
+          "itemCode": "EG-311600895-OFS",
+          "unitType": "EA",
+          "quantity": 1,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "1850.00"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "1850.00",
+          "netTotal": "1850.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "259.00"
+            }
+          ],
+          "total": "2109.00"
+        }
+      ],
+      "totalSalesAmount": "1850.00",
+      "netAmount": "1850.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "259.00"
+        }
+      ],
+      "totalAmount": "2109.00",
+      "references": []
+    },
+    {
+      "uuid": "668a5ffd-4773-574e-a379-d1bf7b12b314",
+      "submissionUUID": "c09e260b-14c6-5292-ad0f-79f9094ef8bc",
+      "longId": "1b17455dcf475c2ea759d4f301dd5200",
+      "internalID": "MOS-77901",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-11-23T15:20:00+02:00",
+      "dateTimeReceived": "2026-11-23T15:21:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311600895",
+        "name": "Maadi Office Supplies (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Office supplies",
+          "itemType": "EGS",
+          "itemCode": "EG-311600895-OFS",
+          "unitType": "EA",
+          "quantity": 1,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "3420.00"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "3420.00",
+          "netTotal": "3420.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "478.80"
+            }
+          ],
+          "total": "3898.80"
+        }
+      ],
+      "totalSalesAmount": "3420.00",
+      "netAmount": "3420.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "478.80"
+        }
+      ],
+      "totalAmount": "3898.80",
+      "references": []
+    },
+    {
+      "uuid": "371dcd84-6e1e-5dd7-ac9b-ba44b0ed5154",
+      "submissionUUID": "e3f97f43-4b1b-587a-aa4a-2f427f12c0d6",
+      "longId": "4ec3420e45b7529bab034a0c9df524ae",
+      "internalID": "AGW-INV-5521",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-12-01T09:30:00+02:00",
+      "dateTimeReceived": "2026-12-01T09:31:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311400673",
+        "name": "Alexandria Glass Works (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Amber bottles 100 ml",
+          "itemType": "EGS",
+          "itemCode": "EG-311400673-AB100",
+          "unitType": "EA",
+          "quantity": 10000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "10.50"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "105000.00",
+          "netTotal": "105000.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "14700.00"
+            }
+          ],
+          "total": "119700.00"
+        },
+        {
+          "description": "Amber bottles 250 ml",
+          "itemType": "EGS",
+          "itemCode": "EG-311400673-AB250",
+          "unitType": "EA",
+          "quantity": 2000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "15.00"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "30000.00",
+          "netTotal": "30000.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "4200.00"
+            }
+          ],
+          "total": "34200.00"
+        }
+      ],
+      "totalSalesAmount": "135000.00",
+      "netAmount": "135000.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "18900.00"
+        }
+      ],
+      "totalAmount": "153900.00",
+      "references": []
+    },
+    {
+      "uuid": "a2fefeea-a314-5d0c-a340-49fae2f1b407",
+      "submissionUUID": "a9128422-df11-5acf-aea4-16766a2e2493",
+      "longId": "55f956d25f3f56eca89fdff5077b21ba",
+      "internalID": "DP-INV-2026-1187",
+      "documentType": "I",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-12-02T08:10:00+02:00",
+      "dateTimeReceived": "2026-12-02T08:11:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311200451",
+        "name": "Delta Packaging Co. (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Kraft mailer boxes",
+          "itemType": "EGS",
+          "itemCode": "EG-311200451-KMB",
+          "unitType": "EA",
+          "quantity": 2000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "9.50"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "19000.00",
+          "netTotal": "19000.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "2660.00"
+            }
+          ],
+          "total": "21660.00"
+        },
+        {
+          "description": "Printed tissue paper",
+          "itemType": "EGS",
+          "itemCode": "EG-311200451-PTP",
+          "unitType": "EA",
+          "quantity": 5000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "1.20"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "6000.00",
+          "netTotal": "6000.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "840.00"
+            }
+          ],
+          "total": "6840.00"
+        },
+        {
+          "description": "Shrink sleeves",
+          "itemType": "EGS",
+          "itemCode": "EG-311200451-SHS",
+          "unitType": "EA",
+          "quantity": 4000,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "0.85"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "3400.00",
+          "netTotal": "3400.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "476.00"
+            }
+          ],
+          "total": "3876.00"
+        }
+      ],
+      "totalSalesAmount": "28400.00",
+      "netAmount": "28400.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "3976.00"
+        }
+      ],
+      "totalAmount": "32376.00",
+      "references": []
+    },
+    {
+      "uuid": "68a2c4ec-9bbc-54fc-a10f-79e2e9017b5e",
+      "submissionUUID": "fdab408a-4b8a-5e77-a58e-197802233566",
+      "longId": "aec0eca1e6f15023aeaed162bdb5d91d",
+      "internalID": "DP-CN-2026-0042",
+      "documentType": "C",
+      "documentTypeVersion": "1.0",
+      "status": "Valid",
+      "dateTimeIssued": "2026-12-02T08:20:00+02:00",
+      "dateTimeReceived": "2026-12-02T08:21:00+02:00",
+      "issuer": {
+        "type": "B",
+        "id": "311200451",
+        "name": "Delta Packaging Co. (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "receiver": {
+        "type": "B",
+        "id": "200100100",
+        "name": "Sahra Botanicals (fictional)",
+        "address": {
+          "country": "EG",
+          "regionCity": "Cairo"
+        }
+      },
+      "invoiceLines": [
+        {
+          "description": "Damaged kraft mailer boxes returned",
+          "itemType": "EGS",
+          "itemCode": "EG-311200451-KMB",
+          "unitType": "EA",
+          "quantity": 200,
+          "unitValue": {
+            "currencySold": "EGP",
+            "amountEGP": "9.50"
+          },
+          "discount": {
+            "amount": "0.00"
+          },
+          "salesTotal": "1900.00",
+          "netTotal": "1900.00",
+          "taxableItems": [
+            {
+              "taxType": "T1",
+              "subType": "V009",
+              "rate": 14,
+              "amount": "266.00"
+            }
+          ],
+          "total": "2166.00"
+        }
+      ],
+      "totalSalesAmount": "1900.00",
+      "netAmount": "1900.00",
+      "taxTotals": [
+        {
+          "taxType": "T1",
+          "amount": "266.00"
+        }
+      ],
+      "totalAmount": "2166.00",
+      "references": [
+        "9d6ddaf9-3c9e-576a-a0dd-47e113554070"
+      ]
+    }
+  ]
+}

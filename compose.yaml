@@ -1,0 +1,94 @@
+# Mizan: one command runs the whole demo (no API key needed).
+#   docker compose up --build    ->  http://localhost:3002
+# AI is off by default (ADR-014). APP_AI_MODE=mock docker compose up  ->  the two AI features replay bundled fixtures.
+# Auth mode is demo (ADR-015): one-click persona logins on disposable sandboxes.
+# Every credential and key below is a DEV-ONLY local demo value. A real deployment injects its own secrets.
+name: mizan
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: mizan
+      # Bootstrap superuser: used only inside this container (initdb and db/init). Nothing else connects with it.
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_dev
+      # db/init/01-mizan-owner.sql creates the migration owner mizan_owner (no superuser) with this password.
+      MIZAN_OWNER_PASSWORD: mizan_owner_dev
+    ports:
+      # Loopback only (local tools and a backend started outside compose).
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # TCP, not the socket: during initialisation the server only listens on its socket, so this stays red until
+      # the init scripts are done and the real server is up.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U mizan_owner -d mizan"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    mem_limit: 768m
+
+  api:
+    build: ./backend
+    environment:
+      MIZAN_DB_URL: jdbc:postgresql://db:5432/mizan
+      # The server runs as mizan_app (no superuser, no BYPASSRLS) so Row Level Security is enforced.
+      MIZAN_DB_USER: mizan_app
+      MIZAN_DB_PASSWORD: mizan_app_dev
+      MIZAN_APP_DB_PASSWORD: mizan_app_dev
+      # Only for the migration step of the entrypoint (backend/docker-entrypoint.sh): a short-lived JVM migrates as
+      # mizan_owner (creating mizan_app with MIZAN_APP_DB_PASSWORD), then the server starts without these two variables.
+      MIZAN_FLYWAY_USER: mizan_owner
+      MIZAN_FLYWAY_PASSWORD: mizan_owner_dev
+      # Session-cookie signing key (32+ bytes), e.g. from an uncommitted .env next to this file:
+      #   MIZAN_JWT_SECRET=<output of: openssl rand -base64 48>
+      # Blank = a random key per start (a WARN is logged and every restart signs everybody out).
+      MIZAN_JWT_SECRET: ${MIZAN_JWT_SECRET:-}
+      # Secure attribute of the session and CSRF cookies: auto (follows the request scheme), always (set it when the
+      # site is served over HTTPS), never.
+      MIZAN_COOKIE_SECURE: ${MIZAN_COOKIE_SECURE:-auto}
+      # DEV-ONLY: password of mizan_cloner, the sandbox pool worker's role (V6); the migration step sets it from this.
+      MIZAN_CLONER_DB_PASSWORD: mizan_cloner_dev
+      # DEV-ONLY data key (base64 of the 32-byte text "dev-only-mizan-data-key-32bytes!") that encrypts connector
+      # secrets; a real deployment sets its own key, and a new key id whenever it rotates the key.
+      MIZAN_DATA_KEY: ZGV2LW9ubHktbWl6YW4tZGF0YS1rZXktMzJieXRlcyE=
+      MIZAN_DATA_KEY_ID: dev-1
+      # The in-process provider mocks (/mock/**) the demo drives.
+      SPRING_PROFILES_ACTIVE: mocks
+      # AI (ADR-014): off (default) or mock (bundled fixtures; no key, no network). live is not for this file: it never
+      # passes a model credential into the container.
+      APP_AI_MODE: ${APP_AI_MODE:-off}
+      # Feature B in the mock demo; the server default is off until its evaluation gate passes (r3.md 6.2).
+      APP_AI_FEATURES_MATCH_SUGGEST: ${APP_AI_FEATURES_MATCH_SUGGEST:-true}
+      APP_AI_MOCK_PREFER: ${APP_AI_MOCK_PREFER:-recorded}
+      # Auth mode (ADR-015): demo = persona logins on sandboxes; prod = no persona logins (local accounts from R2a).
+      APP_AUTH_MODE: demo
+    ports:
+      # Loopback only: browsers use the web service (port 3002); this port is for the Vite dev proxy and local tools.
+      # The API applies X-Forwarded-For/-Proto only from private-network peers (the nginx of the web service).
+      - "127.0.0.1:8082:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /actuator/health/readiness HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+      # The first start migrates and builds the seed company through every module (long): allow 15 minutes.
+      start_period: 15m
+    mem_limit: 1536m
+
+  web:
+    build: ./web
+    ports:
+      - "3002:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 128m
+
+volumes:
+  db-data:

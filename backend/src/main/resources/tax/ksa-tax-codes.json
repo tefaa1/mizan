@@ -1,0 +1,61 @@
+{
+  "countryPack": "KSA",
+  "lastVerified": "2026-12-01",
+  "verifyNote": "Seed value; verify per client",
+  "codes": [
+    {
+      "code": "KSA-VAT-15",
+      "nameEn": "Standard rate 15% (output)",
+      "nameAr": "النسبة الأساسية 15% (مخرجات)",
+      "rateBp": 1500,
+      "kind": "OUTPUT",
+      "effectiveFrom": "2020-07-01",
+      "source": "ZATCA VAT Implementing Regulations [T11*]"
+    },
+    {
+      "code": "KSA-VAT-15-IN",
+      "nameEn": "Standard rate 15% (input, evidenced)",
+      "nameAr": "النسبة الأساسية 15% (مدخلات)",
+      "rateBp": 1500,
+      "kind": "INPUT",
+      "effectiveFrom": "2020-07-01",
+      "source": "ZATCA VAT Implementing Regulations [T11*]"
+    },
+    {
+      "code": "KSA-VAT-15-PEND",
+      "nameEn": "Input VAT pending evidence",
+      "nameAr": "ضريبة مدخلات بانتظار المستند",
+      "rateBp": 1500,
+      "kind": "INPUT_PENDING",
+      "effectiveFrom": "2020-07-01",
+      "source": "ZATCA VAT Implementing Regulations [T11*]"
+    },
+    {
+      "code": "KSA-EXEMPT",
+      "nameEn": "Exempt",
+      "nameAr": "معفاة",
+      "rateBp": 0,
+      "kind": "EXEMPT",
+      "effectiveFrom": "2018-01-01",
+      "source": "ZATCA VAT Implementing Regulations [T11*]"
+    },
+    {
+      "code": "KSA-RC-15",
+      "nameEn": "Reverse charge 15% (imported services)",
+      "nameAr": "الاحتساب العكسي 15%",
+      "rateBp": 1500,
+      "kind": "REVERSE_CHARGE",
+      "effectiveFrom": "2020-07-01",
+      "source": "ZATCA VAT Implementing Regulations [T11*]"
+    },
+    {
+      "code": "KSA-OUT-OF-SCOPE",
+      "nameEn": "Out of scope, nothing reclaimable",
+      "nameAr": "خارج نطاق الضريبة",
+      "rateBp": 0,
+      "kind": "EXEMPT",
+      "effectiveFrom": "2018-01-01",
+      "source": "ZATCA VAT Implementing Regulations [T11*]"
+    }
+  ]
+}

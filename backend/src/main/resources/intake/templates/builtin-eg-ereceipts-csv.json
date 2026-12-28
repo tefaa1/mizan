@@ -1,0 +1,36 @@
+{
+  "name": "EG_ERECEIPTS_CSV_V1",
+  "kind": "ISSUED_DOCUMENTS",
+  "counterpartyCode": null,
+  "sampleFile": "ereceipts-2026-11.csv",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "CSV",
+    "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+    "header": {"firstRow": 1, "rowCount": 1},
+    "data": {"firstRow": 2, "end": "LAST_ROW"},
+    "columns": [
+      {"field": "DOCUMENT_UUID", "header": ["receipt_uuid"]},
+      {"field": "DOCUMENT_NUMBER", "header": ["receipt_number"]},
+      {"field": "ISSUED_AT", "header": ["issued_at"]},
+      {"field": "ORDER_NUMBER", "header": ["order_reference"]},
+      {"field": "DOCUMENT_TYPE", "header": ["type"]},
+      {"field": "NET_AMOUNT", "header": ["net"]},
+      {"field": "VAT", "header": ["vat"]},
+      {"field": "TOTAL_AMOUNT", "header": ["total"]},
+      {"field": "STATUS_TEXT", "header": ["status"]}
+    ],
+    "valueMaps": {"DOCUMENT_TYPE": {"SALE": "SALE", "RETURN": "RETURN"}},
+    "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+    "dates": "YMD",
+    "currency": "EGP",
+    "rowFilters": [{"filter": "SKIP_BLANK"}],
+    "statement": {
+      "STATEMENT_REF": {"source": "FILE_NAME", "part": "STEM"},
+      "PERIOD_START": {"source": "FILE_NAME", "part": "MONTH_START"},
+      "PERIOD_END": {"source": "FILE_NAME", "part": "MONTH_END"},
+      "STATEMENT_DATE": {"source": "FILE_NAME", "part": "MONTH_END"}
+    }
+  }
+}

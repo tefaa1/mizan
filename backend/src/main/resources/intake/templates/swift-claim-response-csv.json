@@ -1,0 +1,41 @@
+{
+  "name": "Swift claim response CSV",
+  "kind": "COURIER_RESPONSE",
+  "counterpartyCode": "SWIFT",
+  "sampleFile": "swift-claim-response.csv",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "CSV",
+    "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+    "header": {"firstRow": 1, "rowCount": 1},
+    "data": {"firstRow": 2, "end": "LAST_ROW"},
+    "columns": [
+      {"field": "TICKET", "header": ["Swift Ticket"]},
+      {"field": "AWB", "header": ["AWB"]},
+      {"field": "DECISION", "header": ["Decision"]},
+      {"field": "REASON_CODE", "header": ["Reason Code"]},
+      {"field": "CLAIMED_AMOUNT", "header": ["Claimed Amount"]},
+      {"field": "ACCEPTED_AMOUNT", "header": ["Accepted Amount"]},
+      {"field": "RESPONSE_DATE", "header": ["Response Date"]}
+    ],
+    "valueMaps": {
+      "DECISION": {"ACCEPTED": "ACCEPTED", "REJECTED": "REJECTED", "PARTIAL": "PARTIAL"}
+    },
+    "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+    "dates": "YMD",
+    "currency": "EGP",
+    "rowFilters": [{"filter": "SKIP_BLANK"}, {"filter": "STOP_AT_LABEL", "column": "A", "labels": ["TOTAL"]}],
+    "statement": {
+      "STATEMENT_REF": {"source": "DATA_COLUMN", "field": "TICKET", "pick": "FIRST"},
+      "STATEMENT_DATE": {"source": "DATA_COLUMN", "field": "RESPONSE_DATE", "pick": "MAX"},
+      "PERIOD_START": {"source": "DATA_COLUMN", "field": "RESPONSE_DATE", "pick": "MIN"},
+      "PERIOD_END": {"source": "DATA_COLUMN", "field": "RESPONSE_DATE", "pick": "MAX"}
+    },
+    "totals": {
+      "LINE_COUNT": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "B"},
+      "CLAIMED_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "E"},
+      "ACCEPTED_TOTAL": {"source": "LABELED_VALUE", "labelColumn": "A", "label": "TOTAL", "valueColumn": "F"}
+    }
+  }
+}

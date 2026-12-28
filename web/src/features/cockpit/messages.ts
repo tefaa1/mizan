@@ -1,0 +1,31 @@
+import { defineMessages } from '@/i18n/define'
+
+/** English messages of the cockpit feature; keys are used as t('cockpit.<key>'). */
+export const messages = defineMessages('cockpit', {
+  'nav.cockpit': 'Cockpit',
+  'home.title': 'Cockpit',
+  'home.summary': 'Cash at banks, at couriers and in transit, the unexplained COD gap, claims nearing their window and approvals waiting, as of the business date.',
+  asOf: 'As of',
+  tilesLabel: 'Cash position and work waiting',
+  loadError: 'Could not load the cockpit',
+  empty: 'Nothing to show yet',
+  emptyDetail: 'The cockpit fills in once the go-live posts and the first statements arrive.',
+  'tile.cashAtBanks': 'Cash at banks',
+  'tile.cashAtBanksHint': 'Book balance of the money accounts.',
+  'tile.cashAtCouriers': 'Cash at couriers',
+  'tile.cashAtCouriersHint': 'COD collected on delivered parcels that the couriers have not remitted yet.',
+  'tile.cashInTransit': 'In transit',
+  'tile.cashInTransitHint': 'Remitted by a courier, not yet seen on a bank statement.',
+  'tile.unexplainedGap': 'Unexplained COD gap',
+  'tile.unexplainedGapHint': 'COD past the courier’s usual lag that no statement, claim or write-off explains.',
+  'tile.claimsExpiring': 'Claims expiring',
+  'tile.claimsExpiringHint': 'Exceptions whose claim window closes within 5 business days.',
+  'tile.pendingApprovals': 'Pending approvals',
+  'tile.pendingApprovalsHint': 'Requests waiting for a decision.',
+  'tile.recovered': 'Recovered this month',
+  'tile.recoveredHint': 'Credit notes and recoveries recorded on claims this month.',
+  'tile.items': '{count, plural, one {# item} other {# items}}',
+  'tile.attention': 'Needs attention',
+  'tile.open': 'Open',
+  'tile.unavailable': 'Not available',
+})

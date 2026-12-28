@@ -1,0 +1,410 @@
+heavy.sh: running in slot-2 after 0s
+==> Clean state (compose project mizan only)
+ Container mizan-web-1 Stopping 
+ Container mizan-web-1 Stopped 
+ Container mizan-web-1 Removing 
+ Container mizan-web-1 Removed 
+ Container mizan-api-1 Stopping 
+ Container mizan-api-1 Stopped 
+ Container mizan-api-1 Removing 
+ Container mizan-api-1 Removed 
+ Container mizan-db-1 Stopping 
+ Container mizan-db-1 Stopped 
+ Container mizan-db-1 Removing 
+ Container mizan-db-1 Removed 
+ Volume mizan_db-data Removing 
+ Network mizan_default Removing 
+ Volume mizan_db-data Removed 
+ Network mizan_default Removed 
+==> Build and start db and api (APP_AI_MODE=off, APP_AUTH_MODE=demo)
+ Image mizan-api Building 
+ Image mizan-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 895B done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from Dockerfile
+#2 transferring dockerfile: 352B done
+#2 DONE 0.0s
+
+#3 [api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.08kB done
+#3 DONE 0.0s
+
+#4 [api] resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#4 DONE 1.5s
+
+#5 [web] docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#5 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#5 CACHED
+
+#6 [api internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+#6 ...
+
+#7 [web internal] load metadata for docker.io/library/nginx:alpine
+#7 DONE 0.8s
+
+#6 [api internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+#6 DONE 0.9s
+
+#8 [api internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+#8 DONE 0.9s
+
+#9 [api internal] load .dockerignore
+#9 transferring context: 61B done
+#9 DONE 0.0s
+
+#10 [api stage-1 1/8] FROM docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
+#10 resolve docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a 0.0s done
+#10 DONE 0.0s
+
+#11 [api build 1/7] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+#11 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 0.0s done
+#11 DONE 0.0s
+
+#12 [api internal] load build context
+#12 ...
+
+#13 [web internal] load metadata for docker.io/library/node:24-alpine
+#13 DONE 1.1s
+
+#14 [web internal] load .dockerignore
+#14 transferring context: 60B done
+#14 DONE 0.0s
+
+#12 [api internal] load build context
+#12 ...
+
+#15 [web build 1/6] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#15 resolve docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f 0.0s done
+#15 DONE 0.0s
+
+#16 [web stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+#16 resolve docker.io/library/nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 0.0s done
+#16 DONE 0.0s
+
+#12 [api internal] load build context
+#12 transferring context: 5.27MB 0.4s done
+#12 DONE 0.4s
+
+#17 [api stage-1 7/8] COPY --from=build /extracted/application/ ./
+#17 CACHED
+
+#18 [api build 2/7] WORKDIR /src
+#18 CACHED
+
+#19 [api build 6/7] COPY src/ src/
+#19 CACHED
+
+#20 [api stage-1 3/8] WORKDIR /app
+#20 CACHED
+
+#21 [api stage-1 6/8] COPY --from=build /extracted/snapshot-dependencies/ ./
+#21 CACHED
+
+#22 [api build 5/7] RUN --mount=type=cache,target=/root/.m2 ./mvnw -q -B dependency:go-offline -DskipTests || true
+#22 CACHED
+
+#23 [api build 4/7] COPY mvnw pom.xml ./
+#23 CACHED
+
+#24 [api build 7/7] RUN --mount=type=cache,target=/root/.m2 ./mvnw -q -B package -DskipTests  && java -Djarmode=tools -jar target/mizan-*.jar extract --layers --launcher --destination /extracted
+#24 CACHED
+
+#25 [api stage-1 5/8] COPY --from=build /extracted/spring-boot-loader/ ./
+#25 CACHED
+
+#26 [api stage-1 2/8] RUN groupadd --system app && useradd --system --gid app app
+#26 CACHED
+
+#27 [api stage-1 4/8] COPY --from=build /extracted/dependencies/ ./
+#27 CACHED
+
+#28 [api build 3/7] COPY .mvn/ .mvn/
+#28 CACHED
+
+#29 [api stage-1 8/8] COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/mizan-entrypoint
+#29 CACHED
+
+#30 [web internal] load build context
+#30 transferring context: 2.87MB 0.2s done
+#30 DONE 0.2s
+
+#31 [web build 2/6] WORKDIR /src
+#31 CACHED
+
+#32 [web build 3/6] COPY package.json package-lock.json ./
+#32 CACHED
+
+#33 [web build 4/6] RUN --mount=type=cache,target=/root/.npm npm ci
+#33 CACHED
+
+#34 [web build 5/6] COPY . .
+#34 DONE 0.1s
+
+#35 [api] exporting to image
+#35 exporting layers done
+#35 exporting manifest sha256:b1092ed63ebe4dbdaabe0d7845f4a86639f81768858baf33d407213a55989295 done
+#35 exporting config sha256:72c008ebd7979bb0fd68fe4bc4ca6ade92afc53dd4d4f5a9c4e5eb92cb77b9fb done
+#35 exporting attestation manifest sha256:bb290644acee1ba1e59b3219a17ce6f4ffa5cdf8a1055ef85a6270836de576dd 0.0s done
+#35 exporting manifest list sha256:5486363cffb91cec5c2797444ebc0c97444af91de9b9ec22ebf74713488561de 0.0s done
+#35 naming to docker.io/library/mizan-api:latest done
+#35 unpacking to docker.io/library/mizan-api:latest done
+#35 DONE 0.1s
+
+#36 [api] resolving provenance for metadata file
+#36 DONE 0.0s
+
+#37 [web build 6/6] RUN npm run build
+#37 0.429 
+#37 0.429 > web@0.0.0 build
+#37 0.429 > node node_modules/typescript/bin/tsc -b && vite build
+#37 0.429 
+#37 1.513 vite v8.4.3 building client environment for production...
+#37 1.533 transforming...
+#37 2.090 ✓ 3090 modules transformed.
+#37 2.260 rendering chunks...
+#37 2.347 computing gzip size...
+#37 2.353 dist/index.html                                                      1.32 kB │ gzip:   0.60 kB
+#37 2.353 dist/assets/geist-mono-symbols2-wght-normal-CO5SzqOn.woff2           5.81 kB
+#37 2.353 dist/assets/geist-mono-cyrillic-ext-wght-normal-X_5orZeX.woff2       6.17 kB
+#37 2.353 dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2            7.42 kB
+#37 2.353 dist/assets/geist-mono-vietnamese-wght-normal-DadHysG0.woff2         7.69 kB
+#37 2.353 dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2              8.00 kB
+#37 2.353 dist/assets/geist-mono-cyrillic-wght-normal-DiZS0aHC.woff2          12.94 kB
+#37 2.353 dist/assets/geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2         14.69 kB
+#37 2.353 dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2               15.08 kB
+#37 2.353 dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2              16.51 kB
+#37 2.353 dist/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2             23.12 kB
+#37 2.353 dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2                  29.40 kB
+#37 2.353 dist/assets/ibm-plex-sans-arabic-arabic-400-normal-CyU-ddYS.woff2   42.84 kB
+#37 2.353 dist/assets/ibm-plex-sans-arabic-arabic-400-normal-EA1o-u_Q.woff    44.13 kB
+#37 2.353 dist/assets/ibm-plex-sans-arabic-arabic-500-normal-C4MQITzh.woff2   45.29 kB
+#37 2.353 dist/assets/ibm-plex-sans-arabic-arabic-600-normal-0pRdybE_.woff2   45.68 kB
+#37 2.353 dist/assets/ibm-plex-sans-arabic-arabic-600-normal-MJZ0liF5.woff    46.78 kB
+#37 2.353 dist/assets/ibm-plex-sans-arabic-arabic-500-normal-DPXcppbm.woff    46.92 kB
+#37 2.353 dist/assets/index-Dg0ZXCEl.css                                     147.74 kB │ gzip:  23.02 kB
+#37 2.353 dist/assets/testids-BcXgWq3f.js                                      0.10 kB │ gzip:   0.11 kB
+#37 2.353 dist/assets/check-CZYEC2NE.js                                        0.15 kB │ gzip:   0.15 kB
+#37 2.353 dist/assets/chevron-down-C8stNyfF.js                                 0.15 kB │ gzip:   0.15 kB
+#37 2.353 dist/assets/chevron-right-BO8TtLqw.js                                0.15 kB │ gzip:   0.15 kB
+#37 2.353 dist/assets/x-CIvSHC-s.js                                            0.18 kB │ gzip:   0.16 kB
+#37 2.353 dist/assets/arrow-right-CXU5wT1y.js                                  0.19 kB │ gzip:   0.17 kB
+#37 2.353 dist/assets/ban-DO4CB-cL.js                                          0.20 kB │ gzip:   0.18 kB
+#37 2.353 dist/assets/liability-B5YubzqI.js                                    0.21 kB │ gzip:   0.16 kB
+#37 2.353 dist/assets/circle-slash-YE3CA1SN.js                                 0.21 kB │ gzip:   0.18 kB
+#37 2.353 dist/assets/play-DvwI1VSH.js                                         0.21 kB │ gzip:   0.19 kB
+#37 2.353 dist/assets/rotate-ccw-BLT_8ctM.js                                   0.22 kB │ gzip:   0.20 kB
+#37 2.353 dist/assets/lock-BICF7yb-.js                                         0.23 kB │ gzip:   0.20 kB
+#37 2.353 dist/assets/BidiText-CvcZbzNz.js                                     0.24 kB │ gzip:   0.20 kB
+#37 2.353 dist/assets/skeleton-6WBUa2v3.js                                     0.24 kB │ gzip:   0.20 kB
+#37 2.353 dist/assets/log-out-f8soA9Ks.js                                      0.25 kB │ gzip:   0.20 kB
+#37 2.353 dist/assets/download-DvwRyN37.js                                     0.26 kB │ gzip:   0.21 kB
+#37 2.353 dist/assets/external-link-zGzFV3E3.js                                0.27 kB │ gzip:   0.21 kB
+#37 2.353 dist/assets/split-DpdhcwoN.js                                        0.28 kB │ gzip:   0.21 kB
+#37 2.353 dist/assets/Num-CzUib6RN.js                                          0.29 kB │ gzip:   0.23 kB
+#37 2.353 dist/assets/send-CwnajXa5.js                                         0.29 kB │ gzip:   0.22 kB
+#37 2.353 dist/assets/workflow-B3KxbAfJ.js                                     0.29 kB │ gzip:   0.21 kB
+#37 2.353 dist/assets/rotate-ccw-clock-6mUST1cw.js                             0.29 kB │ gzip:   0.23 kB
+#37 2.353 dist/assets/funnel-DCVE89BW.js                                       0.30 kB │ gzip:   0.24 kB
+#37 2.353 dist/assets/DemoGuidePage-BeZqrUF9.js                                0.31 kB │ gzip:   0.23 kB
+#37 2.353 dist/assets/inbox-CZi3HI9k.js                                        0.31 kB │ gzip:   0.24 kB
+#37 2.353 dist/assets/flask-conical-BXjwf3cn.js                                0.33 kB │ gzip:   0.24 kB
+#37 2.353 dist/assets/BusinessDate-ChLNiONL.js                                 0.34 kB │ gzip:   0.26 kB
+#37 2.353 dist/assets/printer-DvpMINwo.js                                      0.34 kB │ gzip:   0.25 kB
+#37 2.353 dist/assets/shield-check-Bs7BYQ74.js                                 0.34 kB │ gzip:   0.26 kB
+#37 2.353 dist/assets/bot-DVsVzdfy.js                                          0.35 kB │ gzip:   0.24 kB
+#37 2.353 dist/assets/trash-BzAN3vJf.js                                        0.37 kB │ gzip:   0.24 kB
+#37 2.353 dist/assets/use-mobile-B9SyFPQ9.js                                   0.38 kB │ gzip:   0.27 kB
+#37 2.353 dist/assets/calendar-plus-BqjBMXul.js                                0.38 kB │ gzip:   0.24 kB
+#37 2.353 dist/assets/hourglass-Cfr91oeo.js                                    0.38 kB │ gzip:   0.25 kB
+#37 2.353 dist/assets/file-plus-corner-BU6jCdug.js                             0.40 kB │ gzip:   0.27 kB
+#37 2.353 dist/assets/use-return-focus-D7sWhcmn.js                             0.41 kB │ gzip:   0.29 kB
+#37 2.353 dist/assets/file-text-DXl3AMPn.js                                    0.41 kB │ gzip:   0.26 kB
+#37 2.353 dist/assets/use-now-BeU-_RMK.js                                      0.43 kB │ gzip:   0.30 kB
+#37 2.353 dist/assets/file-spreadsheet-CydFn6Na.js                             0.45 kB │ gzip:   0.27 kB
+#37 2.353 dist/assets/dist-CWoDApeV.js                                         0.47 kB │ gzip:   0.33 kB
+#37 2.353 dist/assets/links-BCuePVsR.js                                        0.50 kB │ gzip:   0.31 kB
+#37 2.353 dist/assets/package-search-DeY8CzoE.js                               0.50 kB │ gzip:   0.32 kB
+#37 2.353 dist/assets/TimeAgo-0E5UslLs.js                                      0.51 kB │ gzip:   0.34 kB
+#37 2.353 dist/assets/PersonaAvatar-DBmlRo-e.js                                0.55 kB │ gzip:   0.38 kB
+#37 2.353 dist/assets/entity-BJuiA-A6.js                                       0.60 kB │ gzip:   0.37 kB
+#37 2.353 dist/assets/reconciliation-model-BoVrqoxD.js                         0.60 kB │ gzip:   0.37 kB
+#37 2.353 dist/assets/parts-5yVJKx9H.js                                        0.62 kB │ gzip:   0.35 kB
+#37 2.353 dist/assets/kit-BjWXLala.js                                          0.67 kB │ gzip:   0.37 kB
+#37 2.353 dist/assets/api-DlnP3TNv.js                                          0.73 kB │ gzip:   0.44 kB
+#37 2.353 dist/assets/rolldown-runtime-BLXQ4ufn.js                             0.77 kB │ gzip:   0.44 kB
+#37 2.353 dist/assets/textarea-BpYz6N1l.js                                     0.80 kB │ gzip:   0.43 kB
+#37 2.353 dist/assets/label-DBz7UQ-V.js                                        0.81 kB │ gzip:   0.51 kB
+#37 2.353 dist/assets/query-C6F9I-sh.js                                        0.84 kB │ gzip:   0.41 kB
+#37 2.353 dist/assets/controls-laYtBgxO.js                                     0.84 kB │ gzip:   0.39 kB
+#37 2.353 dist/assets/PageHeader-DNwr_tUN.js                                   0.91 kB │ gzip:   0.46 kB
+#37 2.353 dist/assets/input-72CutK7Q.js                                        0.92 kB │ gzip:   0.47 kB
+#37 2.353 dist/assets/StatusChip-Cj61WfL9.js                                   0.95 kB │ gzip:   0.52 kB
+#37 2.353 dist/assets/PlaceholderScreen-DWjS-OUh.js                            0.95 kB │ gzip:   0.55 kB
+#37 2.353 dist/assets/Drawer-B0DGQ74T.js                                       1.06 kB │ gzip:   0.56 kB
+#37 2.353 dist/assets/status-C-KGYFk-.js                                       1.12 kB │ gzip:   0.56 kB
+#37 2.353 dist/assets/Money-C8IiQ8i9.js                                        1.12 kB │ gzip:   0.58 kB
+#37 2.353 dist/assets/KeyValue-DmM6OW2i.js                                     1.17 kB │ gzip:   0.48 kB
+#37 2.353 dist/assets/usePeriods-BeJy6gEw.js                                   1.20 kB │ gzip:   0.68 kB
+#37 2.353 dist/assets/hooks-Dl-hbnyU.js                                        1.25 kB │ gzip:   0.67 kB
+#37 2.353 dist/assets/CodeId-B6klf7Qu.js                                       1.35 kB │ gzip:   0.77 kB
+#37 2.353 dist/assets/separator-CIVchMsH.js                                    1.43 kB │ gzip:   0.74 kB
+#37 2.353 dist/assets/ReasonDialog-BmE0v2BL.js                                 1.43 kB │ gzip:   0.70 kB
+#37 2.353 dist/assets/api-WsGS3egu.js                                          1.44 kB │ gzip:   0.78 kB
+#37 2.353 dist/assets/useEventStream-C7osXdv5.js                               1.44 kB │ gzip:   0.78 kB
+#37 2.353 dist/assets/ui-0Marizcu.js                                           1.78 kB │ gzip:   0.83 kB
+#37 2.353 dist/assets/PortalShell-ClQkjcO5.js                                  1.81 kB │ gzip:   0.90 kB
+#37 2.353 dist/assets/SkeletonCheckPage-DSTlm0Yp.js                            1.84 kB │ gzip:   0.91 kB
+#37 2.353 dist/assets/soa-DRug2PWu.js                                          2.10 kB │ gzip:   0.97 kB
+#37 2.353 dist/assets/period-DLFrT_ht.js                                       2.23 kB │ gzip:   1.03 kB
+#37 2.353 dist/assets/money-BqOAfh-R.js                                        2.34 kB │ gzip:   1.19 kB
+#37 2.353 dist/assets/PrintLayout-DN8pb-vR.js                                  2.81 kB │ gzip:   1.17 kB
+#37 2.353 dist/assets/sheet-BqA6oMB_.js                                        2.91 kB │ gzip:   0.96 kB
+#37 2.353 dist/assets/KbdHint-oIZV9VmB.js                                      2.93 kB │ gzip:   1.46 kB
+#37 2.353 dist/assets/subjects-IBXaNbaZ.js                                     3.08 kB │ gzip:   1.32 kB
+#37 2.353 dist/assets/parties-BjWyhYnq.js                                      3.53 kB │ gzip:   1.38 kB
+#37 2.353 dist/assets/statuses-BnUqKHmC.js                                     3.80 kB │ gzip:   1.01 kB
+#37 2.353 dist/assets/TrialBalancePage-DRq3IaL6.js                             3.97 kB │ gzip:   1.51 kB
+#37 2.353 dist/assets/dist-CF4UA2B_.js                                         3.98 kB │ gzip:   1.76 kB
+#37 2.353 dist/assets/ui-CmUM3GTg.js                                           4.05 kB │ gzip:   1.43 kB
+#37 2.353 dist/assets/statuses-Dwd4ACNn.js                                     4.15 kB │ gzip:   1.90 kB
+#37 2.353 dist/assets/Waterfall-B_0pPkue.js                                    4.93 kB │ gzip:   2.08 kB
+#37 2.353 dist/assets/GlDetailPage-R7tlC58L.js                                 4.93 kB │ gzip:   1.96 kB
+#37 2.353 dist/assets/tabs-CgJ-7Dtv.js                                         5.20 kB │ gzip:   1.99 kB
+#37 2.353 dist/assets/switch-B1u2GpUU.js                                       5.23 kB │ gzip:   2.08 kB
+#37 2.353 dist/assets/ConnectorLines-MFV7uR1O.js                               5.32 kB │ gzip:   2.26 kB
+#37 2.353 dist/assets/CockpitPage-D0RIUDMZ.js                                  5.49 kB │ gzip:   1.97 kB
+#37 2.353 dist/assets/AccountsPage-BBIYhgcS.js                                 5.54 kB │ gzip:   2.14 kB
+#37 2.353 dist/assets/ConfirmDialog-CoMKmi10.js                                5.65 kB │ gzip:   1.94 kB
+#37 2.353 dist/assets/statuses-DrGPzce-.js                                     5.88 kB │ gzip:   2.00 kB
+#37 2.353 dist/assets/toggle-group-qaAHS6og.js                                 6.01 kB │ gzip:   2.08 kB
+#37 2.353 dist/assets/input-group-BoACmRFw.js                                  6.04 kB │ gzip:   1.89 kB
+#37 2.353 dist/assets/OracleReport-DlJd1v3r.js                                 6.08 kB │ gzip:   1.84 kB
+#37 2.353 dist/assets/JournalsPage-DwhGnn4U.js                                 6.18 kB │ gzip:   2.17 kB
+#37 2.353 dist/assets/api-CsCcDDq3.js                                          6.21 kB │ gzip:   2.59 kB
+#37 2.353 dist/assets/JobsPage-DUTcll32.js                                     6.32 kB │ gzip:   2.54 kB
+#37 2.353 dist/assets/SpreadsheetGrid-BmfRCGBQ.js                              6.83 kB │ gzip:   2.82 kB
+#37 2.353 dist/assets/button-DyW0a_zu.js                                       7.05 kB │ gzip:   2.77 kB
+#37 2.353 dist/assets/AuditPage-DPOgrjcM.js                                    7.33 kB │ gzip:   2.91 kB
+#37 2.353 dist/assets/LoginPage-DanRlMqF.js                                    7.43 kB │ gzip:   2.53 kB
+#37 2.353 dist/assets/ReconciliationPage-DQGRzKPM.js                           7.66 kB │ gzip:   2.33 kB
+#37 2.353 dist/assets/StatementOfAccountPrintPage-B7Fm7AMw.js                  7.72 kB │ gzip:   2.03 kB
+#37 2.353 dist/assets/JournalPage-5fbjwrqG.js                                  7.74 kB │ gzip:   2.39 kB
+#37 2.353 dist/assets/LandingPage-CLazY1c-.js                                  7.92 kB │ gzip:   2.23 kB
+#37 2.353 dist/assets/dist-BBjwU4ld.js                                         8.71 kB │ gzip:   3.09 kB
+#37 2.353 dist/assets/WaterfallPanel-bAo7pMmi.js                               8.77 kB │ gzip:   3.26 kB
+#37 2.353 dist/assets/OrdersPage-JLTE3fI9.js                                   9.78 kB │ gzip:   2.66 kB
+#37 2.353 dist/assets/UsersPage-DIBHOqte.js                                   10.31 kB │ gzip:   3.69 kB
+#37 2.353 dist/assets/EvidencePackPage-B942qrtz.js                            10.95 kB │ gzip:   3.07 kB
+#37 2.353 dist/assets/PostingRulesPage-BBMwoijK.js                            12.06 kB │ gzip:   3.80 kB
+#37 2.353 dist/assets/KitPage-D_JTJ06R.js                                     12.70 kB │ gzip:   4.33 kB
+#37 2.353 dist/assets/MoneyAccountsPage-PlwB508S.js                           12.99 kB │ gzip:   3.91 kB
+#37 2.353 dist/assets/SettingsPage-Cy2IUHWq.js                                13.14 kB │ gzip:   3.97 kB
+#37 2.353 dist/assets/ExceptionsPage-DYXPSx43.js                              13.55 kB │ gzip:   4.36 kB
+#37 2.353 dist/assets/ProofPage-DvVt_z3B.js                                   14.66 kB │ gzip:   4.28 kB
+#37 2.353 dist/assets/ApprovalsPage-CtSqR7Lg.js                               14.81 kB │ gzip:   4.70 kB
+#37 2.353 dist/assets/ExportsPage-B6aZvTzi.js                                 15.21 kB │ gzip:   4.67 kB
+#37 2.353 dist/assets/CommandPalette-BI1AWYuE.js                              15.50 kB │ gzip:   5.92 kB
+#37 2.353 dist/assets/IntegrationsPage-DjwXwWmG.js                            17.09 kB │ gzip:   5.09 kB
+#37 2.353 dist/assets/ReportsPage-BHngpemG.js                                 17.09 kB │ gzip:   4.67 kB
+#37 2.353 dist/assets/ImportsPage-DiLNkW5y.js                                 17.23 kB │ gzip:   5.21 kB
+#37 2.353 dist/assets/GoLivePage-C6-eXleP.js                                  17.82 kB │ gzip:   5.28 kB
+#37 2.353 dist/assets/StatementPage-CjJ-Zwgh.js                               19.77 kB │ gzip:   5.07 kB
+#37 2.353 dist/assets/dist-nw4jNdWV.js                                        20.18 kB │ gzip:   7.45 kB
+#37 2.353 dist/assets/OrderPage-BLidLS_Z.js                                   20.36 kB │ gzip:   5.23 kB
+#37 2.353 dist/assets/ProvidersPage-DaJa47wC.js                               23.60 kB │ gzip:   6.56 kB
+#37 2.353 dist/assets/ClaimPage-CrlgsY7p.js                                   24.41 kB │ gzip:   6.98 kB
+#37 2.353 dist/assets/WorkbenchPage-DIE7cCiv.js                               28.80 kB │ gzip:   8.64 kB
+#37 2.353 dist/assets/AppShell-B9a56FmK.js                                    46.67 kB │ gzip:  13.62 kB
+#37 2.353 dist/assets/MapperPage-D6Y0LzBb.js                                  53.75 kB │ gzip:  15.56 kB
+#37 2.353 dist/assets/DataTable-Dw47bbK-.js                                   76.29 kB │ gzip:  23.13 kB
+#37 2.353 dist/assets/index-DzfTNrmK.js                                      138.97 kB │ gzip:  45.68 kB
+#37 2.353 dist/assets/dist-DhnDPYwf.js                                       152.73 kB │ gzip:  51.07 kB
+#37 2.353 dist/assets/use-zod-form-DLqfd4gb.js                               240.78 kB │ gzip:  72.40 kB
+#37 2.353 dist/assets/vendor-react-BXjE4JMX.js                               355.76 kB │ gzip: 111.32 kB
+#37 2.353 
+#37 2.362 ✓ built in 847ms
+#37 2.404 npm notice
+#37 2.404 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#37 2.404 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#37 2.404 npm notice To update run: npm install -g npm@12.2.3
+#37 2.404 npm notice
+#37 DONE 2.4s
+
+#38 [web stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#38 CACHED
+
+#39 [web stage-1 3/3] COPY --from=build /src/dist /usr/share/nginx/html
+#39 DONE 0.0s
+
+#40 [web] exporting to image
+#40 exporting layers 0.1s done
+#40 exporting manifest sha256:29de70fa9856b93667dce7c3ad980b4cb26a1d1b4c634085713087cb272c6bc2 0.0s done
+#40 exporting config sha256:a7dcf102c34961b8c6a470691fe8b4abab5b5218adf7467c7b48d134df2f1ddb 0.0s done
+#40 exporting attestation manifest sha256:576a7fa9eeb2894cc72cf08dce9a752507ed4f4aa5c4c7070e2bb7ad5ef86ba4 0.0s done
+#40 exporting manifest list sha256:d80856674a62ffc9f26cde9e09ff40e6d8b5a3e375fb5fcecdec1cec6c552514 0.0s done
+#40 naming to docker.io/library/mizan-web:latest done
+#40 unpacking to docker.io/library/mizan-web:latest 0.0s done
+#40 DONE 0.2s
+
+#41 [web] resolving provenance for metadata file
+#41 DONE 0.0s
+ Image mizan-web Built 
+ Image mizan-api Built 
+ Network mizan_default Creating 
+ Volume mizan_db-data Creating 
+ Volume mizan_db-data Creating 
+ Network mizan_default Creating 
+ Volume mizan_db-data Created 
+ Volume mizan_db-data Created 
+ Network mizan_default Created 
+ Network mizan_default Created 
+ Container mizan-db-1 Creating 
+ Container mizan-db-1 Created 
+ Container mizan-api-1 Creating 
+ Container mizan-api-1 Created 
+ Container mizan-db-1 Starting 
+ Container mizan-db-1 Started 
+ Container mizan-db-1 Waiting 
+ Container mizan-db-1 Healthy 
+ Container mizan-api-1 Starting 
+ Container mizan-api-1 Started 
+==> Wait for API readiness (up to 15 min)
+    0m01s  readiness unreachable, health starting | api-1  | 
+    0m31s  readiness DOWN, health starting | api-1  | 2026-12-16T12:42:35.391Z  INFO [tenant=- user=-] 1 --- [mizan] [           main] app.mizan.seed.SeedBuilder               : Seed upload openi
+    1m03s  readiness DOWN, health starting | api-1  | 2026-12-16T12:42:35.391Z  INFO [tenant=- user=-] 1 --- [mizan] [           main] app.mizan.seed.SeedBuilder               : Seed upload openi
+    1m33s  readiness DOWN, health starting | api-1  | 2026-12-16T12:43:52.469Z  WARN [tenant=- user=-] 1 --- [mizan] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /api/do
+    ready after 1m43s (readiness UP, container health starting)
+==> Start web (http://localhost:3002)
+ Container mizan-db-1 Running 
+ Container mizan-api-1 Running 
+ Container mizan-web-1 Creating 
+ Container mizan-web-1 Created 
+ Container mizan-db-1 Waiting 
+ Container mizan-db-1 Healthy 
+ Container mizan-api-1 Waiting 
+ Container mizan-api-1 Healthy 
+ Container mizan-web-1 Starting 
+ Container mizan-web-1 Started 
+    GET /api/meta/ai -> {"mode":"off"}
+    GET /api/meta/auth -> {"mode":"demo"}
+==> Playwright (edge): e2e/tests and e2e/tours
+
+Running 12 tests using 1 worker
+
+  ok  1 [edge] › tests\helpers.spec.ts:11:3 › support helpers › parseMoney reads rendered amounts exactly, in minor units (6ms)
+  ok  2 [edge] › tests\helpers.spec.ts:24:3 › support helpers › parseMoney refuses text that is not exactly one amount (5ms)
+  ok  3 [edge] › tests\helpers.spec.ts:32:3 › support helpers › formatting matches the web (en-GB grouping, U+2212 minus) (1ms)
+  ok  4 [edge] › tests\helpers.spec.ts:41:3 › support helpers › csvCellsSafe reports unescaped formula cells, quoted or not (1ms)
+  ok  5 [edge] › tests\helpers.spec.ts:59:3 › support helpers › parseCsv handles RFC 4180 quoting, a BOM and the delimiter (4ms)
+  ok  6 [edge] › tests\helpers.spec.ts:65:3 › support helpers › business days follow the seeded EG calendar (4ms)
+  ok  7 [edge] › tests\helpers.spec.ts:77:3 › support helpers › request helpers quote versions and build queries (1ms)
+  ok  8 [edge] › tests\platform.spec.ts:30:1 › back office: persona login, audit trail, persona switch, reset demo, sign out (2.4s)
+  ok  9 [edge] › tests\platform.spec.ts:115:1 › portal personas are listed but arrive in R2a (403ms)
+  ok 10 [edge] › tests\skeleton.spec.ts:3:1 › skeleton: SPA served by nginx, API reachable, SSE streams unbuffered (2.2s)
+  ok 11 [edge] › tests\tour-steps.spec.ts:25:3 › tour step titles › the R1 tour's steps are PRODUCT's acceptance tour, verbatim (3ms)
+  ok 12 [edge] › tours\r1-cod-order-to-cash.spec.ts:614:1 › R1: COD order to cash @tour @r1 (45.3s)
+
+  12 passed (51.7s)
+demo-gate: PASS (stack ready in 1m43s; playwright edge: 12/12 passed, 5 spec files, 1 of 1 tour files; total 2m55s)

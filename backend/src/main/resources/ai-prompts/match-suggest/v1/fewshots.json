@@ -1,0 +1,173 @@
+{
+  "examples" : [ {
+    "itemId" : "B-D023",
+    "input" : {
+      "currency" : "EGP",
+      "tolerance" : "1.00",
+      "leftovers" : [ {
+        "handle" : "L1",
+        "bookingDate" : "2026-06-22",
+        "valueDate" : "2026-06-22",
+        "amount" : "23548.70",
+        "narration" : "حواله وارده - نايل اكسبريس ش",
+        "moneyAccount" : "PCB-EGP"
+      } ],
+      "candidates" : [ {
+        "handle" : "C1",
+        "providerCode" : "SWIFT",
+        "providerNameEn" : "Swift Courier",
+        "providerNameAr" : "سويفت كورير",
+        "aliases" : [ ],
+        "statementRef" : "SWF-20260517",
+        "periodStart" : "2026-05-17",
+        "periodEnd" : "2026-05-23",
+        "statementDate" : "2026-05-24",
+        "available" : "23548.70"
+      }, {
+        "handle" : "C2",
+        "providerCode" : "NILE",
+        "providerNameEn" : "Nile Express",
+        "providerNameAr" : "نايل إكسبريس للشحن",
+        "aliases" : [ ],
+        "statementRef" : "NE-20260607",
+        "periodStart" : "2026-06-07",
+        "periodEnd" : "2026-06-10",
+        "statementDate" : "2026-06-11",
+        "available" : "23548.70"
+      } ],
+      "membership" : {
+        "L1" : [ "C1", "C2" ]
+      }
+    },
+    "output" : {
+      "lines" : [ {
+        "line" : "L1",
+        "decision" : "SUGGEST",
+        "candidates" : [ "C2" ],
+        "matchType" : "COUNTERPARTY_ALIAS",
+        "evidence" : [ {
+          "source" : "NARRATION",
+          "candidate" : "",
+          "quote" : "نايل اكسبريس"
+        } ]
+      } ]
+    }
+  }, {
+    "itemId" : "B-D028",
+    "input" : {
+      "currency" : "EGP",
+      "tolerance" : "1.00",
+      "leftovers" : [ {
+        "handle" : "L1",
+        "bookingDate" : "2026-09-23",
+        "valueDate" : "2026-09-23",
+        "amount" : "114642.85",
+        "narration" : "سداد كشوف Nile Express من 4 إلى 6 سبتمبر ومن 7 إلى 10 سبتمبر",
+        "moneyAccount" : "PCB-EGP"
+      } ],
+      "candidates" : [ {
+        "handle" : "C1",
+        "providerCode" : "NILE",
+        "providerNameEn" : "Nile Express",
+        "providerNameAr" : "نايل إكسبريس للشحن",
+        "aliases" : [ ],
+        "statementRef" : "NE-20260831",
+        "periodStart" : "2026-08-31",
+        "periodEnd" : "2026-09-03",
+        "statementDate" : "2026-09-06",
+        "available" : "51916.17"
+      }, {
+        "handle" : "C2",
+        "providerCode" : "NILE",
+        "providerNameEn" : "Nile Express",
+        "providerNameAr" : "نايل إكسبريس للشحن",
+        "aliases" : [ ],
+        "statementRef" : "NE-20260904",
+        "periodStart" : "2026-09-04",
+        "periodEnd" : "2026-09-06",
+        "statementDate" : "2026-09-07",
+        "available" : "62726.68"
+      }, {
+        "handle" : "C3",
+        "providerCode" : "NILE",
+        "providerNameEn" : "Nile Express",
+        "providerNameAr" : "نايل إكسبريس للشحن",
+        "aliases" : [ ],
+        "statementRef" : "NE-20260907",
+        "periodStart" : "2026-09-07",
+        "periodEnd" : "2026-09-10",
+        "statementDate" : "2026-09-13",
+        "available" : "51916.17"
+      } ],
+      "membership" : {
+        "L1" : [ "C1", "C2", "C3" ]
+      }
+    },
+    "output" : {
+      "lines" : [ {
+        "line" : "L1",
+        "decision" : "SUGGEST",
+        "candidates" : [ "C2", "C3" ],
+        "matchType" : "NARRATION_REFERENCES_BATCH",
+        "evidence" : [ {
+          "source" : "NARRATION",
+          "candidate" : "",
+          "quote" : "4 إلى 6 سبتمبر"
+        }, {
+          "source" : "NARRATION",
+          "candidate" : "",
+          "quote" : "7 إلى 10 سبتمبر"
+        } ]
+      } ]
+    }
+  }, {
+    "itemId" : "B-D033",
+    "input" : {
+      "currency" : "EGP",
+      "tolerance" : "1.00",
+      "leftovers" : [ {
+        "handle" : "L1",
+        "bookingDate" : "2026-07-12",
+        "valueDate" : "2026-07-12",
+        "amount" : "81493.53",
+        "narration" : "حوالة واردة - شيب هب مصر",
+        "moneyAccount" : "PCB-EGP"
+      } ],
+      "candidates" : [ {
+        "handle" : "C1",
+        "providerCode" : "SHIPHUB",
+        "providerNameEn" : "ShipHub Egypt",
+        "providerNameAr" : "شيب هب مصر",
+        "aliases" : [ ],
+        "statementRef" : "SH-20260612",
+        "periodStart" : "2026-06-12",
+        "periodEnd" : "2026-06-18",
+        "statementDate" : "2026-06-21",
+        "available" : "81493.53"
+      }, {
+        "handle" : "C2",
+        "providerCode" : "SHIPHUB",
+        "providerNameEn" : "ShipHub Egypt",
+        "providerNameAr" : "شيب هب مصر",
+        "aliases" : [ ],
+        "statementRef" : "SH-20260619",
+        "periodStart" : "2026-06-19",
+        "periodEnd" : "2026-06-25",
+        "statementDate" : "2026-06-28",
+        "available" : "81493.53"
+      } ],
+      "membership" : {
+        "L1" : [ "C1", "C2" ]
+      }
+    },
+    "output" : {
+      "lines" : [ {
+        "line" : "L1",
+        "decision" : "NO_SUGGESTION",
+        "candidates" : [ ],
+        "matchType" : "NONE",
+        "evidence" : [ ]
+      } ]
+    }
+  } ]
+}

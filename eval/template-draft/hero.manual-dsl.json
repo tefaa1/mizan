@@ -1,0 +1,130 @@
+{
+  "dslVersion" : 1,
+  "format" : "XLSX",
+  "sheet" : {
+    "name" : "تفاصيل الشحنات"
+  },
+  "header" : {
+    "firstRow" : 1,
+    "rowCount" : 2
+  },
+  "data" : {
+    "firstRow" : 3,
+    "end" : "LAST_ROW"
+  },
+  "columns" : [ {
+    "field" : "AWB",
+    "header" : [ "بيانات الشحنة", "رقم البوليصة" ],
+    "optional" : false
+  }, {
+    "field" : "ORDER_NUMBER",
+    "header" : [ "بيانات الشحنة", "رقم الطلب" ],
+    "optional" : false
+  }, {
+    "field" : "EVENT_DATE",
+    "header" : [ "بيانات الشحنة", "تاريخ التسليم" ],
+    "optional" : false
+  }, {
+    "field" : "STATUS",
+    "header" : [ "بيانات الشحنة", "الحالة" ],
+    "optional" : false
+  }, {
+    "field" : "COD_AMOUNT",
+    "header" : [ "مبلغ التحصيل" ],
+    "optional" : false
+  }, {
+    "field" : "DELIVERY_FEE",
+    "header" : [ "الرسوم", "الشحن" ],
+    "optional" : false
+  }, {
+    "field" : "COD_FEE",
+    "header" : [ "الرسوم", "التحصيل" ],
+    "optional" : false
+  }, {
+    "field" : "RETURN_FEE",
+    "header" : [ "الرسوم", "المرتجع" ],
+    "optional" : false
+  }, {
+    "field" : "REFUSAL_FEE",
+    "header" : [ "الرسوم", "رفض الاستلام" ],
+    "optional" : false
+  }, {
+    "field" : "VAT",
+    "header" : [ "الإجمالي", "الضريبة" ],
+    "optional" : false
+  }, {
+    "field" : "NET_AMOUNT",
+    "header" : [ "الإجمالي", "الصافي" ],
+    "optional" : false
+  } ],
+  "valueMaps" : {
+    "STATUS" : {
+      "تم التسليم" : "DELIVERED",
+      "تسليم جزئي" : "PARTIALLY_DELIVERED",
+      "رفض الاستلام" : "RETURNED_REFUSED",
+      "مرتجع - تعذر التسليم" : "RETURNED_UNREACHABLE",
+      "استبدال" : "EXCHANGE",
+      "استرجاع" : "RETURN_PICKUP",
+      "تحصيل نقدي" : "CASH_COLLECTION"
+    }
+  },
+  "defaults" : {
+    "LINE_TYPE" : "PARCEL"
+  },
+  "numbers" : {
+    "digits" : "ARABIC_INDIC",
+    "decimalSeparator" : "ARABIC",
+    "thousandsSeparator" : "ARABIC",
+    "sign" : "PARENTHESES"
+  },
+  "dates" : "DMY",
+  "weightUnit" : "KG",
+  "currency" : "EGP",
+  "rowFilters" : [ {
+    "filter" : "SKIP_BLANK"
+  } ],
+  "statement" : {
+    "STATEMENT_REF" : {
+      "source" : "CELL",
+      "sheet" : "ملخص",
+      "cell" : "B1"
+    },
+    "PERIOD_START" : {
+      "source" : "CELL",
+      "sheet" : "ملخص",
+      "cell" : "B2"
+    },
+    "PERIOD_END" : {
+      "source" : "CELL",
+      "sheet" : "ملخص",
+      "cell" : "B3"
+    }
+  },
+  "totals" : {
+    "LINE_COUNT" : {
+      "source" : "CELL",
+      "sheet" : "ملخص",
+      "cell" : "B4"
+    },
+    "COD_TOTAL" : {
+      "source" : "CELL",
+      "sheet" : "ملخص",
+      "cell" : "B5"
+    },
+    "FEES_TOTAL" : {
+      "source" : "CELL",
+      "sheet" : "ملخص",
+      "cell" : "B6"
+    },
+    "VAT_TOTAL" : {
+      "source" : "CELL",
+      "sheet" : "ملخص",
+      "cell" : "B7"
+    },
+    "NET_TOTAL" : {
+      "source" : "CELL",
+      "sheet" : "ملخص",
+      "cell" : "B8"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "CASH_COUNT_CSV",
+  "kind": "CASH_COUNT",
+  "counterpartyCode": null,
+  "sampleFile": "cash-count-sample.csv",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "CSV",
+    "csv": {"encoding": "AUTO", "delimiter": "COMMA"},
+    "header": {"firstRow": 1, "rowCount": 1},
+    "data": {"firstRow": 2, "end": "LAST_ROW"},
+    "columns": [
+      {"field": "MONEY_ACCOUNT_CODE", "header": ["money_account"]},
+      {"field": "COUNTED_AT", "header": ["counted_at"]},
+      {"field": "DENOMINATION", "header": ["denomination_minor"]},
+      {"field": "QUANTITY", "header": ["quantity"]}
+    ],
+    "numbers": {"digits": "LATIN", "decimalSeparator": "DOT", "thousandsSeparator": "NONE", "sign": "SIGNED"},
+    "dates": "YMD",
+    "currency": "EGP",
+    "rowFilters": [{"filter": "SKIP_BLANK"}],
+    "statement": {
+      "ACCOUNT_REF": {"source": "DATA_COLUMN", "header": ["money_account"], "pick": "FIRST"}
+    }
+  }
+}

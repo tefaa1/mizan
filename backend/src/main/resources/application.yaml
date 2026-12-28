@@ -1,0 +1,192 @@
+spring:
+  application:
+    name: mizan
+  threads:
+    virtual:
+      enabled: true
+  # The application connects as mizan_app (NOSUPERUSER, NOBYPASSRLS), so Postgres Row Level Security applies to it.
+  datasource:
+    url: ${MIZAN_DB_URL:jdbc:postgresql://localhost:5434/mizan}
+    username: ${MIZAN_DB_USER:mizan_app}
+    password: ${MIZAN_DB_PASSWORD:${MIZAN_APP_DB_PASSWORD:mizan_app_dev}}
+    hikari:
+      pool-name: mizan-app
+      maximum-pool-size: ${MIZAN_DB_POOL_SIZE:20}
+      minimum-idle: 2
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  # Flyway migrates as the owner role and creates mizan_app (V1) with the password below. The defaults are the local
+  # demo values of compose.yaml. In the container, migrations run in a separate short-lived JVM before the server
+  # (backend/docker-entrypoint.sh), and the server itself starts with Flyway disabled and without the owner's credentials.
+  flyway:
+    enabled: true
+    user: ${MIZAN_FLYWAY_USER:mizan_owner}
+    password: ${MIZAN_FLYWAY_PASSWORD:mizan_owner_dev}
+    placeholders:
+      app_db_password: ${MIZAN_APP_DB_PASSWORD:mizan_app_dev}
+      # Password V6 gives mizan_cloner, the sandbox pool worker's role (DEV-ONLY default, like the app role's above).
+      cloner_db_password: ${MIZAN_CLONER_DB_PASSWORD:mizan_cloner_dev}
+  mvc:
+    problemdetails:
+      enabled: true
+  # Uploads (statement files, documents): 25 MB per file (SPEC 3.1 and 5.4), a little more for the whole request.
+  # Anything larger answers 413 payload_too_large.
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 26MB
+
+server:
+  port: ${SERVER_PORT:8082}
+  shutdown: graceful
+  # R2 session cookies (per-entity permissions of two entities) are larger than the 8 KB default.
+  max-http-request-header-size: 64KB
+  # X-Forwarded-For/-Proto are applied by Tomcat's RemoteIpValve, and only when the direct peer is on a private network
+  # (server.tomcat.remoteip.internal-proxies, Spring Boot's default list): in compose, the nginx of the web service,
+  # which resolves the client address at the edge (web/nginx.conf). A client that reaches the API directly from a
+  # public address cannot pick its own address (the sandbox rate limit is per client) or scheme.
+  forward-headers-strategy: native
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+springdoc:
+  # Spring Boot's /error fallback is not part of the contract (it leaked into web/src/api/openapi.json).
+  paths-to-exclude: /error
+  api-docs:
+    path: /api/openapi
+  swagger-ui:
+    path: /api/docs
+    # "Try it out" echoes the XSRF-TOKEN cookie in X-XSRF-TOKEN, like the SPA (state-changing calls need it).
+    csrf:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Health probes only (public, used by the container healthcheck). Permissions are per tenant, so no tenant role
+        # may open process-wide data such as metrics; to scrape metrics, expose them on a management port that only the
+        # internal network reaches (management.server.port) instead of the API port.
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          # DOWN until the seed template is built and the sandbox pool holds a WARM sandbox (SPEC 3.5)
+          include: readinessState,demoPool
+
+logging:
+  pattern:
+    level: "%5p [tenant=%X{tenant:--} user=%X{user:--}]"
+
+app:
+  ai:
+    # ADR-014. off (default): no AI bean, no AI route, GET /api/meta/ai answers {"mode":"off"}. mock: bundled fixtures,
+    # no key and no network. live: the real model, fails the startup without a credential. auto: live when the SDK's
+    # credential chain finds one, else mock.
+    mode: ${APP_AI_MODE:off}
+    model: ${APP_AI_MODEL:claude-opus-5-5}
+    record: ${APP_AI_RECORD:false}            # honoured only in live mode
+    record-dir: "${APP_AI_RECORD_DIR:}"         # absolute path, set by scripts/ai-record.sh
+    record-commit: ${APP_AI_RECORD_COMMIT:unknown}
+    request-timeout: 300s
+    max-retries: 1                            # SDK retries on 429/5xx/timeout; the AI jobs' lease covers all attempts
+    circuit: { consecutive-failures: 3, open-for: 60s }
+    mock:
+      prefer: ${APP_AI_MOCK_PREFER:recorded}  # recorded | authored (CI tour pins authored)
+      latency-ms: { min: 200, max: 900 }      # seeded by scenario key and turn; tests set max 0
+    features:
+      template-draft: { enabled: "${APP_AI_FEATURES_TEMPLATE_DRAFT:true}", effort: high, max-tokens: 16000, max-attempts-per-file: 3 }
+      match-suggest:  { enabled: "${APP_AI_FEATURES_MATCH_SUGGEST:false}", effort: medium, max-tokens: 16000,
+                        batch-max: 25, candidates-per-line: 12, candidates-hard-cap: 16 }
+    budget:                                   # USD, LIVE spend only, calendar month in UTC
+      tenant-monthly-usd: 5.00
+      use-case-monthly-usd: { template-draft: 3.00, match-suggest: 2.00 }
+      live-global-monthly-usd: 25.00          # all tenants together
+      warn-ratio: 0.80
+    prices:                                   # USD per million tokens (3.6); verify before publishing costs
+      claude-opus-5-5:   { input: 4.00, output: 20.00, cache-read: 0.20, cache-write-5m: 5.00 }
+      claude-opus-5:     { input: 5.00, output: 25.00, cache-read: 0.50, cache-write-5m: 6.25 }
+      claude-opus-4-8:   { input: 5.00, output: 25.00, cache-read: 0.50, cache-write-5m: 6.25 }
+      claude-sonnet-5-5: { input: 2.00, output: 10.00, cache-read: 0.10, cache-write-5m: 2.50 }
+      claude-haiku-5-5:  { input: 0.10, output: 0.50,  cache-read: 0.01, cache-write-5m: 0.125 }
+  auth:
+    # ADR-015. demo (default): persona logins, sandboxes, /api/demo/* and the business-clock control. prod: none of
+    # them is registered (404); app.auth.personas-enabled=true with prod fails the startup. GET /api/meta/auth.
+    mode: ${APP_AUTH_MODE:demo}
+  outbox:
+    # Mail with a one-time secret (prod invitations) is written here for the operator; the API serves it without the
+    # secret. Blank = {java.io.tmpdir}/mizan-outbox.
+    spool-dir: ${MIZAN_OUTBOX_SPOOL_DIR:}
+  security:
+    # HS256 session-cookie signing key. Blank = 32 random bytes per start (sessions end on restart).
+    jwt-secret: ${MIZAN_JWT_SECRET:}
+    # Secure attribute of the session and CSRF cookies: auto (when the request is HTTPS), always, never.
+    cookie-secure: ${MIZAN_COOKIE_SECURE:auto}
+  jobs:
+    enabled: ${MIZAN_JOBS_ENABLED:true}
+    poll-interval: 500ms
+    batch-size: 10
+    concurrency: 8
+    stale-after: 5m
+    backoff-base: 1s
+    backoff-max: 5m
+    retention: 7d
+    shutdown-timeout: 20s
+  events:
+    # A stream whose page is gone is noticed at the next heartbeat and counts against the caps until then.
+    heartbeat-interval: 5s
+    emitter-timeout: 30m
+    queue-capacity: 1000
+    max-streams-per-tenant: 50
+    max-streams-per-user: 20
+    client-retry: 3s
+  clock:
+    cache-ttl: 2s
+    default-zone: Africa/Cairo
+  demo:
+    sandbox:
+      idle-ttl: 24h
+      max-count: 20
+      max-new-per-client-per-hour: 10
+      # One client holds at most this many live sandboxes (its oldest is retired), and the cap spares sandboxes active
+      # within cap-spares-active-for, so one visitor cannot push others out (fix SEC-8).
+      max-live-per-client: 4
+      cap-spares-active-for: 15m
+    pool:
+      # The pool worker (job platform.sandbox-pool) keeps warm-size WARM clones of the seed.
+      enabled: ${MIZAN_DEMO_POOL_ENABLED:true}
+      warm-size: 3
+      interval: 15s
+      claim-timeout: 5s
+    # The pool worker's own connections, as mizan_cloner: the only role that may clone or delete tenants.
+    cloner:
+      url: ${MIZAN_CLONER_DB_URL:${spring.datasource.url}}
+      username: ${MIZAN_CLONER_DB_USER:mizan_cloner}
+      # DEV-ONLY default, the same as spring.flyway.placeholders.cloner_db_password; set MIZAN_CLONER_DB_PASSWORD.
+      password: ${MIZAN_CLONER_DB_PASSWORD:mizan_cloner_dev}
+  connectors:
+    # AES-256-GCM key for connector webhook secrets: base64 of 32 bytes. DEV-ONLY default (the base64 of the readable
+    # text "dev-only-mizan-data-key-32bytes!"), never a real key: deployments set MIZAN_DATA_KEY, and a new
+    # MIZAN_DATA_KEY_ID when they rotate it (each row keeps the id of the key that encrypted it).
+    data-key: ${MIZAN_DATA_KEY:ZGV2LW9ubHktbWl6YW4tZGF0YS1rZXktMzJieXRlcyE=}
+    data-key-id: ${MIZAN_DATA_KEY_ID:dev-1}
+  webhooks:
+    max-body-size: 1MB
+    timestamp-tolerance: 5m
+    # Token bucket per connector: at most capacity deliveries at once, refilled at capacity per period.
+    rate-limit:
+      capacity: 300
+      period: 1m
+    # Raw payloads of final deliveries are replaced by {"redacted": true} after this long (real time, at least 1d):
+    # the daily system job platform.redact-webhook-payloads; store deliveries carry customer names and addresses.
+    payload-retention: ${MIZAN_WEBHOOK_PAYLOAD_RETENTION:30d}
+  idempotency:
+    retention: 24h
+    wait-for-concurrent: 5s

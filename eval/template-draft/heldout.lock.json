@@ -1,0 +1,40 @@
+{
+  "set" : "template-draft",
+  "split" : "heldout",
+  "generatorConfig" : "LayoutPack over GeneratorConfig.heldOutDefaults()",
+  "effectiveSeed" : -5254361656709779896,
+  "items" : [
+    {
+      "itemId" : "L05",
+      "fileSha256" : "26bc3dbcd8d8086b6af23c852cd41b1e50056a14a4e69377318fd7e7594fcb1c",
+      "itemSha256" : "762cc368ceb3188d62d1904e22d85feeb2f7078da9f09cde6d0daa5fd9bd527f"
+    },
+    {
+      "itemId" : "L06",
+      "fileSha256" : "592e4793be571b8f437fcd4bbe112ebf0cd1374fbfa894ad50ab1d9f41a4b35b",
+      "itemSha256" : "671d56ca26cb0c4448a32603fdb7ee542436ea1514eac308daaf17e0415df368"
+    },
+    {
+      "itemId" : "L07",
+      "fileSha256" : "2231e56eb10ea75b55d80a446bfaddc71feaa03d9ffa542f6eb0b6858bd8604c",
+      "itemSha256" : "77292062e1b43713a4655cbe37a5172e69797507ea1ebf58b0affe6748e51082"
+    },
+    {
+      "itemId" : "L08",
+      "fileSha256" : "74e38e71a5101a9bf56bded77cfb93c3344472b2f537b3a6935098718b812454",
+      "itemSha256" : "0af561f23e292baa4ed9b3b9f680d8db2b4a58305b8ba970a2fe6440a1ffaf77"
+    },
+    {
+      "itemId" : "L09",
+      "fileSha256" : "3a06fe9e06d34c62bf9ec1d08184d5293232ccb2233de6a5da27e23b44960d66",
+      "itemSha256" : "c314795bd8b9f94871ba0e166f145794bf79862a26fb1fff337e6d84709e8536"
+    },
+    {
+      "itemId" : "L10",
+      "fileSha256" : "1f98a1019cfd462d2dd3e6f245a44ed438fabfac7576cacb82855d533de2efb4",
+      "itemSha256" : "fd27e931c3ddc8061531f071088f75468190992e63ce60c4f3151e5d61dbe6e0"
+    }
+  ],
+  "frozenAt" : "2026-12-22T15:52:42Z",
+  "commit" : null
+}

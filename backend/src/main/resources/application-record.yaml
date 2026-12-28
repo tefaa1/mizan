@@ -1,0 +1,9 @@
+# Profile "record" (docs/spec/r3.md 3.5): only for scripts/ai-record.sh on the owner's machine. It calls and bills the
+# real model and writes its answers as *.recorded.json. APP_AI_RECORD_DIR (absolute) comes from the script.
+app:
+  ai:
+    mode: live
+    record: true
+    features:
+      match-suggest:
+        enabled: true

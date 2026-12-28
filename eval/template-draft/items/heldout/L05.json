@@ -1,0 +1,18 @@
+{
+  "itemId" : "L05",
+  "split" : "heldout",
+  "generator" : {
+    "pack" : "LayoutPack",
+    "config" : "heldOutDefaults"
+  },
+  "providerCode" : "NILE",
+  "fileName" : "courier-statement-l05.csv",
+  "contentType" : "text/csv",
+  "bytes" : 1011,
+  "sha256" : "26bc3dbcd8d8086b6af23c852cd41b1e50056a14a4e69377318fd7e7594fcb1c",
+  "truth" : {
+    "canonicalLinesSha256" : "f3b270130fa58debfe51a0178c40a24307921c8214752d63416f092cf99b5d2b",
+    "oracleMethod" : "SUMMARY_TOTALS",
+    "lineCount" : 8
+  }
+}

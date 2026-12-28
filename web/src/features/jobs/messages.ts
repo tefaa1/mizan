@@ -1,0 +1,37 @@
+import { defineMessages } from '@/i18n/define'
+
+/** English messages of the jobs feature; keys are used as t('jobs.<key>'). */
+export const messages = defineMessages('jobs', {
+  'nav.jobs': 'Background jobs',
+  title: 'Background jobs',
+  summary:
+    'Work the server does after a request returns: statement parsing, matching runs, the email outbox, sandbox clones. Failed jobs retry with backoff; after the last attempt they are dead until retried here.',
+  tableLabel: 'Background jobs, newest first',
+  'col.type': 'Type',
+  'col.status': 'Status',
+  'col.attempts': 'Attempts',
+  'col.runAt': 'Run at',
+  'col.lastError': 'Last error',
+  'col.updated': 'Updated',
+  'status.READY': 'Ready',
+  'status.RUNNING': 'Running',
+  'status.DONE': 'Done',
+  'status.DEAD': 'Dead',
+  'status.all': 'All',
+  'filter.status': 'Status',
+  autoRefresh: 'Refresh every {seconds} s',
+  'empty.title': 'The queue is empty',
+  'empty.description': 'Jobs appear here when the platform or a module schedules background work.',
+  'empty.filteredTitle': 'No jobs with this status',
+  'detail.eyebrow': 'Background job',
+  'detail.status': 'Status',
+  'detail.attempts': 'Attempts',
+  'detail.runAt': 'Run at',
+  'detail.lockedAt': 'Last attempt started',
+  'detail.created': 'Created',
+  'detail.id': 'Job id',
+  'detail.error': 'Last error',
+  'detail.payload': 'Payload',
+  'detail.retry': 'Retry now',
+  'detail.retried': 'Job queued again',
+})

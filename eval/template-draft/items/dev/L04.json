@@ -1,0 +1,16 @@
+{
+  "itemId" : "L04",
+  "split" : "dev",
+  "generator" : {
+    "pack" : "LayoutPack",
+    "config" : "defaults"
+  },
+  "providerCode" : "NILE",
+  "fileName" : "courier-statement-l04.xlsx",
+  "contentType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "bytes" : 4965,
+  "sha256" : "0f890943c92e9654944c7aa1d7bd013e6be33930cbe85fc9f999ec9cb0a1e737",
+  "truth" : {
+    "unsolvable" : "TOTALS_CONTRADICT_LINES"
+  }
+}

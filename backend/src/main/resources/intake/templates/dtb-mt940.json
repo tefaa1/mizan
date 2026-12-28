@@ -1,0 +1,11 @@
+{
+  "name": "DTB MT940",
+  "kind": "BANK",
+  "counterpartyCode": "DTB",
+  "sampleFile": "dtb-statement-2026-11.mt940",
+  "seedInstalls": true,
+  "dsl": {
+    "dslVersion": 1,
+    "format": "MT940"
+  }
+}
