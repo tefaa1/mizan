@@ -8,9 +8,10 @@ shell, and the rules every string, amount and status follows.
 
 ## 1. Principles
 
-1. **Finance-grade monochrome, one accent.** Graphite ink on white and near-white. The only colour with meaning is
-   Mizan green (`money`): money worth noticing, the primary action, focus. Caution amber and negative red exist only
-   as status signals (StatusChip, ProblemAlert, the waterfall's unexplained band).
+1. **Forest ground, white sheets.** A deep forest green carries the navigation, the landing hero and the cockpit's cash
+   band; the work happens on white panels over a pale canvas. Mizan green (`money`) marks the primary action, focus,
+   selection and money that arrived. Brass (`brass`) is used on forest only: the active nav entry, the landing action,
+   the mark. Caution amber and negative red exist only as status signals.
 2. **Numbers line up.** Tabular figures everywhere (set on `html`), amounts end-aligned in tables, exact decimals of
    the currency (EGP 2, KWD 3, JPY 0). Money is integer minor units end to end; the UI never does float maths.
 3. **A negative amount has a real minus sign** (U+2212 `−`), never red alone and never parentheses.
@@ -29,29 +30,30 @@ switched off (`--color-*: initial`), so only these colours exist: a stray `text-
 
 | Token | Value | Use | Contrast on white |
 |---|---|---|---|
-| `canvas` | `#f6f7f8` | page background | |
-| `surface` | `#ffffff` | panels, tables, header, sidebar, popovers | |
-| `subtle` | `#f1f3f5` | table heads, wells | |
-| `hover` | `#ebeef1` | row and item hover | |
-| `line` | `#e1e5e9` | hairline rules (decorative) | |
-| `line-strong` | `#c5cbd1` | totals rules, sticky edges | |
-| `ink` | `#16191d` | text, headings, figures | 17.6:1 |
-| `ink-2` | `#464c54` | secondary text, labels | 8.7:1 |
-| `ink-3` | `#5f656d` | tertiary text, captions, placeholders | 5.9:1 |
-| `money` | `#0b5d45` | accent: primary buttons, focus ring, emphasised money, active nav | 7.9:1 (white on it 7.9:1) |
-| `money-hover` | `#084a37` | primary hover | |
-| `money-subtle` / `money-line` | `#eaf3ef` / `#b9d6c8` | positive chip fill and border, selection | |
-| `caution` | `#8a5300` | caution status text and icon | 6.3:1 |
+| `canvas` | `#f2f5f2` | page background | |
+| `surface` | `#ffffff` | panels, tables, fields, header, popovers | |
+| `subtle` | `#eef2ee` | table heads, wells | |
+| `hover` | `#e7ede8` | row and item hover | |
+| `line` / `line-strong` | `#dfe6e0` / `#bfcac2` | hairlines; totals rules, sticky edges | |
+| `ink` / `ink-2` / `ink-3` | `#10201a` / `#3d4d46` / `#56645d` | text; secondary; captions and placeholders | AA on every light surface |
+| `money` | `#0a6b4d` | primary buttons, focus ring, emphasised money, selection | AA (white on it too) |
+| `money-hover` | `#07543c` | primary hover | |
+| `money-subtle` / `money-line` | `#e1f3e9` / `#a5d6bd` | positive chip fill and border, selection | |
+| `forest` / `forest-2` / `forest-line` | `#0c2b23` / `#163d32` / `#2a5446` | dark ground; raised on it; borders on it | |
+| `forest-ink` | `#b9cfc4` | secondary text on forest (primary text is white) | AA on forest |
+| `brass` / `mint` | `#f3bf4f` / `#6fd3a4` | active nav, landing action, cash at couriers; cash at banks (on forest only) | AA on forest |
+| `caution` | `#8a5300` | caution status text and icon | AA |
 | `caution-subtle` / `caution-line` | `#fbf3e2` / `#e9cf9c` | caution fills | |
-| `negative` | `#a3271b` | negative status, destructive actions, form errors | 7.3:1 |
+| `negative` | `#a3271b` | negative status, destructive actions, form errors | AA |
 | `negative-subtle` / `negative-line` | `#fbeeec` / `#ebc0ba` | negative fills | |
-| `--input` | `#858c94` | form control borders | 3.4:1 (non-text 3:1) |
-| `chart-1..5` | money, `#2e343b`, `#6b727a`, `#a9b0b8`, negative | charts: graphite steps plus the accent | |
+| `--input` | `#7f8c84` | form control borders | non-text 3:1 |
+| `chart-1..5` | money, `#163d32`, `#5b8574`, `#a3c1b3`, negative | charts: one green family plus the signal | |
 
-Radius 4px (`--radius`). Shadows only on overlays. shadcn's semantic names are mapped onto these (`primary` = money,
+Radius 8px for controls (`--radius`), 14px for panels, 20px for the cash band. Panels carry one faint shadow; a panel
+inside a panel is flat. shadcn's semantic names are mapped onto these (`primary` = money,
 `accent` = the neutral hover fill, `destructive` = negative), so `components/ui` work unchanged.
 
-Utilities in the stylesheet: `panel` (surface + line border + radius), `eyebrow` (small caps label), `code-id`
+Utilities in the stylesheet: `panel` (surface + line border + radius), `eyebrow` (quiet label), `code-id`
 (Geist Mono for codes and ids), `bidi-isolate` (see 4), `scroll-thin` (quiet scrollbars inside panels),
 `mizan-bar-grow` (waterfall bars).
 
@@ -66,8 +68,8 @@ Utilities in the stylesheet: `panel` (surface + line border + radius), `eyebrow`
 All fonts are bundled by Vite from npm; nothing loads from a CDN. The sans stack falls back to IBM Plex Sans Arabic,
 so Arabic inside English UI text renders in Plex without extra markup.
 
-Scale: body 14px/20px; dense tables 13px; captions 11-12px; page title 22px semibold (`PageHeader`); eyebrows 11px
-uppercase tracking. Headings use the same face; weight carries hierarchy, not size jumps.
+Scale: body 14px/20px; dense tables 13px; captions 11-12px; page title 28px semibold (`PageHeader`); section
+titles 18px; eyebrows 12px medium, sentence case. Landing headlines go up to 60px. One face throughout.
 
 ## 4. Bidirectional text
 
@@ -240,7 +242,7 @@ band sums, the router permission filter and redirects, `t()` and the catalog, pa
 
 | Decision | Why |
 |---|---|
-| One accent (money green `#0b5d45`) for money, primary action and focus | finance-grade calm; colour stays meaningful; 7.9:1 both ways |
+| Forest ground for navigation and headline figures, money green for actions, brass on forest only | the product is recognisable at a glance while the work surfaces stay white and quiet |
 | Tailwind default palette disabled | stray colours cannot creep into screens |
 | Status = tone + icon + word; tones limited to six | colour-blind safe; one vocabulary across lanes |
 | Negative amounts: U+2212 minus, ink colour | parentheses and red-only fail screen readers and greyscale print |

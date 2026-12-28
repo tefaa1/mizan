@@ -67,7 +67,7 @@ export function BankChangesPage() {
                 <tr
                   key={party.id}
                   data-testid={`bankchange-row-${qualify(party.code ?? '')}`}
-                  className={selected === party.id ? 'cursor-pointer border-t border-line bg-surface-2' : 'cursor-pointer border-t border-line'}
+                  className={selected === party.id ? 'cursor-pointer border-t border-line bg-subtle' : 'cursor-pointer border-t border-line'}
                   onClick={() => {
                     setSelected(party.id ?? null)
                     setNumber(String(((party.settings as Record<string, Record<string, unknown>> | undefined)?.payables?.callbackPhone as string | undefined) ?? party.phone ?? ''))

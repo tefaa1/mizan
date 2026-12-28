@@ -49,7 +49,7 @@ import {
 } from './statuses'
 
 const SELECT_CLASS =
-  'h-8 rounded-lg border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
+  'h-8 rounded-lg border border-input bg-surface px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
 
 function isClaim(value: unknown, id: string | undefined): value is ClaimDto {
   return Boolean(value && typeof value === 'object' && (value as ClaimDto).id === id && Array.isArray((value as ClaimDto).lines))

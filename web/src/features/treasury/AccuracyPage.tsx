@@ -66,7 +66,7 @@ export function AccuracyPage() {
             <tbody>
               {runs.map((r) => (
                 <Fragment key={r.id}>
-                  <tr data-testid={`treasury-accuracy-row-${r.asOf}`} className="cursor-pointer border-t border-line hover:bg-surface-2" onClick={() => setOpen(open === r.id ? null : r.id)}>
+                  <tr data-testid={`treasury-accuracy-row-${r.asOf}`} className="cursor-pointer border-t border-line hover:bg-subtle" onClick={() => setOpen(open === r.id ? null : r.id)}>
                     <td className="px-3 py-2">{shortDate(r.asOf)}</td>
                     <td className="px-3 py-2">{t(r.kind === 'BACKTEST' ? 'treasury.kind.BACKTEST' : 'treasury.kind.SNAPSHOT')}</td>
                     <td className="px-3 py-2 text-end tabular-nums">{r.weeksScored ?? 0}</td>

@@ -38,18 +38,18 @@ export function LandingPage() {
   useDocumentTitle(t('landing.documentTitle'))
   return (
     <div className="flex min-h-svh flex-col bg-canvas text-ink" data-testid="landing-page">
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-6">
-          <Brand caption={t('shell.brand.tagline')} />
+      <header className="bg-forest text-white">
+        <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-6 px-6">
+          <Brand onDark caption={t('shell.brand.tagline')} />
           <nav aria-label={t('landing.nav.label')} className="flex items-center gap-1 text-[13px]">
-            <a href="#how" className="hidden rounded-md px-2.5 py-1.5 text-ink-2 hover:bg-hover hover:text-ink sm:inline-flex">
+            <a href="#how" className="hidden rounded-md px-3 py-1.5 text-forest-ink hover:bg-forest-2 hover:text-white sm:inline-flex">
               {t('landing.nav.how')}
             </a>
-            <a href="#honest" className="hidden rounded-md px-2.5 py-1.5 text-ink-2 hover:bg-hover hover:text-ink sm:inline-flex">
+            <a href="#honest" className="hidden rounded-md px-3 py-1.5 text-forest-ink hover:bg-forest-2 hover:text-white sm:inline-flex">
               {t('landing.nav.honest')}
             </a>
-            <AiModeBadge className="ms-2 hidden sm:inline-flex" />
-            <Button variant="outline" size="sm" asChild className="ms-2">
+            <AiModeBadge className="ms-2 hidden border-forest-line text-forest-ink sm:inline-flex" />
+            <Button variant="outline" size="sm" asChild className="ms-2 border-forest-line bg-transparent text-white hover:bg-forest-2 hover:text-white">
               <Link to="/login">{t('landing.nav.signIn')}</Link>
             </Button>
           </nav>
@@ -57,28 +57,27 @@ export function LandingPage() {
       </header>
 
       <main className="flex-1">
-        <section className="border-b border-line bg-surface">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:py-20">
+        <section className="bg-forest text-white">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-10 pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:pt-16 lg:pb-24">
             <div>
-              <p className="eyebrow">{t('landing.hero.eyebrow')}</p>
-              <h1 className="mt-4 tracking-tight">
-                <span className="block text-5xl font-semibold text-ink">{t('landing.hero.title')}</span>
-                <span className="mt-2 block text-[28px] leading-tight font-medium text-balance text-ink-2">{t('landing.hero.tagline')}</span>
+              <h1>
+                <span className="block text-xl font-medium text-brass">{t('landing.hero.title')}</span>
+                <span className="mt-3 block text-5xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl">{t('landing.hero.tagline')}</span>
               </h1>
-              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-pretty text-ink-2">{t('landing.hero.lead')}</p>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-pretty text-forest-ink">{t('landing.hero.lead')}</p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button size="lg" asChild data-testid="landing-open-demo">
+                <Button size="lg" asChild data-testid="landing-open-demo" className="h-12 bg-brass px-6 text-base font-semibold text-forest hover:bg-white focus-visible:ring-brass">
                   <Link to="/login">
                     {t('landing.hero.cta')}
                     <ArrowRight data-icon="inline-end" className="rtl:rotate-180" />
                   </Link>
                 </Button>
-                <Button size="lg" variant="ghost" asChild>
+                <Button size="lg" variant="ghost" asChild className="h-12 px-4 text-base hover:bg-forest-2 hover:text-white">
                   <a href="#how">{t('landing.hero.secondary')}</a>
                 </Button>
               </div>
-              <p className="mt-3 text-xs text-ink-3">{t('landing.hero.ctaHint')}</p>
-              <ScenarioPicker mode="link" className="mt-6 max-w-xl" />
+              <p className="mt-3 text-[13px] text-forest-ink">{t('landing.hero.ctaHint')}</p>
+              <ScenarioPicker mode="link" onDark className="mt-8 max-w-xl" />
             </div>
             <div className="space-y-2">
               <Waterfall
@@ -87,8 +86,10 @@ export function LandingPage() {
                 total={{ key: 'collected', label: t('landing.figure.collected'), amountMinor: COLLECTED_MINOR }}
                 steps={FIGURE_STEPS}
                 data-testid="landing-waterfall"
+                height={260}
+                className="border-0 p-6 text-ink sm:p-8"
               />
-              <p className="px-1 text-xs text-ink-3">{t('landing.figure.caption')}</p>
+              <p className="px-1 pt-1 text-xs text-forest-ink">{t('landing.figure.caption')}</p>
             </div>
           </div>
         </section>
@@ -105,20 +106,17 @@ export function LandingPage() {
         </section>
 
         <section id="how" aria-labelledby="landing-problems" className="mx-auto max-w-6xl scroll-mt-4 px-6 py-16">
-          <h2 id="landing-problems" className="max-w-2xl text-2xl font-semibold tracking-tight text-balance">
+          <h2 id="landing-problems" className="max-w-2xl text-4xl font-semibold tracking-tight text-balance">
             {t('landing.problems.title')}
           </h2>
-          <ol className="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
-            {PROBLEMS.map(({ icon: Icon, title, body }, index) => (
-              <li key={title} className="flex flex-col gap-3 bg-surface p-6">
-                <span className="flex items-center justify-between">
-                  <Icon aria-hidden className="size-5 text-money" />
-                  <span aria-hidden className="font-mono text-xs text-ink-3">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+          <ol className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+            {PROBLEMS.map(({ icon: Icon, title, body }) => (
+              <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5">
+                <span aria-hidden className="row-span-2 grid size-12 place-items-center rounded-2xl bg-forest text-brass">
+                  <Icon className="size-5" />
                 </span>
-                <h3 className="text-base font-semibold">{t(title)}</h3>
-                <p className="text-sm leading-relaxed text-pretty text-ink-2">{t(body)}</p>
+                <h3 className="text-lg font-semibold">{t(title)}</h3>
+                <p className="text-[15px] leading-relaxed text-pretty text-ink-2">{t(body)}</p>
               </li>
             ))}
           </ol>
@@ -127,7 +125,7 @@ export function LandingPage() {
         <section aria-labelledby="landing-story" className="border-y border-line bg-surface">
           <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
             <div className="space-y-3">
-              <h2 id="landing-story" className="text-2xl font-semibold tracking-tight">
+              <h2 id="landing-story" className="text-4xl font-semibold tracking-tight">
                 {t('landing.story.title')}
               </h2>
               <p className="text-sm leading-relaxed text-ink-2">{t('landing.story.intro')}</p>
@@ -150,11 +148,11 @@ export function LandingPage() {
 
         <section className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-2">
           <div className="space-y-2">
-            <h2 className="eyebrow">{t('landing.who.title')}</h2>
+            <h2 className="text-xl font-semibold tracking-tight">{t('landing.who.title')}</h2>
             <p className="text-[15px] leading-relaxed text-pretty text-ink">{t('landing.who.body')}</p>
           </div>
           <div className="space-y-2">
-            <h2 className="eyebrow">{t('landing.what.title')}</h2>
+            <h2 className="text-xl font-semibold tracking-tight">{t('landing.what.title')}</h2>
             <p className="text-[15px] leading-relaxed text-pretty text-ink">{t('landing.what.body')}</p>
           </div>
           <div className="md:col-span-2">

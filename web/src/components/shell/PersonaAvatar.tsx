@@ -15,14 +15,14 @@ const SIZES = {
   lg: 'size-10 text-[13px]',
 } as const
 
-/** Initials disc, monochrome: solid for back-office personas, dashed for portal personas. */
+/** Initials disc: brass on forest for back-office personas, dashed for portal personas. */
 export function PersonaAvatar({ name, app = 'backoffice', size = 'md', className }: PersonaAvatarProps) {
   return (
     <span
       aria-hidden
       className={cn(
         'inline-grid shrink-0 place-items-center rounded-full border font-semibold tracking-wide',
-        app === 'portal' ? 'border-dashed border-ink-3 bg-surface text-ink-3' : 'border-line-strong bg-subtle text-ink',
+        app === 'portal' ? 'border-dashed border-ink-3 bg-surface text-ink-3' : 'border-transparent bg-forest-2 text-brass',
         SIZES[size],
         className,
       )}

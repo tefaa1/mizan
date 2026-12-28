@@ -3,7 +3,6 @@ import { defineMessages } from '@/i18n/define'
 /** English messages of the auth feature (persona picker); keys are used as t('auth.<key>'). */
 export const messages = defineMessages('auth', {
   'login.documentTitle': 'Choose a persona',
-  'login.eyebrow': 'Live demo · simulated data',
   'login.title': 'Choose who you are today',
   'login.intro':
     'Every sign-in opens a private sandbox: a copy of {tenant}, a fictional skincare brand that sells cash on delivery across Egypt. Change anything you like. Nobody else sees it, and Reset demo puts the seed data back.',

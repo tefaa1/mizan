@@ -29,7 +29,7 @@ import { type ContractTerms, contractQuery, type LiabilityRule, type ProviderCon
 import { bandLabel, changedTerms, liabilityTypes, rateGrid, rateSheets, testIdQualifier, withRate } from './contract-model'
 
 const SELECT_CLASS =
-  'h-8 rounded-lg border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
+  'h-8 rounded-lg border border-input bg-surface px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
 
 const LIABILITY_RULES: LiabilityRule['rule'][] = ['FULL_EXPOSURE', 'DECLARED_VALUE_CAPPED', 'FLAT_CAP_BY_WEIGHT', 'VALUE_PLUS_SHIPPING']
 

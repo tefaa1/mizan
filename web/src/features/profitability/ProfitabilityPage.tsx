@@ -159,7 +159,7 @@ const TABLE_MEASURES = ['revenueMinor', 'returnsMinor', 'cogsMinor', 'shippingFe
 
 export function MarginTable({ rows, dims, currency }: { rows: CubeRow[]; dims: readonly string[]; currency: string }) {
   return (
-    <div className="overflow-x-auto rounded border border-line">
+    <div tabIndex={0} role="region" aria-label={t('profitability.title')} className="panel overflow-x-auto">
       <table className="w-full text-[13px]" data-testid="profitability-table">
         <thead className="bg-subtle text-ink-3">
           <tr>

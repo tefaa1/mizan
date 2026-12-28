@@ -30,28 +30,29 @@ export function useScenario(): Scenario {
  * Scenario picker (`landing-scenario-<scenario>`). `mode="link"` (landing page): each option opens the persona picker
  * at `/login?scenario=`; `mode="select"` (persona picker): each option sets `?scenario=` in place.
  */
-export function ScenarioPicker({ mode, className }: { mode: 'link' | 'select'; className?: string }) {
+export function ScenarioPicker({ mode, onDark = false, className }: { mode: 'link' | 'select'; onDark?: boolean; className?: string }) {
   const [params, setParams] = useSearchParams()
   const current = parseScenario(params.get('scenario'))
   return (
     <fieldset className={cn('space-y-2', className)} data-testid="scenario-picker">
-      <legend className="eyebrow mb-2">{t('shell.scenario.label')}</legend>
+      <legend className={cn('mb-2 text-[13px] font-medium', onDark ? 'text-forest-ink' : 'text-ink-2')}>{t('shell.scenario.label')}</legend>
       <div className="grid gap-2 sm:grid-cols-2">
         {SCENARIOS.map((scenario) => {
           const { title, detail, icon: Icon } = LABELS[scenario]
           const selected = mode === 'select' && scenario === current
           const body = (
             <>
-              <Icon aria-hidden className={cn('mt-0.5 size-4 shrink-0', selected ? 'text-money' : 'text-ink-3')} />
+              <Icon aria-hidden className={cn('mt-0.5 size-4 shrink-0', onDark ? 'text-brass' : selected ? 'text-money' : 'text-ink-3')} />
               <span className="min-w-0">
-                <span className="block text-[13px] font-semibold text-ink">{t(title)}</span>
-                <span className="block text-xs text-ink-3">{t(detail)}</span>
+                <span className={cn('block text-sm font-semibold', onDark ? 'text-white' : 'text-ink')}>{t(title)}</span>
+                <span className={cn('block text-xs', onDark ? 'text-forest-ink' : 'text-ink-3')}>{t(detail)}</span>
               </span>
             </>
           )
           const classes = cn(
-            'flex items-start gap-2.5 rounded-md border bg-surface px-3 py-2.5 text-start outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring/40',
-            selected ? 'border-money ring-1 ring-money' : 'border-line',
+            'flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-start outline-none focus-visible:ring-2',
+            onDark ? 'bg-forest-2 hover:border-brass focus-visible:ring-brass' : 'bg-surface hover:bg-hover focus-visible:ring-ring/40',
+            onDark ? 'border-forest-line' : selected ? 'border-money ring-1 ring-money' : 'border-line',
           )
           return mode === 'link' ? (
             <Link key={scenario} to={`/login?scenario=${scenario}`} className={classes} data-testid={`landing-scenario-${scenario}`}>

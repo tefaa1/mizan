@@ -285,7 +285,7 @@ function RuleCard({ rule, definition }: { rule: RuleSummary; definition: RuleDef
         <p className="mt-1 text-xs text-ink-2">{t('postingrules.rule.reverse', { key: definition.reverse.eventKey ?? '' })}</p>
       ) : null}
       {lines.length > 0 ? (
-        <div className="mt-2 overflow-x-auto">
+        <div tabIndex={0} role="region" aria-label={t('postingrules.line.account')} className="mt-2 overflow-x-auto">
           <table className="w-full min-w-[40rem] text-xs">
             <thead className="bg-subtle text-ink-2">
               <tr>

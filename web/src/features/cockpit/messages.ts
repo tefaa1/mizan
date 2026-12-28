@@ -5,6 +5,7 @@ export const messages = defineMessages('cockpit', {
   'nav.cockpit': 'Cockpit',
   'home.title': 'Cockpit',
   'home.summary': 'Cash at banks, at couriers and in transit, the unexplained COD gap, claims nearing their window and approvals waiting, as of the business date.',
+  'cash.title': 'Where your cash is',
   asOf: 'As of',
   tilesLabel: 'Cash position and work waiting',
   loadError: 'Could not load the cockpit',

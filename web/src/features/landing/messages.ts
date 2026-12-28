@@ -7,7 +7,6 @@ export const messages = defineMessages('landing', {
   'nav.how': 'How it works',
   'nav.honest': 'What is simulated',
   'nav.signIn': 'Personas',
-  'hero.eyebrow': 'Finance back office for cash-on-delivery commerce',
   'hero.title': 'Mizan',
   'hero.tagline': 'Cash on delivery, accounted for.',
   'hero.lead':

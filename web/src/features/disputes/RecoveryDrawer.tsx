@@ -21,7 +21,7 @@ import { recoveryKindsFor } from './statuses'
 const DOCUMENT_NUMBER = /^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$/
 
 const SELECT_CLASS =
-  'h-8 w-full rounded-lg border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
+  'h-8 w-full rounded-lg border border-input bg-surface px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
 
 function isClaim(value: unknown, id: string | undefined): value is ClaimDto {
   return Boolean(value && typeof value === 'object' && (value as ClaimDto).id === id && Array.isArray((value as ClaimDto).lines))

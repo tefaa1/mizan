@@ -36,7 +36,7 @@ export function SpendPage() {
             role="tab"
             aria-selected={tab === key}
             data-testid={`spend-tab-${key}`}
-            className={tab === key ? 'rounded border border-line bg-surface-2 px-2 py-1 text-xs font-medium' : 'rounded px-2 py-1 text-xs text-ink-3'}
+            className={tab === key ? 'rounded-md border border-money-line bg-money-subtle text-money px-2 py-1 text-xs font-medium' : 'rounded px-2 py-1 text-xs text-ink-3'}
             onClick={() => setParams({ tab: key })}
           >
             {t(`payables.spend.tab.${key}`)}
@@ -95,7 +95,7 @@ function Advances() {
               <tr
                 key={row.id}
                 data-testid={`spend-advance-${qualify(row.number ?? '')}`}
-                className={selected === row.id ? 'cursor-pointer border-t border-line bg-surface-2' : 'cursor-pointer border-t border-line'}
+                className={selected === row.id ? 'cursor-pointer border-t border-line bg-subtle' : 'cursor-pointer border-t border-line'}
                 onClick={() => setSelected(row.id ?? null)}
               >
                 <td className="px-3 py-2 font-medium">

@@ -26,8 +26,8 @@ export function PositionPage() {
       ) : data.accounts.length === 0 ? (
         <EmptyState title={t('treasury.position.empty')} />
       ) : (
-        <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
-          <div className="panel overflow-x-auto">
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_20rem]">
+          <div tabIndex={0} role="region" aria-label={t('treasury.position.title')} className="panel overflow-x-auto">
             <table data-testid="treasury-cash-table" className="w-full text-[13px]">
               <thead className="text-start text-xs text-ink-3">
                 <tr>
@@ -72,8 +72,8 @@ export function PositionPage() {
               </tfoot>
             </table>
           </div>
-          <section className="panel p-4" aria-label={t('treasury.group.title')}>
-            <h2 className="eyebrow mb-2">{t('treasury.group.title')}</h2>
+          <section className="panel self-start p-5" aria-label={t('treasury.group.title')}>
+            <h2 className="mb-3 text-lg font-semibold tracking-tight">{t('treasury.group.title')}</h2>
             <GroupCashPanel group={data.group} />
           </section>
         </div>

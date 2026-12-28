@@ -90,7 +90,7 @@ export function RefundsPage() {
                 <tr
                   key={row.id}
                   data-testid={`refund-row-${qualify(row.orderNumber ?? row.number ?? '')}`}
-                  className={selected === row.id ? 'cursor-pointer border-t border-line bg-surface-2' : 'cursor-pointer border-t border-line'}
+                  className={selected === row.id ? 'cursor-pointer border-t border-line bg-subtle' : 'cursor-pointer border-t border-line'}
                   onClick={() => {
                     setParams({ refund: row.id ?? '' })
                     setMethod(row.method ?? '')

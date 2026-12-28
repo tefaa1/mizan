@@ -48,7 +48,7 @@ export function Money({ minor, currency, sign = 'auto', showCurrency = true, emp
       {...props}
     >
       <span aria-hidden className="inline-flex items-baseline gap-1">
-        {showCurrency ? <span className={cn('text-[0.85em] font-normal', green ? 'text-money/80' : 'text-ink-3')}>{parts.currency}</span> : null}
+        {showCurrency ? <span className={cn('text-[0.85em] font-normal', green ? 'text-money' : 'text-ink-3')}>{parts.currency}</span> : null}
         <span>
           {parts.sign}
           {parts.digits}

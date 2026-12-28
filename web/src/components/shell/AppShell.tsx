@@ -78,7 +78,7 @@ export function AppShell() {
         <AppSidebar />
         <SidebarInset className="min-w-0 bg-canvas">
           <AppHeader />
-          <div id="main-content" tabIndex={-1} className="flex-1 px-4 pt-5 pb-12 outline-none md:px-6">
+          <div id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[100rem] flex-1 px-4 pt-7 pb-16 outline-none md:px-8">
             <Outlet />
           </div>
         </SidebarInset>

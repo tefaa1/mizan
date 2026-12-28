@@ -14,8 +14,8 @@
 /*
  * Mizan design tokens (docs/spec/design.md).
  *
- * Finance-grade monochrome: graphite ink on white and near-white surfaces, hairline rules, compact density.
- * Exactly one accent, "money green" (#0B5D45), for money-positive emphasis, primary actions, selection and focus.
+ * A deep forest ground carries the navigation and the headline figures; the work happens on white sheets over a pale
+ * canvas. Money green marks primary actions, selection and money that arrived. Brass appears on forest only.
  * Two signal colours (caution, negative) exist only for status: always next to an icon and a word, never decoration.
  * Every text pair below clears WCAG 2.2 AA on every surface it is used on (contrast table in design.md).
  *
@@ -50,6 +50,14 @@
     --color-money-hover: var(--money-hover);
     --color-money-subtle: var(--money-subtle);
     --color-money-line: var(--money-line);
+
+    /* Dark ground and its marks */
+    --color-forest: var(--forest);
+    --color-forest-2: var(--forest-2);
+    --color-forest-line: var(--forest-line);
+    --color-forest-ink: var(--forest-ink);
+    --color-brass: var(--brass);
+    --color-mint: var(--mint);
 
     /* Signals (status only) */
     --color-caution: var(--caution);
@@ -92,14 +100,14 @@
     --color-chart-4: var(--chart-4);
     --color-chart-5: var(--chart-5);
 
-    /* Radii: crisp, small. rounded-lg is the control radius (4px), panels use rounded-xl (6px). */
-    --radius-sm: 2px;
-    --radius-md: 3px;
+    /* Radii: rounded-lg is the control radius (8px); panels are 14px. */
+    --radius-sm: 4px;
+    --radius-md: 6px;
     --radius-lg: var(--radius);
-    --radius-xl: 6px;
-    --radius-2xl: 8px;
-    --radius-3xl: 10px;
-    --radius-4xl: 12px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
+    --radius-3xl: 20px;
+    --radius-4xl: 24px;
 
     --animate-indeterminate: mizan-indeterminate 1.1s ease-in-out infinite;
     @keyframes mizan-indeterminate {
@@ -114,23 +122,32 @@
 
 :root {
     /* Surfaces */
-    --canvas: #f6f7f8;        /* page background */
+    --canvas: #f2f5f2;        /* page background */
     --surface: #ffffff;       /* panels, tables, header, sidebar, popovers */
-    --subtle: #f1f3f5;        /* table heads, wells, quiet fills */
-    --hover: #ebeef1;         /* row and item hover */
-    --line: #e1e5e9;          /* hairline rules (decorative) */
-    --line-strong: #c5cbd1;   /* rules that separate totals, sticky edges */
+    --subtle: #eef2ee;        /* table heads, wells, quiet fills */
+    --hover: #e7ede8;         /* row and item hover */
+    --line: #dfe6e0;          /* hairline rules (decorative) */
+    --line-strong: #bfcac2;   /* rules that separate totals, sticky edges */
 
-    /* Ink: 17.6 / 8.7 / 5.9 :1 on white */
-    --ink: #16191d;
-    --ink-2: #464c54;
-    --ink-3: #5f656d;
+    /* Ink: green-black, all above 5.4:1 on every light surface */
+    --ink: #10201a;
+    --ink-2: #3d4d46;
+    --ink-3: #56645d;
 
-    /* The accent: Mizan money green. 7.9:1 on white; white on it 7.9:1. */
-    --money: #0b5d45;
-    --money-hover: #084a37;
-    --money-subtle: #eaf3ef;
-    --money-line: #b9d6c8;
+    /* The accent: Mizan money green. 6.3:1 on white; white on it 6.3:1. */
+    --money: #0a6b4d;
+    --money-hover: #07543c;
+    --money-subtle: #e1f3e9;
+    --money-line: #a5d6bd;
+
+    /* Dark ground: the sidebar, the cockpit's cash band and the landing hero. Brass, the colour of a balance's pans,
+       marks what needs a look on it. Text on forest: white 15:1, forest-ink 9:1, brass 9:1. */
+    --forest: #0c2b23;
+    --forest-2: #163d32;
+    --forest-line: #2a5446;
+    --forest-ink: #b9cfc4;
+    --brass: #f3bf4f;
+    --mint: #6fd3a4;
 
     /* Signals, for StatusChip, ProblemAlert and the Waterfall's unexplained band only */
     --caution: #8a5300;       /* 6.3:1 on white */
@@ -157,24 +174,24 @@
     --accent-foreground: var(--ink);
     --destructive: var(--negative);
     --border: var(--line);
-    --input: #858c94;         /* form control borders: 3.4:1 on white (non-text contrast) */
+    --input: #7f8c84;         /* form control borders: 3.4:1 on white (non-text contrast) */
     --ring: var(--money);
-    --radius: 4px;
+    --radius: 8px;
 
-    --sidebar: var(--surface);
-    --sidebar-foreground: var(--ink-2);
-    --sidebar-primary: var(--money);
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: var(--hover);
-    --sidebar-accent-foreground: var(--ink);
-    --sidebar-border: var(--line);
-    --sidebar-ring: var(--money);
+    --sidebar: var(--forest);
+    --sidebar-foreground: var(--forest-ink);
+    --sidebar-primary: var(--brass);
+    --sidebar-primary-foreground: var(--forest);
+    --sidebar-accent: var(--forest-2);
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: var(--forest-line);
+    --sidebar-ring: var(--brass);
 
     /* Charts: graphite steps plus the accent; signals only where the data is a signal. */
     --chart-1: var(--money);
-    --chart-2: #2e343b;
-    --chart-3: #6b727a;
-    --chart-4: #a9b0b8;
+    --chart-2: #163d32;
+    --chart-3: #5b8574;
+    --chart-4: #a3c1b3;
     --chart-5: var(--negative);
 }
 
@@ -207,6 +224,17 @@
     :focus-visible {
         outline: 2px solid var(--ring);
         outline-offset: 2px;
+    }
+    /* Fields are white on the pale canvas; native checkboxes and radios take the accent. */
+    :where(select, textarea, input:not([type='checkbox'], [type='radio'], [type='file'])) {
+        background-color: var(--surface);
+    }
+    :where(input[type='checkbox'], input[type='radio']) {
+        accent-color: var(--money);
+    }
+    /* A scroller contains its screen-reader-only (absolutely placed) text; otherwise that text widens the page. */
+    :where(.overflow-x-auto, .overflow-auto) {
+        position: relative;
     }
     code,
     kbd,
@@ -247,20 +275,23 @@
     }
 }
 
-/* Panel: a white sheet on the canvas with a hairline edge. No drop shadows on data. */
+/* Panel: a white sheet lifted a little off the canvas. */
 @utility panel {
     background-color: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgb(16 32 26 / 0.04), 0 6px 16px -10px rgb(16 32 26 / 0.12);
+    /* A panel inside a panel stays flat. */
+    .panel & {
+        box-shadow: none;
+    }
 }
 
-/* Small caps label above titles, in table heads and for grouped navigation. */
+/* Quiet label above titles, in table heads and for grouped navigation. */
 @utility eyebrow {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     line-height: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: 500;
     color: var(--ink-3);
 }
 

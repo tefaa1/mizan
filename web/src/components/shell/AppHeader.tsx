@@ -28,9 +28,9 @@ export function AppHeader() {
   const { openCommandPalette } = useShellActions()
   return (
     <header className="sticky top-0 z-20 shrink-0 border-b border-line bg-surface" data-testid="app-header">
-      <div className="flex h-12 items-center gap-2 px-3 md:px-4">
+      <div className="flex h-14 items-center gap-2 px-3 md:px-6">
         <SidebarTrigger className="-ms-1 text-ink-2" aria-label={t('shell.nav.collapse')} />
-        <Separator orientation="vertical" className="h-5! self-center max-sm:hidden" />
+        <Separator orientation="vertical" className="my-auto h-5! max-sm:hidden" />
         <Breadcrumbs />
         <div className="ms-auto flex shrink-0 items-center gap-2">
           <Button
@@ -38,7 +38,7 @@ export function AppHeader() {
             size="sm"
             onClick={openCommandPalette}
             data-testid="open-command-palette"
-            className="h-7 w-44 justify-between gap-2 px-2 font-normal text-ink-3 max-lg:w-auto"
+            className="h-8 w-52 rounded-full border-line bg-subtle justify-between gap-2 px-3 font-normal text-ink-3 max-lg:w-auto"
           >
             <span className="flex items-center gap-2">
               <Search aria-hidden />
@@ -48,13 +48,13 @@ export function AppHeader() {
           </Button>
           {/* The event stream belongs to the session that opened it: reopen it after a reset or a persona switch. */}
           <LiveStatus key={`${me.tenant.id}:${me.user.id}`} />
-          <Separator orientation="vertical" className="h-6! self-center" />
+          <Separator orientation="vertical" className="my-auto h-6! max-sm:hidden" />
           <PersonaSwitcher />
           <UserMenu />
         </div>
       </div>
       <div
-        className="flex h-9 items-center gap-3 border-t border-line bg-canvas px-3 text-xs md:px-4"
+        className="flex h-9 items-center gap-2 border-t sm:gap-3 border-line bg-surface px-3 text-xs md:px-6"
         role="region"
         aria-label={t('shell.header.context')}
         data-testid="business-context"

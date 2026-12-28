@@ -298,7 +298,7 @@ function WebhookInbox({ cards, status, connector, setParam }: { cards: Connector
               {open.payload === undefined || open.payload === null ? (
                 <p className="text-sm text-ink-3">{t('integrations.inbox.payloadRedacted')}</p>
               ) : (
-                <pre dir="ltr" className="max-h-96 overflow-auto rounded-md border border-line bg-surface-2 p-2 font-mono text-xs" data-testid="integrations-payload" tabIndex={0}>
+                <pre dir="ltr" className="max-h-96 overflow-auto rounded-md border border-line bg-subtle p-2 font-mono text-xs" data-testid="integrations-payload" tabIndex={0}>
                   {JSON.stringify(open.payload, null, 2)}
                 </pre>
               )}

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { BusinessDate, EmptyState, Money, Num, PageHeader, ProblemAlert } from '@/components/kit'
 import { Skeleton } from '@/components/ui/skeleton'
+import { CASH_KEYS, CashBand } from '@/features/cockpit/CashBand'
 import { type TileView, toTileViews } from '@/features/cockpit/tiles'
 import { cockpitQuery } from '@/features/reports/api'
 import { WaterfallPanel } from '@/features/reports/WaterfallPanel'
@@ -39,11 +40,11 @@ function Tile({ tile }: { tile: TileView }) {
   const content: ReactNode = (
     <>
       <span className="flex items-start justify-between gap-2">
-        <span className="eyebrow">{tile.label}</span>
+        <span className="text-sm font-medium text-ink-2">{tile.label}</span>
         {tile.attention ? (
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-caution">
-            <TriangleAlert aria-hidden className="size-3.5" />
-            {t('cockpit.tile.attention')}
+          <span className="shrink-0 text-caution">
+            <TriangleAlert aria-hidden className="size-4.5" />
+            <span className="sr-only">{t('cockpit.tile.attention')}</span>
           </span>
         ) : null}
       </span>
@@ -60,9 +61,9 @@ function Tile({ tile }: { tile: TileView }) {
     </>
   )
   const className = cn(
-    'panel group flex min-h-32 flex-col gap-2 p-4 text-start',
-    tile.attention && 'border-caution-line',
-    tile.to && 'outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring/40',
+    'panel group flex min-h-36 flex-col gap-2 p-5 text-start transition-colors',
+    tile.attention && 'border-caution-line bg-caution-subtle',
+    tile.to && 'outline-none hover:border-line-strong focus-visible:ring-2 focus-visible:ring-ring/40',
   )
   return (
     <li className="flex">
@@ -91,16 +92,20 @@ export function CockpitPage() {
   const cockpit = query.data
   const tiles = cockpit ? toTileViews(cockpit.tiles, cockpit.currency) : []
 
+  const cash = tiles.filter((tile) => (CASH_KEYS as readonly string[]).includes(tile.key))
+  const work = tiles.filter((tile) => !cash.includes(tile))
+
   let body: ReactNode
   if (query.isPending) {
     body = (
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-hidden>
-        {Array.from({ length: 7 }, (_, index) => (
-          <li key={index}>
-            <Skeleton className="h-32 w-full bg-subtle" />
-          </li>
-        ))}
-      </ul>
+      <div className="space-y-4" aria-hidden>
+        <Skeleton className="h-60 w-full rounded-3xl bg-hover" />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {Array.from({ length: 4 }, (_, index) => (
+            <Skeleton key={index} className="h-36 w-full rounded-2xl bg-hover" />
+          ))}
+        </div>
+      </div>
     )
   } else if (query.isError || !cockpit) {
     body = <ProblemAlert error={query.error} title={t('cockpit.loadError')} onRetry={() => void query.refetch()} />
@@ -108,11 +113,16 @@ export function CockpitPage() {
     body = <EmptyState title={t('cockpit.empty')} description={t('cockpit.emptyDetail')} />
   } else {
     body = (
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label={t('cockpit.tilesLabel')} data-testid="cockpit-tiles">
-        {tiles.map((tile) => (
-          <Tile key={tile.key} tile={tile} />
-        ))}
-      </ul>
+      <div className="space-y-4" data-testid="cockpit-tiles" role="group" aria-label={t('cockpit.tilesLabel')}>
+        {cash.length > 0 ? <CashBand tiles={cash} /> : null}
+        {work.length > 0 ? (
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {work.map((tile) => (
+              <Tile key={tile.key} tile={tile} />
+            ))}
+          </ul>
+        ) : null}
+      </div>
     )
   }
 
@@ -132,7 +142,7 @@ export function CockpitPage() {
       />
       {body}
       {can('treasury:read') ? <GroupCashTile /> : null}
-      <WaterfallPanel period={null} testId="cockpit-waterfall" className="panel p-4" />
+      <WaterfallPanel period={null} testId="cockpit-waterfall" flat className="panel p-5 sm:p-6" />
     </div>
   )
 }

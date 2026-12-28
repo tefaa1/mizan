@@ -5,6 +5,7 @@ import { Drawer, EmptyState, Money, PageHeader, ProblemAlert } from '@/component
 import { Skeleton } from '@/components/ui/skeleton'
 import { t, tOr } from '@/i18n'
 import { isProblemError } from '@/lib/api'
+import { currencyDigits } from '@/lib/money'
 import { forecastQuery, outflowCategories, providerP50, providersOf, scenarioQuery, shortDate } from './api'
 import type { Forecast, ForecastItem, ForecastWeek } from './api-types'
 import { BandChart } from './BandChart'
@@ -27,7 +28,7 @@ function FiguresTable({ data, onWeek }: { data: Forecast; onWeek: (week: number)
   const providers = providersOf(weeks)
   const categories = outflowCategories(weeks)
   const row = (label: string, value: (w: ForecastWeek) => number, testId?: (w: ForecastWeek) => string) => (
-    <tr className="border-t border-line">
+    <tr key={label} className="border-t border-line">
       <th scope="row" className="px-2 py-1.5 text-start font-normal whitespace-nowrap text-ink-2">
         {label}
       </th>
@@ -295,8 +296,8 @@ export function ForecastPage() {
         <ProblemAlert error={query.error} onRetry={() => void query.refetch()} />
       ) : data ? (
         <div className="space-y-4">
-          <div className="panel p-4">
-            <BandChart weeks={data.weeks} />
+          <div className="panel p-5 sm:p-6">
+            <BandChart weeks={data.weeks} digits={currencyDigits(data.currency)} />
             {data.run.inputs.overdue && data.run.inputs.overdue.count > 0 ? (
               <p data-testid="treasury-overdue" className="mt-2 text-xs text-caution">
                 {t('treasury.forecast.overdue', { count: data.run.inputs.overdue.count })} · <Money minor={data.run.inputs.overdue.amountMinor} currency={data.currency} />

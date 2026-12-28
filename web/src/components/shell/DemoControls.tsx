@@ -32,10 +32,10 @@ export function BusinessContext() {
 
   const name = entity.data?.name ?? tenantDisplayName(me.tenant.name)
   return (
-    <div className="flex min-w-0 items-center gap-4">
+    <div className="flex min-w-0 items-center gap-4 max-sm:gap-0">
       <span className="flex min-w-0 items-baseline gap-1.5">
         <span className="shrink-0 text-ink-3 max-sm:sr-only">{t('shell.header.entity')}</span>
-        {entity.data?.code ? <span className="code-id shrink-0 text-ink-3">{entity.data.code}</span> : null}
+        {entity.data?.code ? <span className="code-id shrink-0 text-ink-3 max-sm:sr-only">{entity.data.code}</span> : null}
         {/* On a phone the entity code alone stands in for the name (screen readers still hear the name). */}
         <span className={cn('truncate font-medium text-ink', entity.data?.code && 'max-sm:sr-only')} data-testid="entity-name" title={name}>
           {name}
@@ -49,7 +49,7 @@ export function BusinessContext() {
             data-testid="business-date"
             data-date={clock.data?.asOfDate}
           >
-            <CalendarDays aria-hidden className="size-3.5 self-center text-ink-3" />
+            <CalendarDays aria-hidden className="size-3.5 self-center text-ink-3 max-sm:hidden" />
             <span className="text-ink-3 max-md:sr-only">{t('shell.header.businessDate')}</span>
             <span className="font-medium text-ink">
               {clock.data ? <BusinessDate value={clock.data.asOfDate} format="weekday" /> : <span className="text-ink-3">{'\u2014'}</span>}

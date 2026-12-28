@@ -44,12 +44,12 @@ export function LoginPage() {
   const session = me.data
   return (
     <div className="min-h-svh bg-canvas" data-testid="login-page">
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6">
+      <header className="bg-forest">
+        <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-6">
           <Link to="/" className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/40" aria-label={t('shell.brand.home')}>
-            <Brand caption={t('shell.brand.tagline')} />
+            <Brand onDark caption={t('shell.brand.tagline')} />
           </Link>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-line-strong px-2 py-1 text-xs font-medium text-ink-2">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-forest-line px-2.5 py-1 text-xs font-medium text-forest-ink">
             <FlaskConical aria-hidden className="size-3.5" />
             {t('shell.header.simulated')}
           </span>
@@ -59,11 +59,10 @@ export function LoginPage() {
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-10 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-14">
         <aside className="space-y-6">
           <div className="space-y-3">
-            <p className="eyebrow">{t('auth.login.eyebrow')}</p>
-            <h1 className="text-2xl leading-tight font-semibold tracking-tight text-balance text-ink">{t('auth.login.title')}</h1>
+            <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-ink">{t('auth.login.title')}</h1>
             <p className="text-sm text-pretty text-ink-2">{t('auth.login.intro', { tenant: t('auth.login.tenant') })}</p>
           </div>
-          <ol className="space-y-2.5 border-s-2 border-line-strong ps-4 text-[13px] text-ink-2">
+          <ol className="list-decimal space-y-2.5 ps-5 text-sm text-ink-2 marker:font-semibold marker:text-money">
             <li>{t('auth.login.step1')}</li>
             <li>{t('auth.login.step2')}</li>
             <li>{t('auth.login.step3')}</li>

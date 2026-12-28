@@ -53,7 +53,7 @@ export function BillsPage() {
             role="tab"
             aria-selected={state === s}
             data-testid={`bills-state-${s ?? 'ALL'}`}
-            className={state === s ? 'rounded border border-line bg-surface-2 px-2 py-1 text-xs font-medium' : 'rounded px-2 py-1 text-xs text-ink-3'}
+            className={state === s ? 'rounded-md border border-money-line bg-money-subtle text-money px-2 py-1 text-xs font-medium' : 'rounded px-2 py-1 text-xs text-ink-3'}
             onClick={() => setState(s)}
           >
             {s ?? t('payables.bills.all')}
@@ -85,7 +85,7 @@ export function BillsPage() {
                 <tr
                   key={b.id}
                   data-testid={`bill-row-${qualify(b.vendorInvoiceNumber ?? b.number ?? '')}`}
-                  className="cursor-pointer border-t border-line hover:bg-surface-2"
+                  className="cursor-pointer border-t border-line hover:bg-subtle"
                   onClick={() => setOpenId(b.id ?? null)}
                 >
                   <td className="px-3 py-2 font-medium text-ink" data-testid={`bills-row-${b.number}`}>

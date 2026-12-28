@@ -141,6 +141,7 @@ export function ClosePeriodPage() {
           <h2 id={`close-group-${group}`} className="mb-2 text-sm font-semibold">
             {t(`close.group.${group}`)}
           </h2>
+          <div tabIndex={0} role="region" aria-label={t(`close.group.${group}`)} className="overflow-x-auto">
           <table className="w-full text-[13px]">
             <thead>
               <tr className="text-start text-ink-3">
@@ -168,6 +169,7 @@ export function ClosePeriodPage() {
                 ))}
             </tbody>
           </table>
+          </div>
         </section>
       ))}
       <Drawer open={!!evidenceOf} onOpenChange={(open) => !open && setEvidenceOf(null)} title={t('close.evidence.title', { task: evidenceOf?.nameEn ?? '' })} data-testid="close-evidence-drawer">

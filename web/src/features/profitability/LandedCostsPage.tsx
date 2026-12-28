@@ -27,7 +27,7 @@ export function LandedCostsPage() {
       ) : rows.length === 0 ? (
         <EmptyState icon={Package} title={t('profitability.landed.empty')} />
       ) : (
-        <div className="overflow-x-auto rounded border border-line">
+        <div className="panel overflow-x-auto">
           <table className="w-full text-[13px]" data-testid="profitability-landed-table">
             <thead className="bg-subtle text-ink-3">
               <tr>

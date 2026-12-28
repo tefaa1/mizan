@@ -22,6 +22,8 @@ type WaterfallPanelProps = {
   testId: string
   /** Controls next to the heading (the period picker on the Reports screen). */
   toolbar?: ReactNode
+  /** The caller already draws the panel (cockpit): no second frame around the figure. */
+  flat?: boolean
   className?: string
 }
 
@@ -35,7 +37,7 @@ function drillQueryOf(report: WaterfallReport, filter: ShipmentDrillFilter): Dri
  * The COD waterfall of SPEC 5.8 with drill-down to orders, shared by the cockpit (to date) and the Reports screen
  * (any period). Amounts come from the API as they are: the bands are never recomputed here.
  */
-export function WaterfallPanel({ period, testId, toolbar, className }: WaterfallPanelProps) {
+export function WaterfallPanel({ period, testId, toolbar, flat = false, className }: WaterfallPanelProps) {
   const headingId = useId()
   const { can } = useSession()
   const query = useQuery(waterfallQuery(period))
@@ -58,7 +60,7 @@ export function WaterfallPanel({ period, testId, toolbar, className }: Waterfall
   } else {
     body = (
       <>
-        <Waterfall title={waterfallTitle(report)} currency={figure.currency} total={figure.total} steps={figure.steps} />
+        <Waterfall title={waterfallTitle(report)} currency={figure.currency} total={figure.total} steps={figure.steps} className={flat ? 'border-0 p-0 shadow-none' : 'p-5 sm:p-6'} />
         {canDrill && drillable.length > 0 ? (
           <nav aria-label={t('reports.waterfall.drill.label')} className="space-y-1.5">
             <p className="text-xs text-ink-3">{t('reports.waterfall.drill.hint')}</p>
@@ -87,7 +89,7 @@ export function WaterfallPanel({ period, testId, toolbar, className }: Waterfall
     <section aria-labelledby={headingId} data-testid={testId} className={cn('space-y-3', className)}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0 space-y-0.5">
-          <h2 id={headingId} className="text-sm font-semibold text-ink">
+          <h2 id={headingId} className="text-lg font-semibold tracking-tight text-ink">
             {t('reports.waterfall.heading')}
           </h2>
           <p className="max-w-2xl text-[13px] text-pretty text-ink-3">{t('reports.waterfall.summary')}</p>

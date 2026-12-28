@@ -16,7 +16,7 @@ export type WaterfallProps = {
   steps: readonly WaterfallStep[]
   /** Bars grow in on mount (default true); always off when the system asks for reduced motion. */
   animate?: boolean
-  /** Height of the plot area in px (default 168). */
+  /** Height of the plot area in px (default 220). */
   height?: number
   className?: string
   'data-testid'?: string
@@ -46,7 +46,7 @@ const percent = (value: number) => `${(value * 100).toFixed(3)}%`
  * width. Bars are aria-hidden; the table below carries the same numbers, and shows on screen when the chart is narrower
  * than 32rem, where the labels on the bars are hidden rather than truncated.
  */
-export function Waterfall({ title, currency, total, steps, animate = true, height = 168, className, ...props }: WaterfallProps) {
+export function Waterfall({ title, currency, total, steps, animate = true, height = 220, className, ...props }: WaterfallProps) {
   const captionId = useId()
   const reducedMotion = usePrefersReducedMotion()
   const animated = animate && !reducedMotion
@@ -59,7 +59,7 @@ export function Waterfall({ title, currency, total, steps, animate = true, heigh
   return (
     <figure className={cn('panel @container space-y-3 p-4', className)} aria-labelledby={captionId} data-testid={props['data-testid']} data-balanced={model.balanced}>
       <figcaption id={captionId} className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="text-sm font-semibold text-ink">{title}</span>
+        <span className="text-base font-semibold text-ink">{title}</span>
         <span className="text-xs text-ink-3">{t('kit.waterfall.amountsIn', { currency: currency.toUpperCase() })}</span>
       </figcaption>
       {model.balanced ? null : (
@@ -93,12 +93,12 @@ export function Waterfall({ title, currency, total, steps, animate = true, heigh
                 {next ? (
                   <div
                     className="absolute border-t border-dashed border-ink-3"
-                    style={{ top: percent(fromTop(bar.remainder)), left: '80%', right: '-20%' }}
+                    style={{ top: percent(fromTop(bar.remainder)), left: '86%', right: '-14%' }}
                   />
                 ) : null}
                 <div
                   data-hatched={hatched || undefined}
-                  className={cn('absolute inset-x-[20%] rounded-[2px]', animated && 'mizan-bar-grow')}
+                  className={cn('absolute inset-x-[14%] rounded-[4px]', animated && 'mizan-bar-grow')}
                   style={{
                     top: percent(top),
                     height: percent(size),
@@ -107,7 +107,7 @@ export function Waterfall({ title, currency, total, steps, animate = true, heigh
                   }}
                 />
                 <span
-                  className="absolute inset-x-0 truncate px-0.5 text-center text-[11px] leading-4 text-ink-2 tabular-nums @max-lg:hidden"
+                  className="absolute inset-x-0 truncate px-0.5 text-center text-xs leading-4 font-medium text-ink tabular-nums @max-lg:hidden"
                   style={{ top: `calc(${percent(top)} - 1.125rem)` }}
                 >
                   {bar.kind === 'band' && bar.amount < 0n ? '+' : ''}
@@ -116,7 +116,7 @@ export function Waterfall({ title, currency, total, steps, animate = true, heigh
               </div>
               <div
                 className={cn(
-                  'border-t border-line-strong px-0.5 pt-1.5 text-center text-[11px] leading-tight text-balance',
+                  'border-t border-line-strong px-0.5 pt-1.5 text-center text-xs leading-tight text-balance',
                   bar.kind === 'band' ? 'text-ink-2' : 'font-semibold text-ink',
                 )}
               >
