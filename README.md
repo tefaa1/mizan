@@ -600,8 +600,9 @@ testimonials, traction claims or published prices.
   rule is undecided.
 - **Masking has limits.** With `live` AI, a person's name in free text without a phone or account number is not recognized
   and would be sent ([SECURITY.md](SECURITY.md), known gaps).
-- **CI has never run.** The folder is not under version control yet, so the workflow in `.github/` is untested and every
-  Proof stamp says "uncommitted".
+- **CI does not judge speed.** GitHub Actions runs every test and the gate on Chromium. Errors in the month-end rush fail
+  it, but its lag targets are only reported there: one early run measured a 6 s numbering lag against the 5 s target on
+  a shared runner. The local gate stays strict. The Proof stamps still say "uncommitted": they predate the first commit.
 - **No scale benchmark.** The 600,000-order data set was not built. Benchmarks run on the demo seed, on a machine shared
   with other builds; what was not measured reads "missing" on the Proof page. Forecast accuracy on the demo's short
   history is poor and is shown as measured.
@@ -627,8 +628,8 @@ testimonials, traction claims or published prices.
   views render Arabic. The API runs as a single instance, with in-process rate limits. The controls described in
   [SECURITY.md](SECURITY.md) are not certified.
 - **Measurements.** Spikes and benchmarks run on one shared Windows developer PC and are stamped with its hardware.
-  Spike (a), set-based posting, misses its 5,000 postings/s target (1,360/s at the R3 gate, 1,442/s at the R1 gate; not tuned). The gate runs on the local
-  Edge only; the Chromium CI run has not been exercised. TypeScript strict mode is off in the web app. There is no
+  Spike (a), set-based posting, misses its 5,000 postings/s target (1,360/s at the R3 gate, 1,442/s at the R1 gate; not tuned). The local gate runs
+  on Edge, the CI gate on Chromium. TypeScript strict mode is off in the web app. There is no
   hosted demo yet.
 - **Deliberate deviations from `docs/PRODUCT.md`** (`docs/SPEC.md` section 14). The seed volumes are the SPEC's
   plan; spike (b) counted 4,844 postings in the built seed.

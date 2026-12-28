@@ -183,6 +183,27 @@ const words = (text: string | null) => (text ?? '').replace(/[\u200e\u200f\u061c
 
 // ---------------------------------------------------------------------------------------------------------------
 
+/**
+ * What the rush must show. Correctness always fails the tour: everything processed, nothing failed, no violation, no hole
+ * in the samples. The lag targets fail it too, except with RUSH_SPEED=report (the CI workflow): a shared runner's speed
+ * carries no verdict, so a missed target becomes a warning on the run instead.
+ */
+function expectRush(figures: unknown) {
+  const all = `the rush: ${JSON.stringify(figures)}`
+  expect(field(figures, 'bankFilePublished'), all).toBe(true)
+  expect(rushFigure(figures, 'events'), all).toBeGreaterThan(0)
+  expect(rushFigure(figures, 'processed'), all).toBe(rushFigure(figures, 'events'))
+  for (const key of ['failedWebhooks', 'deadJobs', 'failedEvents', 'invariantViolationsMax']) expect(rushFigure(figures, key), `${key}, ${all}`).toBe(0)
+  expect(rushFigure(figures, 'maxSampleGapMs'), all).toBeLessThanOrEqual(5_000)
+  const slow = ([['numberingLagMaxSeconds', 5], ['chainerLagMaxSeconds', 10]] as const).filter(([key, target]) => rushFigure(figures, key) > target)
+  if (process.env.RUSH_SPEED === 'report') {
+    for (const [key, target] of slow) console.log(`::warning title=Month-end rush speed::${key} ${rushFigure(figures, key)} s, target ${target} s (reported only on a shared runner)`)
+    return
+  }
+  expect(slow, `lag targets missed, ${all}`).toEqual([])
+  expect(field(figures, 'pass'), all).toBe(true)
+}
+
 test.describe('R3 with AI in mock mode', { tag: '@mock' }, () => {
   test.beforeAll(({ request }) => expectAiMode(request, 'mock'))
 
@@ -397,10 +418,7 @@ test.describe('R3 with AI in mock mode', { tag: '@mock' }, () => {
         expect(worst, 'most invariant violations at any poll during the rush').toBe(0)
         const event = sseData(present(summary, 'rush.completed'))
         const figures = field(event, 'summary') ?? event
-        expect(field(figures, 'pass'), `the rush: ${JSON.stringify(figures)}`).toBe(true)
-        expect(rushFigure(figures, 'numberingLagMaxSeconds'), 'numbering lag (s)').toBeLessThanOrEqual(5)
-        expect(rushFigure(figures, 'chainerLagMaxSeconds'), 'chainer lag (s)').toBeLessThanOrEqual(10)
-        expect(rushFigure(figures, 'invariantViolationsMax'), 'violations').toBe(0)
+        expectRush(figures)
       } finally {
         await stream.close()
       }

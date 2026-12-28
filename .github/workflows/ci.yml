@@ -137,6 +137,8 @@ jobs:
       GATE_MODES: ${{ matrix.ai-mode }}
       APP_AUTH_MODE: demo
       PW_PROJECT: chromium
+      # The month-end rush: correctness still fails the job; lag targets missed on a shared runner become warnings.
+      RUSH_SPEED: report
     steps:
       - *no-ai-key
       - uses: actions/checkout@v5

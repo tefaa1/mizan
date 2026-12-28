@@ -5,8 +5,7 @@ otherwise.
 
 ## Before showing Mizan as finished
 
-1. **Put it under version control and push it.** The folder is not a git repository, so every Proof artifact is stamped
-   "uncommitted" and the CI workflow (`.github/workflows/ci.yml`) has never run. After the first commit, run CI, then
+1. **Refresh the Proof stamps.** The artifacts were made before the first commit and say "uncommitted". Run the gate and
    `scripts/proof-artifacts.sh` again so that the stamps name a commit.
 2. **Measure on a quiet machine.** Stop the other projects, then run `scripts/spikes.sh` and `scripts/bench.sh`. Spike
    (a) missed its target of 5,000 postings/s; decide whether to tune it or to change the target. Benchmarks not run read
