@@ -10,6 +10,8 @@ const reporter: ReporterDescription[] = listing
   ? [['list']]
   : [
       ['list'],
+      // On GitHub Actions a failure also becomes an annotation, readable on the run page without opening the log.
+      ...(process.env.GITHUB_ACTIONS ? ([['github']] satisfies ReporterDescription[]) : []),
       ['html', { open: 'never', outputFolder: mockStack ? 'playwright-report/mock' : 'playwright-report' }],
       ['json', { outputFile: `artifacts/playwright-report${mockStack ? '-mock' : ''}.json` }],
     ]
