@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { EmptyState, PageHeader, ProblemAlert, StatusChip } from '@/components/kit'
+import { EmptyState, PageHeader, ProblemAlert, StateChip } from '@/components/kit'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSession } from '@/features/auth/session'
 import { t } from '@/i18n'
@@ -82,7 +82,7 @@ export function BankChangesPage() {
                     {account.bankName} ···{account.ibanLast4} {account.coolingOffUntil ? `(${account.coolingOffUntil})` : ''}
                   </td>
                   <td className="px-3 py-2">
-                    <StatusChip data-testid={`bankchange-state-${qualify(party.code ?? '')}`} state={account.state} tone="neutral" label={account.state ?? ''} />
+                    <StateChip data-testid={`bankchange-state-${qualify(party.code ?? '')}`} state={account.state} />
                   </td>
                 </tr>
               ))}

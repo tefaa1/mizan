@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { EmptyState, Money, MoneyCell, PageHeader, ProblemAlert, StatusChip } from '@/components/kit'
+import { EmptyState, Money, MoneyCell, PageHeader, ProblemAlert, StateChip } from '@/components/kit'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSession } from '@/features/auth/session'
 import { t } from '@/i18n'
@@ -108,7 +108,7 @@ function Advances() {
                   <MoneyCell minor={row.amountMinor ?? 0} currency={row.currency ?? 'EGP'} />
                 </td>
                 <td className="px-3 py-2">
-                  <StatusChip state={row.state} tone="neutral" label={row.state ?? ''} />
+                  <StateChip state={row.state} />
                 </td>
               </tr>
             ))}
@@ -193,7 +193,7 @@ function CashTab() {
         {latest && submitted ? (
           <p className="mt-1">
             {latest.number}: <Money minor={latest.countedMinor ?? 0} currency={box.currency ?? 'EGP'} />{' '}
-            <StatusChip data-testid="cash-count-state" state={latest.state} tone="neutral" label={latest.state ?? ''} />
+            <StateChip data-testid="cash-count-state" state={latest.state} />
           </p>
         ) : null}
         <button type="button" data-testid="cash-count-new" className="btn mt-2" onClick={() => setCounting(true)}>

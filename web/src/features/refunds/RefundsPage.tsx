@@ -1,10 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { EmptyState, MoneyCell, PageHeader, ProblemAlert, StatusChip } from '@/components/kit'
+import { EmptyState, MoneyCell, PageHeader, ProblemAlert, StateChip } from '@/components/kit'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSession } from '@/features/auth/session'
 import { t } from '@/i18n'
+import { humanize } from '@/lib/format'
 import { apiGet, apiPost, apiPut } from '@/lib/api'
 import { apiQuery } from '@/lib/query'
 import type { components } from '@/api/schema'
@@ -100,12 +101,12 @@ export function RefundsPage() {
                     <button type="button">{row.number}</button>
                   </td>
                   <td className="px-3 py-2">{row.orderNumber}</td>
-                  <td className="px-3 py-2">{row.method ?? '—'}</td>
+                  <td className="px-3 py-2">{row.method ? humanize(row.method) : '—'}</td>
                   <td className="px-3 py-2">
                     <MoneyCell minor={row.totalMinor ?? 0} currency={row.currency ?? 'EGP'} />
                   </td>
                   <td className="px-3 py-2">
-                    <StatusChip state={row.state} tone="neutral" label={row.state ?? ''} />
+                    <StateChip state={row.state} />
                   </td>
                 </tr>
               ))}
@@ -117,7 +118,7 @@ export function RefundsPage() {
         <div className="panel mt-3 space-y-2 p-3 text-[13px]">
           <p className="flex items-center gap-2">
             <span className="font-medium">{current.number}</span>
-            <StatusChip data-testid="refund-state" state={current.state} tone="neutral" label={current.state ?? ''} />
+            <StateChip data-testid="refund-state" state={current.state} />
             {current.payeeLast4 ? <span className="font-mono">···{current.payeeLast4}</span> : null}
           </p>
           {session.can('refunds:request') && current.state === 'REQUESTED' ? (

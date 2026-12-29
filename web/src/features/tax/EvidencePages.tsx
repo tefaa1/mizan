@@ -8,6 +8,7 @@ import { ProblemAlert } from '@/components/kit/ProblemAlert'
 import { Button } from '@/components/ui/button'
 import { testIdQualifier } from '@/features/reports/period'
 import { t } from '@/i18n'
+import { humanize } from '@/lib/format'
 import { toProblemError } from '@/lib/api'
 import {
   COVERAGE_REASONS,
@@ -140,7 +141,7 @@ export function CoveragePage() {
         <tbody>
           {(coverage?.findings ?? []).map((f) => (
             <tr key={f.findingKey} data-testid={`coverage-finding-${testIdQualifier(f.type)}-${testIdQualifier(findingId(f))}`}>
-              <td>{f.type}</td>
+              <td>{humanize(f.type ?? '')}</td>
               <td>{findingId(f)}</td>
               <td>{f.resolution ? `${f.resolution}${f.reasonCode ? ` (${f.reasonCode})` : ''}` : ''}</td>
               <td>

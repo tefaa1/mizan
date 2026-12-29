@@ -9,6 +9,7 @@ import { PageHeader } from '@/components/kit/PageHeader'
 import { ProblemAlert } from '@/components/kit/ProblemAlert'
 import { Button } from '@/components/ui/button'
 import { testIdQualifier } from '@/features/reports/period'
+import { BusinessDate } from '@/components/kit/BusinessDate'
 import { t } from '@/i18n'
 import { toProblemError } from '@/lib/api'
 import { linesQuery, taxApi, taxKeys, type VatReturn, vatReturnQuery } from './api'
@@ -149,7 +150,7 @@ function LinesDrawer({ id, box, taxCode, currency, onClose }: { id: string; box:
           {(q.data?.lines ?? []).map((l) => (
             <tr key={l.postingId}>
               <td>{l.journalNumber}</td>
-              <td>{l.documentDate}</td>
+              <td>{l.documentDate ? <BusinessDate value={l.documentDate} /> : '—'}</td>
               <td>{l.accountCode}</td>
               <td>{l.taxCode}</td>
               <td><MoneyCell minor={l.amountMinor} currency={currency} /></td>

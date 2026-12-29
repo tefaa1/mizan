@@ -4,7 +4,7 @@ import { useParams } from 'react-router'
 import { Money } from '@/components/kit/Money'
 import { PageHeader } from '@/components/kit/PageHeader'
 import { ProblemAlert } from '@/components/kit/ProblemAlert'
-import { StatusChip } from '@/components/kit/StatusChip'
+import { StateChip } from '@/components/kit/StateChip'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -69,7 +69,7 @@ function Editor({ id, initial, state, version, title }: { id: string; initial: s
 
   return (
     <div className="space-y-4">
-      <PageHeader eyebrow={t('postingrules.edit.eyebrow')} title={title} meta={<StatusChip tone="neutral" label={current.state ?? ''} state={current.state} data-testid="rules-state" />} />
+      <PageHeader eyebrow={t('postingrules.edit.eyebrow')} title={title} meta={<StateChip data-testid="rules-state" state={current.state} />} />
       <Textarea className="min-h-80 font-mono text-xs" value={text} onChange={(e) => setText(e.target.value)} readOnly={!editable} aria-label={t('postingrules.edit.definition')} data-testid="rules-definition" />
       {jsonError ? <p className="text-sm text-negative">{jsonError}</p> : null}
       {error ? <ProblemAlert error={error} /> : null}

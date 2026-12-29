@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { EmptyState, MoneyCell, PageHeader, ProblemAlert, StatusChip } from '@/components/kit'
+import { BusinessDate, EmptyState, MoneyCell, PageHeader, ProblemAlert, StateChip } from '@/components/kit'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSession } from '@/features/auth/session'
 import { t } from '@/i18n'
@@ -103,13 +103,13 @@ export function PaymentRunsPage() {
                   <td className="px-3 py-2 font-medium">
                     <Link to={`/app/payment-runs/${r.id}`}>{r.number}</Link>
                   </td>
-                  <td className="px-3 py-2 text-ink-2">{r.valueDate}</td>
+                  <td className="px-3 py-2 text-ink-2">{r.valueDate ? <BusinessDate value={r.valueDate} /> : '—'}</td>
                   <td className="px-3 py-2 text-end">{r.paymentCount}</td>
                   <td className="px-3 py-2">
                     <MoneyCell minor={r.totalMinor ?? 0} currency={r.currency ?? 'EGP'} />
                   </td>
                   <td className="px-3 py-2">
-                    <StatusChip state={r.state} tone="neutral" label={r.state ?? ''} />
+                    <StateChip state={r.state} />
                   </td>
                 </tr>
               ))}

@@ -69,7 +69,7 @@ export function PortalShell() {
                 end={entry.end}
                 data-testid={`portal-nav-${entry.id}`}
                 className={({ isActive }) =>
-                  cn('inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[13px] text-ink-2 hover:bg-hover hover:text-ink', isActive && 'bg-hover font-medium text-ink')
+                  cn('inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[13px] text-ink-2 hover:bg-hover hover:text-ink', isActive && 'bg-forest font-medium text-white hover:bg-forest hover:text-white')
                 }
               >
                 <entry.icon aria-hidden className="size-4" />

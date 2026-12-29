@@ -9,6 +9,7 @@ import { PageHeader } from '@/components/kit/PageHeader'
 import { ProblemAlert } from '@/components/kit/ProblemAlert'
 import { Button } from '@/components/ui/button'
 import { t } from '@/i18n'
+import { humanize } from '@/lib/format'
 import { toProblemError } from '@/lib/api'
 import { periodsQuery, returnsQuery, taxApi, taxKeys } from './api'
 import { TaxStatus } from './shared'
@@ -75,7 +76,7 @@ export function VatReturnsPage() {
                 <td>
                   <Link to={`/app/vat-returns/${r.id}`}>{r.periodCode}</Link>
                 </td>
-                <td>{r.kind}</td>
+                <td>{humanize(r.kind ?? '')}</td>
                 <td><TaxStatus state={r.state} /></td>
                 <td><BusinessDate value={r.dueOn ?? ''} /></td>
                 <td><MoneyCell minor={r.netMinor ?? 0} currency={r.currency ?? 'EGP'} /></td>

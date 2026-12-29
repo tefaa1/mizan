@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useParams } from 'react-router'
-import { MoneyCell, PageHeader, ProblemAlert, StatusChip } from '@/components/kit'
+import { MoneyCell, PageHeader, ProblemAlert, StateChip } from '@/components/kit'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSession } from '@/features/auth/session'
 import { t } from '@/i18n'
@@ -49,7 +49,7 @@ export function PaymentRunPage() {
       <PageHeader
         eyebrow={t('payables.eyebrow')}
         title={run?.number ?? ''}
-        meta={<StatusChip data-testid="run-state" state={run?.state} tone="neutral" label={run?.state ?? ''} />}
+        meta={<StateChip data-testid="run-state" state={run?.state} />}
         actions={
           <div className="flex gap-2">
             {step && session.can(runStepPermission(step)) ? (

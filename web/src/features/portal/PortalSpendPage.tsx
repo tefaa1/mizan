@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { EmptyState, Money, ProblemAlert, StatusChip } from '@/components/kit'
+import { EmptyState, Money, ProblemAlert, StateChip } from '@/components/kit'
 import { Skeleton } from '@/components/ui/skeleton'
 import { t } from '@/i18n'
+import { humanize } from '@/lib/format'
 import { apiPost } from '@/lib/api'
 import { meQuery, newIdempotencyKey, portalKeys, type SpendRow, spendQuery, submitRequest, toMinor } from './api'
 
@@ -75,16 +76,17 @@ export function PortalSpendPage() {
   const team = (spend.data.team ?? []) as unknown as TeamRow[]
   return (
     <div className="space-y-4">
-      <header>
-        <h1 className="text-lg font-semibold">{t('portal.spend.title', { name: me.data.partyName ?? '' })}</h1>
-        <p data-testid="portal-open-balance" className="text-ink-2">
-          {t('portal.spend.balance')} <Money minor={me.data.openBalanceMinor ?? 0} currency={currency} />
+      <header className="rounded-3xl bg-forest p-5 text-white sm:p-8">
+        <h1 className="text-lg font-medium">{t('portal.spend.title', { name: me.data.partyName ?? '' })}</h1>
+        <p data-testid="portal-open-balance" className="mt-4 text-sm text-forest-ink">
+          {t('portal.spend.balance')}{' '}
+          <Money minor={me.data.openBalanceMinor ?? 0} currency={currency} className="block! text-3xl font-semibold tracking-tight text-white [&_span]:text-inherit" />
         </p>
-        <div className="mt-2 flex gap-2">
-          <button type="button" data-testid="portal-advance-new" className="btn" onClick={() => setForm('advance')}>
+        <div className="mt-6 flex flex-wrap gap-2">
+          <button type="button" data-testid="portal-advance-new" className="btn border-brass bg-brass text-forest hover:bg-white!" onClick={() => setForm('advance')}>
             {t('portal.advance.title')}
           </button>
-          <button type="button" data-testid="portal-claim-new" className="btn" onClick={() => setForm('claim')}>
+          <button type="button" data-testid="portal-claim-new" className="btn border-forest-line bg-forest-2 text-white hover:border-brass hover:bg-forest-2!" onClick={() => setForm('claim')}>
             {t('portal.claim.title')}
           </button>
         </div>
@@ -92,7 +94,7 @@ export function PortalSpendPage() {
 
       {form === 'advance' ? (
         <section className="panel p-4" aria-label={t('portal.advance.title')}>
-          <h2 className="eyebrow mb-2">{t('portal.advance.title')}</h2>
+          <h2 className="mb-2 text-base font-semibold">{t('portal.advance.title')}</h2>
           <form
             className="flex flex-wrap items-end gap-2"
             onSubmit={(event) => {
@@ -119,7 +121,7 @@ export function PortalSpendPage() {
           {request.isError ? <ProblemAlert error={request.error} /> : null}
           {request.data ? (
             <p data-testid="portal-advance-result" className="mt-2 text-sm">
-              {t('portal.advance.sent', { number: request.data.number ?? '', state: request.data.state ?? '' })}
+              {t('portal.advance.sent', { number: request.data.number ?? '', state: humanize(request.data.state ?? '').toLowerCase() })}
             </p>
           ) : null}
         </section>
@@ -127,7 +129,7 @@ export function PortalSpendPage() {
 
       {form === 'claim' ? (
         <section className="panel p-4" aria-label={t('portal.claim.title')}>
-          <h2 className="eyebrow mb-2">{t('portal.claim.title')}</h2>
+          <h2 className="mb-2 text-base font-semibold">{t('portal.claim.title')}</h2>
           <form
             className="space-y-2 text-xs"
             onSubmit={(event) => {
@@ -174,7 +176,7 @@ export function PortalSpendPage() {
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c} value={c}>
-                        {c}
+                        {humanize(c)}
                       </option>
                     ))}
                   </select>
@@ -198,7 +200,7 @@ export function PortalSpendPage() {
       <SpendList testId="portal-claims" title={t('portal.claims.title')} rows={claims} />
       {me.data.lineManager || team.length > 0 ? (
         <section className="panel p-4" aria-label={t('portal.team.title')} data-testid="portal-team">
-          <h2 className="eyebrow mb-2">{t('portal.team.title')}</h2>
+          <h2 className="mb-2 text-base font-semibold">{t('portal.team.title')}</h2>
           {team.length === 0 ? (
             <EmptyState title={t('portal.empty')} />
           ) : (
@@ -228,7 +230,7 @@ export function PortalSpendPage() {
 function SpendList({ testId, title, rows }: { testId: string; title: string; rows: SpendRow[] }) {
   return (
     <section className="panel p-4" aria-label={title} data-testid={testId}>
-      <h2 className="eyebrow mb-2">{title}</h2>
+      <h2 className="mb-2 text-base font-semibold">{title}</h2>
       {rows.length === 0 ? (
         <EmptyState title={t('portal.empty')} />
       ) : (
@@ -240,7 +242,7 @@ function SpendList({ testId, title, rows }: { testId: string; title: string; row
               </span>
               <span className="flex items-center gap-2">
                 <Money minor={row.amountMinor ?? row.totalMinor ?? 0} currency={row.currency} />
-                <StatusChip state={row.state} tone="neutral" label={row.state} />
+                <StateChip state={row.state} />
               </span>
             </li>
           ))}

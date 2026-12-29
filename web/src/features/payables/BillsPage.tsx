@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Drawer, EmptyState, MoneyCell, PageHeader, ProblemAlert, StatusChip } from '@/components/kit'
+import { BusinessDate, Drawer, EmptyState, MoneyCell, PageHeader, ProblemAlert, StateChip } from '@/components/kit'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSession } from '@/features/auth/session'
 import { t } from '@/i18n'
+import { humanize } from '@/lib/format'
 import { approvalOfQuery, approve, billQuery, billsQuery, qualify, syncReceived, transitionBill } from './api'
 import { PayablesTabs } from './PayablesTabs'
 
@@ -56,7 +57,7 @@ export function BillsPage() {
             className={state === s ? 'rounded-md border border-money-line bg-money-subtle text-money px-2 py-1 text-xs font-medium' : 'rounded px-2 py-1 text-xs text-ink-3'}
             onClick={() => setState(s)}
           >
-            {s ?? t('payables.bills.all')}
+            {s ? humanize(s) : t('payables.bills.all')}
           </button>
         ))}
       </div>
@@ -95,7 +96,7 @@ export function BillsPage() {
                   </td>
                   <td className="px-3 py-2">{b.partyName ?? '—'}</td>
                   <td className="px-3 py-2 text-ink-2">{b.vendorInvoiceNumber ?? '—'}</td>
-                  <td className="px-3 py-2 text-ink-2">{b.dueDate}</td>
+                  <td className="px-3 py-2 text-ink-2">{b.dueDate ? <BusinessDate value={b.dueDate} /> : '—'}</td>
                   <td className="px-3 py-2">
                     <MoneyCell minor={b.totalMinor ?? 0} currency={b.currency ?? 'EGP'} />
                   </td>
@@ -103,7 +104,7 @@ export function BillsPage() {
                     <MoneyCell minor={b.openMinor ?? 0} currency={b.currency ?? 'EGP'} />
                   </td>
                   <td className="px-3 py-2">
-                    <StatusChip data-testid={`bills-state-chip-${b.number}`} state={b.state} tone={b.onHold ? 'caution' : 'neutral'} label={b.onHold ? `${b.state} · ${t('payables.bills.onHold')}` : (b.state ?? '')} />
+                    <StateChip data-testid={`bills-state-chip-${b.number}`} state={b.state} tone={b.onHold ? 'caution' : undefined} note={b.onHold ? t('payables.bills.onHold') : undefined} />
                   </td>
                 </tr>
               ))}
@@ -135,8 +136,8 @@ function BillDrawer({ id, onClose }: { id: string; onClose: () => void }) {
       ) : (
         <div className="space-y-3 text-[13px]">
           <div className="flex flex-wrap items-center gap-2">
-            <StatusChip data-testid="bill-state" state={bill?.state} tone="neutral" label={bill?.state ?? ''} />
-            <StatusChip data-testid="bill-evidence-status" state={bill?.evidenceStatus} tone="neutral" label={bill?.evidenceStatus ?? '—'} />
+            <StateChip data-testid="bill-state" state={bill?.state} />
+            <StateChip data-testid="bill-evidence-status" state={bill?.evidenceStatus} />
             <span className="text-ink-2">{bill?.partyName}</span>
           </div>
           <table className="w-full">
